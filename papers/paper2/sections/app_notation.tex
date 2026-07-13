@@ -1,0 +1,61 @@
+%% papers/paper2/sections/app_notation.tex
+%% Paper II, Appendix C — Notation.
+
+\section{Notation}\label{app:notation}
+
+One notation ledger serves the whole paper: first the shared
+background objects (used here only through the recorded data and in
+name-citations of the companion paper), then the objects this paper
+constructs.
+
+\begin{notationtable}
+\notarow{$\F_q$; $\Z$, $\Q$, $\C$}{finite field with $q$ elements; integers, rationals, complex numbers}
+\notarow{$\PP^2(\F_2)$}{the Fano plane: points the seven nonzero vectors of $\F_2^3$, lines the two-dimensional subspaces}
+\notarow{$\St$; $V$}{the Steinberg lattice, the rank-$8$ cycle lattice of the Heawood graph (the point--line incidence graph of $\PP^2(\F_2)$); $V=\St\otimes\Q$}
+\notarow{$G$; $2\cdot G$}{$\GL(3,\F_2)\cong\PSL(2,7)$, of order $168$; its universal central extension $\SL(2,7)$}
+\notarow{$G_p$; $A_p$}{the stabiliser of a point $p$, $G_p\cong S_4$; its unique index-two subgroup, $A_p\cong A_4$}
+\notarow{$\Sigma$}{a Singer subgroup $C_7\le G$, with $N_G(\Sigma)/\Sigma=\Gal(\F_8/\F_2)$ canonically}
+\notarow{$\zeta_n$; $\mu_n$}{a primitive $n$th root of unity; the group of $n$th roots of unity}
+\notarow{$\Z[\zeta_3]$}{the Eisenstein integers; $\St^{\Sigma}\cong\Z[\zeta_3]$ with Frobenius acting as $\zeta_3$}
+\notarow{$U$, $\bar U$}{the conjugate colour triplets of $\PSL(2,7)$; $U$ is the Klein triplet realised on $H^0(X(7),\Omega^1)$}
+\notarow{$\Bcat$; $\Pi$}{the companion paper's transporter category; $\Pi=H^1(\Bcat;\St_\Z)\cong\Z^4\oplus\Z/3$}
+\notarow{$F$; $F_{\mathrm{rep}}$; $q\colon\Z^{20}\to F$}{the free layer $\Pi/\tors\cong\Z^4$; the representative copy, identified by $qR$ with an index-$9$ sublattice of $F$ (Definition~\ref{def:cap-presentation}); the free quotient map of the recorded presentation}
+\notarow{$G_\Z$; $R$; $J$}{the recorded cap presentation: gauge matrix, integral comparison map, sign conjugator (Appendix~\ref{app:capdata})}
+\notarow{$C$; $M$; $X$}{an attachment Cartan form on $F_{\mathrm{rep}}\cong\Z^4$; a Coxeter return preserving it; $X=M+M^{-1}$ (see the letter-census rows at the end of this table for the other uses of $C$ and $X$)}
+\notarow{$f(t)$}{the Salem quartic $t^4-t^3-3t^2-t+1$}
+\notarow{$\lambda$}{the Salem root of $f$ ($\lambda>1$, $\lambda\approx 2.3692054$)}
+\notarow{$L$; $\ringO{L}$}{the Salem field $\Q(\lambda)$; its ring of integers $\Z[\lambda]$}
+\notarow{$x\mapsto\bar x$}{the $F_0$-involution of $L$, $\lambda\mapsto\lambda^{-1}$}
+\notarow{$z$; $F_0$; $\varepsilon$}{$z=\lambda+\lambda^{-1}=(1+\sqrt{21})/2$; $F_0=\Q(\sqrt{21})=\Q(z)$; the fundamental unit $\varepsilon=(5+\sqrt{21})/2$}
+\notarow{$\gamma$; $\Gamma$}{the twist scalar $(13-5z)/21$, generating the codifferent of $F_0$; the spin lift of $M$ in the even Clifford order}
+\notarow{$C_0$; $\trd$}{the even Clifford $\Z$-order of $(\Z^4,C)$; the reduced trace}
+\notarow{$K$}{$\Q(\sqrt{-3},\sqrt{-7})$ in Sections~\ref{sec:lattice}--\ref{sec:clifford}; $\Q(\sqrt{-7})$ from Section~\ref{sec:rayclass} on}
+\notarow{$K_{(3)}$; $M_L$}{the ray class field of $\Q(\sqrt{-7})$ of conductor $(3)$; the Galois closure of $L$ --- equal, by Theorem~\ref{thm:rayclass}}
+\notarow{$\psi$; $\theta_\psi$}{the conductor-$(3)$ quartic ray class character of $\Q(\sqrt{-7})$; its weight-one level-$63$ CM newform}
+\notarow{$E$}{the conductor-$49$ CM elliptic curve \texttt{49a1} (the companion paper's binary $3$-space $\F_2^3$ is not used as a symbol here)}
+\notarow{$x_0$; $\delta$}{a $3$-torsion $x$-coordinate of $E$, with $\lambda=(4+12x_0+6x_0^2-3x_0^3)/7$; $\delta=\psi_2^2(x_0)$ from Section~\ref{sec:rayclass} on (in Section~\ref{sec:clifford} only, $\delta=2\zeta_3+1$ is the local Clifford-centre generator, $\delta^2=-3$).  The machine-generated column labels $x_0,\dots,x_{15}$ of Appendix~\ref{app:capdata} are bar-coordinate names, unrelated to this $x_0$}
+\notarow{$\psi_m$}{the $m$-division polynomial of $E$ (no relation to the character $\psi$); $\psi_2^2$, the square of $\psi_2$, is itself a cubic polynomial in $x$ alone (Section~\ref{sec:gate})}
+\notarow{$\omega$}{$(1+\sqrt{-7})/2$, the CM generator (Definition~\ref{def:klein-data}); in Appendix~\ref{app:flavour} only, $\omega=e^{2\pi i/3}$}
+\notarow{$\varepsilon_S$}{the Stark unit of $K_{(3)}/K$, minimal polynomial $x^8+36x^6+270x^4+4131x^2+729$}
+\notarow{$P_3$; $\mathfrak p_3$}{the unique prime of $M_L$ above $3$ (residue degree $f(P_3\mid 3)=2$); the inert prime $3\ringO{K}$ of $K$.  In Theorem~\ref{thm:weld-anti} and its proof only, $\mathfrak p_3$ denotes the prime above $3$ of the respective coefficient ring ($\ringO L$ or $\Z[\zeta_3]$), as stated there}
+\notarow{$\mathcal X$; $\Ccond$}{the mod-$3$ annihilator space ($\dim_{\F_3}\mathcal X=5$); the conductor subspace ($\dim_{\F_3}\Ccond=3$)}
+\notarow{$\mathcal D$}{the minted dictionary, $\mathcal D=\mathcal D_{\mathrm{alg}}\oplus\mathcal D_{\mathrm{trans}}$ (Definition~\ref{def:dictionary})}
+\notarow{$T$; $w$; $K_f$, $K_c$}{the rank-$8$ folding lattice of signature $(7,1)$; its canonical Coxeter element; the two Coxeter kernels}
+\notarow{$\Gamma_{\!\mathrm{gl}}$}{the weld glue $T/(K_f\oplus K_c)\cong(\Z/3)^2$}
+\notarow{$N$; $J_7$}{the $7\times7$ Fano incidence matrix (Appendix~\ref{app:flavour}); the all-ones matrix.  In \S\ref{sec:weld-mckay} only, $N\cong2.S_4^{-}$ is a binary octahedral subgroup of $\SL(2,7)$}
+\notarow{$q$}{five context-separated meanings: the free quotient map (Section~\ref{sec:lattice}); the $q$-expansion variable of $\theta_\psi$ (Section~\ref{sec:rayclass}); the monic model $q(y)$ of the $3$-division polynomial (Lemma~\ref{lem:gate-galois}); the quartic $q(y)$, minimal polynomial of $\varepsilon_S^{\,2}$ (Lemma~\ref{lem:stark-descent}(i)); the grammar variable $q=1/\lambda$ (Appendix~\ref{app:flavour})}
+\notarow{$a_p(E)$; $a_p^{\theta}$}{the curve trace $p+1-\#E(\F_p)$ (Definition~\ref{def:klein-data}(d)); the $p$-th Hecke eigenvalue of $\theta_\psi$ (Theorem~\ref{thm:rayclass}(iv), Section~\ref{sec:gate}) --- distinct quantities, never to be conflated}
+\notarow{$w$}{four context-separated roles: the canonical Coxeter element of $T$ (Section~\ref{sec:weld}, above); the root-of-unity counts $w=2$, $w_K$, $w_{M_L}=6$, $w(-3)$ of the class number formula (Sections~\ref{sec:rayclass}, \ref{sec:stark}); the fixed place $w$ of $M_L$ in Stark's formula \eqref{eq:stark-formula} (Section~\ref{sec:stark}); the unit-circle conjugates $w_c$, $\bar w_c$ of $\lambda$ (Sections~\ref{sec:stark}, \ref{sec:nomap})}
+\notarow{$T$}{three context-separated meanings: the folding lattice (Section~\ref{sec:weld}, above); a generic $\Q$-bilinear form, local to the proof of Theorem~\ref{thm:forced-gram}(i); the basis matrix $T=[\,v\mid Mv\mid M^2v\mid M^3v\,]$ of Theorem~\ref{thm:ideal-lattice}}
+\notarow{$X$}{$X=M+M^{-1}$ (Section~\ref{sec:lattice}, above); the Klein quartic $X=X(7)$ (Definition~\ref{def:klein-data}(a)); the per-incidence intertwiner $X\in\GL_4(\Z)$ of Theorem~\ref{thm:weld-decomp}(iii)}
+\notarow{$C$}{the attachment Cartan form (above); $C'=\langle r^2,rs\rangle$, local to the proof of Lemma~\ref{lem:d4}; the half-transfer matrix $C=\bigl(\begin{smallmatrix}\sqrt2&1\\1&\sqrt2\end{smallmatrix}\bigr)$ of Construction~\ref{def:shadow-incidence} (Appendix~\ref{app:flavour} only)}
+\notarow{$G$}{$G=\GL(3,\F_2)$ (above); $G=\Gal(M/\Q)$, local to the proof of Lemma~\ref{lem:d4}; the Toeplitz Gram matrix $G$ of \eqref{eq:gram-toeplitz}.  The decorated symbols are separate: $G_\Z$ (gauge matrix, above), $G_\Lambda$ and $G_f$ (Gram matrices restricted to $\Lambda_3$ and $K_f$, Section~\ref{sec:weld}), $G_0$ (the Salem $S$-unit subgroup of Theorem~\ref{thm:stark-identity})}
+\notarow{$H$}{three context-separated meanings: the Stark $S$-unit subgroup of Theorem~\ref{thm:stark-identity}; Nikulin's glue subgroup in $H^{\perp}/H$ (Remark~\ref{rem:weld-glue}); $H=\SL_2(\F_3)$ in \S\ref{sec:weld-mckay} (elsewhere $H$ is also a running subgroup variable in fixed-point counts)}
+\notarow{$U$}{the colour triplet (above); the per-incidence intertwiner $U\in\GL_4(\Z)$ of Lemma~\ref{lem:weld-lambda3}}
+\notarow{$P$}{the Salem path GCM \eqref{eq:weld-P}; the prime $P=(\lambda-1)$ of $L$ above $3$ (with $P'$ the prime above $7$); $P_J=I-J_7/7$, the transverse projector of Appendix~\ref{app:flavour} ($P_3$, $\mathfrak p_3$ above)}
+\notarow{$\alpha$}{the character value $\alpha=(-1+\sqrt{-7})/2=\chi_U(7\mathrm A)$ (Definition~\ref{def:klein-data}(c), live through Proposition~\ref{prop:nomap-alpha}); in \S\ref{sec:mu6-uniqueness} only, $\alpha^{\pm1},\beta^{\pm1}$ are local root parameters}
+\notarow{$g$}{the genus (Definition~\ref{def:klein-data}(a)); the generator of $\F_9^\times$ (Definition~\ref{def:tower}); the decomposition count in the tame discriminant formula (Theorem~\ref{thm:rayclass}(ii))}
+\notarow{$\theta$}{the forced $F_0$-bilinear form of Theorem~\ref{thm:forced-gram} (trace form $C$); a local angle in the proof of Theorem~\ref{thm:mu6-uniqueness}; the newform is always decorated $\theta_\psi$}
+\notarow{$\tau$}{the Singer row $\tau=c_{18}^*+2c_{19}^*$ (Theorem~\ref{thm:deck-conductor}(vi)); the CM lattice generator $\tau=(1+\sqrt{-7})/2$ (Proposition~\ref{prop:nomap-targets})}
+\notarow{$\iota$}{the isomorphism $\iota\colon\langle g^2\rangle\xrightarrow{\sim}\mu_4$ of Definition~\ref{def:tower}; the isometric embedding $\iota\colon\C^2\to\C^3$ of Construction~\ref{def:shadow-incidence}}
+\end{notationtable}

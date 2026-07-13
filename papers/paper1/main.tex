@@ -1,0 +1,263 @@
+%% papers/paper1/main.tex
+%% Paper I — "The Standard-Model gauge group and one generation from the
+%% Fano plane".  Sections in papers/paper1/sections/sec1..sec11.tex;
+%% shared macros and notation in papers/shared/ (read-only).
+
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+
+\input{../shared/macros.tex}
+\input{../shared/notation.tex}
+
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  pdftitle={The Standard-Model gauge group and one generation from the Fano plane},
+  pdfsubject={mathematical physics},
+  pdfkeywords={Fano plane, PSL(2,7), Steinberg lattice, group cohomology,
+    't Hooft anomaly, Standard-Model global form, charge quantisation,
+    anomaly cancellation},
+}
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\begin{center}
+{\Large\bfseries The Standard-Model gauge group and one generation\\[2pt]
+from the Fano plane\par}
+% Anonymised for review: author, affiliation, and funding information
+% are intentionally withheld pending the double-anonymous stage; the
+% certificate repository is deposited under a DOI at submission.
+\end{center}
+
+{\let\thefootnote\relax\footnotetext{Paper~I of a two-paper series; the
+companion paper is \emph{The Stark arithmetic of the Fano free
+layer}~\cite{companionII}.}}
+
+\bigskip
+
+\begin{abstract}
+\noindent
+This paper attaches a sequence of invariants to one finite object:
+the Fano plane $\PP^2(\F_2)$, with its symmetry group
+$G=\GL(3,\F_2)\cong\PSL(2,7)$ and the rank-eight Steinberg lattice
+$\St$ carried by its incidence graph.  We show that these invariants
+assemble into the gauge structure of the
+Standard Model.  The first cohomology of the bare group is
+$H^1(G;\St)\cong\Z/3$ exactly, supported on the normaliser of a Singer
+cycle, where it is
+the Galois class $\mu_3\cong H^1(\Gal(\F_8/\F_2);\Z[\zeta_3])$.  In the
+transporter category of fixed sectors a second $\Z/3$ appears in degree
+three --- a class invisible at group level, where
+$H^3(G;\St)_{(3)}=0$ --- and this class maps naturally to a generator
+of
+$H^3(B\Gal(\F_8/\F_2);\UU(1))$, the classification group of
+$(1{+}1)$-dimensional 't~Hooft anomalies of the Galois symmetry.  In
+the universal central extension $2\cdot G=\SL(2,7)$ the preimage
+$\SL_2(\F_3)$ of a point stabiliser's even subgroup carries a unique
+determinant-trivial doublet $H$; the centre of its image is
+$\mu_2=\widehat H^0(\Gal(\F_9/\F_3);\F_9^{(1)})$.
+
+Under a declared
+multiplet frame the pair $(U,H)$ admits exactly two uniform gauge
+readings: $\SU(3)\times\SU(2)$, or the Standard-Model global form
+$\SUU$ with hypercharge weights forced to $\pm(2,-3)$ and covering
+kernel $\mu_6=\mu_3\times\mu_2$ --- the two factors being the two
+Galois cohomology groups above (the weak factor as an equality of
+subgroups, the colour factor as an abstract isomorphism canonical up
+to a duality-exchanged inversion), attached to the pair
+$(\F_8,\F_9)$, the unique pair of consecutive perfect powers.  The frame is a declared
+convention, and the choice between the two readings is a single binary
+input; both facts are hypotheses of the theorems, not conclusions.
+
+On
+the multiplet reading the frame's own matter $W=U\oplus H$ is
+anomaly-inconsistent, and its minimal totally chiral
+anomaly-consistent completion --- with respect to the complete integer
+anomaly layer of the global form, imported from bordism --- exists, is
+unique, and is exactly one Standard-Model generation:
+$W\cup X=\Lodd W\ominus\det W$.  Within the family $\PP^{n-1}(\F_2)$
+the whole configuration occurs only at $n=3$.  Every computational
+step resolves to a re-runnable certificate, catalogued in a
+machine-generated claim index; twenty of its sixty-seven rows ---
+among them the load-bearing enumerations and cohomology computations
+--- carry an independent adversarial re-implementation, whose
+independence is informational: fresh code, written in a separate
+session from a claims-only specification.
+\end{abstract}
+
+\medskip
+
+{\small
+\noindent\emph{Keywords:} Fano plane; $\PSL(2,7)$; Steinberg lattice;
+group cohomology; 't~Hooft anomaly; Standard-Model global form; charge
+quantisation; anomaly cancellation.
+
+\smallskip
+\noindent\emph{2020 Mathematics Subject Classification:} Primary
+20J06; Secondary 05B25, 20C33, 81T50, 81R05.\par}
+
+\setrunninghead{The Standard-Model gauge group and one generation from the Fano plane}
+
+\bigskip
+
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+
+\input{sections/sec1.tex}
+\input{sections/sec2.tex}
+\input{sections/sec3.tex}
+\input{sections/sec4.tex}
+\input{sections/sec5.tex}
+\input{sections/sec6.tex}
+\input{sections/sec7.tex}
+\input{sections/sec8.tex}
+\input{sections/sec9.tex}
+\input{sections/sec10.tex}
+\input{sections/sec11.tex}
+
+\section*{Acknowledgements}
+The conceptual framework, mathematical questions, and research direction are
+entirely the author's. Large language models (principally Anthropic's Claude
+and OpenAI's GPT models) were used extensively to assist with derivations,
+verification, computational implementation, certificate generation, and
+manuscript preparation. All computational evidence is provided through
+independently re-runnable certificates, and the author has independently
+reviewed the arguments and accepts full responsibility for the correctness of
+the results.
+
+\appendix
+
+\section{Notation and conventions}
+\label{app:notation}
+
+\subsection*{Notation}
+
+The following two tables collect the notation of the shared background
+and of this paper; each symbol is also defined at its first use.
+
+{\footnotesize
+\notationledgercore
+
+\notationledgerpaperone[\notarow{$G$ (in
+\S\S\ref{sec:generation}, \ref{sec:sixteenth})}{re-bound to the gauge
+group $\SUU$, by declaration in each section's preamble; the Fano
+group $\GL(3,\F_2)$ makes no appearance in those two sections.  In
+\S\ref{sec:family}, between them, $G$ reverts to the Fano group, by
+declaration in that section's preamble, and the gauge group makes no
+appearance there}]}
+
+\subsection*{The conventions ledger}
+
+Every residual choice made by the construction or by its certificates
+lies in a single documented convention orbit; the cohomological and
+representation-theoretic outputs of the paper are invariant on each
+orbit.  The ledger below collects them; each entry names the site
+where the convention is declared.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{0.34\textwidth}p{0.60\textwidth}@{}}
+\textbf{Convention} & \textbf{Orbit and site}\\
+\hline
+marked point $p$ & the seven pointed data are conjugate
+  (Theorem~\ref{thm:multiplet})\\
+side of projective duality & the two sides are fused by the polarity
+  $\iota$ (Lemma~\ref{lem:duality-group})\\
+$U$ versus $\bar U$ (colour/anticolour) & exchanged by the outer
+  duality and by complex conjugation of the Klein quartic
+  (Propositions~\ref{prop:object-triplet}
+  and~\ref{prop:object-klein})\\
+labelling of the order-$7$ classes & which class is $7A$ is a
+  labelling convention (Proposition~\ref{prop:object-group})\\
+Galois generator $\phi$ versus $\phi^2$ & one inversion of the
+  primitive cube root; cohomology unaffected
+  (Lemma~\ref{lem:colour-singer-galois})\\
+hypercharge orientation & the inversion $z\mapsto z^{-1}$ of the
+  central circle, i.e.\ $\theta_6\mapsto\theta_6^{-1}$; the residual
+  sign of the forcing lemma (Lemma~\ref{lem:forcing},
+  Theorem~\ref{thm:multiplet})\\
+duality transport & the canonical oriented-chain transport
+  $\tilde\sigma$ is declared; the plain-permutation transport flips
+  every sign (Proposition~\ref{prop:duality-transport})\\
+$\chi/\bar\chi$ bit of the dictionary & the single residual $\Z/2$ of
+  the degree-six pipeline; acts through the global conjugation $\Xi$
+  (Theorem~\ref{thm:degree6-dict},
+  Definition~\ref{def:gen-matter})\\
+$\UU(1)$ orientation of the SPT classification & the standard
+  $\pm1$ of every SPT classification
+  (Theorem~\ref{thm:anomaly-map})\\
+convention group $\Xi$ & global conjugation
+  $(a,b,d_2,y)\mapsto(b,a,d_2,-y)$ on representation labels; solutions
+  counted as $\Xi$-orbits (Definition~\ref{def:gen-matter})\\
+twisted-structure charge flip & the simultaneous global flip
+  $q\mapsto4-q$, $\varepsilon\mapsto-\varepsilon$; the single new
+  convention bit of Section~\ref{sec:sixteenth}
+  (Definition~\ref{def:twist-structure})\\
+identification $\Gamma_p\cong\SL_2(\F_3)$ & the certified explicit
+  isomorphism (Theorem~\ref{thm:object-cover}); any two such
+  isomorphisms differ by an automorphism, the centre is
+  characteristic, so the weak-centre statements transported through
+  it are choice-independent
+  (Theorem~\ref{thm:weak-centre-galois})\\
+certificate auxiliary choices & Singer generator, order-$3$ element,
+  involution, spanning tree of $\Hgraph$, integral basis of $\St$;
+  each in a single documented orbit, all outputs
+  conjugation-invariant (Section~\ref{sec:object})\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{The claim index}
+\label{app:claim-index}
+
+Every certificate-backed claim of this paper carries a published label
+(e.g.\ \texttt{I-GAUGE-5}), cited in the text as
+\certref{I-GAUGE-5}.  The table below is generated by the certificate
+registry and lists, for each label, the kind of statement, its
+verification grade (abbreviated), and the certificate scripts that
+verify it; labels prefixed \texttt{S-} belong to the shared
+background, labels prefixed \texttt{I-} to this paper.  The grade
+vocabulary is defined in the verification protocol
+(\S\ref{sec:intro-verification}); grades appear in this appendix and,
+with the single deliberate exception of the graded
+Result~\ref{res:twist-reduction}, are attached to no statement in the
+body text.  Script naming
+convention: scripts named
+\texttt{cert\_*} are primary certificates; scripts named
+\texttt{independent\_*} are the independent adversarial
+re-implementations --- so a row whose certificate list contains no
+\texttt{independent\_*} script has no catalogued independent
+re-implementation.  Rows not cited from the body text
+correspond either to statements proved by hand in the text, whose
+certificates are corroboration, or to protocol and convention records
+catalogued for completeness.  The full suite, including every independent
+re-implementation, is re-runnable from the repository accompanying
+this paper, whose consolidated runner verifies the recorded failing
+signatures of the designed refutation-records of
+\S\ref{sec:intro-verification} verbatim, distinguishing them from
+regressions.
+
+\medskip
+
+% The generated table sets certificate paths in \texttt; allow line
+% breaks after "/" and "_" inside the table so the paths wrap in their
+% column, and set the table in footnotesize.
+\begingroup
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\renewcommand{\_}{\textunderscore\allowbreak}
+\catcode`\/=\active
+\def/{\char`\/\allowbreak}
+\catcode`\+=\active
+\def+{\char`\+\allowbreak}
+\input{claim_index.tex}
+\endgroup
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

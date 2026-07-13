@@ -1,0 +1,369 @@
+certs/run_all.py summary (2026-07-13 23:24:56)
+interpreter: /Users/leighshepperson/Documents/Fano Standard Model/fano-sm/.venv/bin/python
+published .py files: 359; runnable: 320; libraries (import-only, skipped): 34; excluded exploratory probes: 5
+result: 320/320 green (314 passed, 6 refutation-records verified, 0 failed)
+
+STATUS                    SECONDS  SCRIPT
+PASS                          7.4  certs/cert_suite_eta_regulator_shadow.py
+PASS                        450.6  certs/cert_suite_family_tower.py
+PASS                         77.1  certs/cert_suite_foundations.py
+PASS                         39.2  certs/cert_suite_stark_twist_weld.py
+PASS                          0.4  certs/lib/category_core/group.py
+PASS                          0.4  certs/lib/core/capalgebra.py
+PASS                          0.3  certs/lib/core/group.py
+PASS                          0.6  certs/lib/duality_core/cert_3_5_duality.py
+PASS                          0.4  certs/lib/duality_core/core/group.py
+PASS                          0.8  certs/lib/spectral_core/cert_7_1_deck_conductor.py
+PASS                          0.4  certs/lib/spectral_core/core/capalgebra.py
+PASS                          0.3  certs/lib/spectral_core/core/group.py
+PASS                        239.2  certs/paper1/anomaly/cert_anomaly_dictionary.py
+PASS                          0.0  certs/paper1/anomaly/cert_anomaly_eta_step0_route0_audit.py
+PASS                          0.2  certs/paper1/anomaly/cert_anomaly_eta_step1_prelemma_freeze.py
+PASS                          0.0  certs/paper1/anomaly/cert_anomaly_eta_step2_calibration.py
+PASS                          0.0  certs/paper1/anomaly/cert_anomaly_eta_step3_routeA_even.py
+PASS                          0.0  certs/paper1/anomaly/cert_anomaly_eta_step4_routeA_odd.py
+PASS                          0.2  certs/paper1/anomaly/cert_anomaly_eta_step5_dstar_band.py
+PASS                          7.4  certs/paper1/anomaly/cert_anomaly_localisation.py
+PASS                          0.2  certs/paper1/anomaly/cert_anomaly_matching.py
+PASS                          0.0  certs/paper1/anomaly/cert_anomaly_twist_probe1_census.py
+PASS                          0.2  certs/paper1/anomaly/cert_anomaly_twist_probe2_census.py
+PASS                          0.0  certs/paper1/anomaly/cert_anomaly_twist_probe3_census.py
+PASS                          0.2  certs/paper1/anomaly/cert_anomaly_twist_probe5_quadnode.py
+PASS                          0.2  certs/paper1/anomaly/cert_anomaly_twist_probe6_obstruction.py
+PASS                          0.7  certs/paper1/anomaly/cert_anomaly_twist_run_all.py
+PASS                          0.0  certs/paper1/anomaly/cert_anomaly_twist_step1_gate_universe.py
+PASS                          0.2  certs/paper1/anomaly/cert_anomaly_twist_step2_lt1.py
+PASS                          0.0  certs/paper1/anomaly/cert_anomaly_twist_step3_lt2.py
+PASS                          0.0  certs/paper1/anomaly/cert_anomaly_twist_step4_conditions.py
+PASS                          0.0  certs/paper1/anomaly/cert_anomaly_twist_step5_ct0.py
+PASS                          0.3  certs/paper1/anomaly/cert_anomaly_twist_step6_headline.py
+PASS                          0.0  certs/paper1/anomaly/cert_anomaly_twist_step7_cells.py
+PASS                          0.9  certs/paper1/anomaly/independent_anomaly_dictionary_audit.py
+PASS                          0.0  certs/paper1/anomaly/independent_anomaly_eta_descent_congruence.py
+PASS                          0.0  certs/paper1/anomaly/independent_anomaly_eta_menu_audit.py
+PASS                          3.0  certs/paper1/anomaly/independent_anomaly_periodic_localisation.py
+PASS                          1.4  certs/paper1/anomaly/independent_anomaly_twist_run_all.py
+PASS                          0.2  certs/paper1/anomaly/independent_anomaly_twist_t1_prelemmas.py
+PASS                          0.1  certs/paper1/anomaly/independent_anomaly_twist_t2_census.py
+PASS                          0.6  certs/paper1/anomaly/independent_anomaly_twist_t3_engine.py
+PASS                          0.5  certs/paper1/anomaly/independent_anomaly_twist_t3b_d11_close.py
+PASS                          0.0  certs/paper1/anomaly/independent_anomaly_twist_t4_exterior.py
+PASS                          0.0  certs/paper1/anomaly/independent_anomaly_twist_t5_mirror.py
+PASS                          0.7  certs/paper1/dichotomy/cert_dichotomy_arithmetic_identity.py
+PASS                          0.6  certs/paper1/dichotomy/cert_dichotomy_canonical_multiplet.py
+PASS                          0.3  certs/paper1/dichotomy/cert_dichotomy_envelope.py
+PASS                          0.0  certs/paper1/dichotomy/cert_dichotomy_forcing.py
+PASS                          0.4  certs/paper1/dichotomy/cert_dichotomy_kernel_identity.py
+PASS                          0.4  certs/paper1/family/cert_family_cyclotomic.py
+PASS                          0.1  certs/paper1/family/cert_family_dictionary_step1_su3_E1a.py
+PASS                          0.9  certs/paper1/family/cert_family_dictionary_step2_newton_proof_E1b.py
+PASS                          0.7  certs/paper1/family/cert_family_dictionary_step3_bar_cochain_T1.py
+PASS                          0.2  certs/paper1/family/cert_family_dictionary_step4_sign_table_E2.py
+PASS                        400.9  certs/paper1/family/cert_family_dictionary_step5_family_theorem_E3.py
+PASS                          0.2  certs/paper1/family/cert_family_dictionary_step6_parity_ladder_T5.py
+PASS                          0.3  certs/paper1/family/cert_family_module_pg42.py
+PASS                          0.8  certs/paper1/family/cert_family_pg32.py
+PASS                          0.5  certs/paper1/family/cert_family_pg62_step1_mint_z7.py
+PASS                          0.3  certs/paper1/family/cert_family_pg62_step2_normaliser_rank.py
+PASS                          0.2  certs/paper1/family/cert_family_pg62_step3_4d_invisibility.py
+PASS                          0.2  certs/paper1/family/cert_family_pg62_step4_perfectness_multiplier.py
+PASS                          0.3  certs/paper1/family/cert_family_point_stabiliser.py
+PASS                          0.3  certs/paper1/family/cert_family_prime_rigidity.py
+PASS                          0.9  certs/paper1/family/cert_family_scan_exploratory.py
+PASS                         45.7  certs/paper1/family/cert_family_schur_step1_sl27_binary_octahedral.py
+PASS                          0.6  certs/paper1/family/cert_family_schur_step2_h2s4_cocycle.py
+PASS                          0.1  certs/paper1/family/cert_family_schur_step3_multiplier_column.py
+PASS                          0.2  certs/paper1/family/cert_family_schur_step4_colour_column.py
+PASS                          3.6  certs/paper1/family/cert_family_schur_step5_perfectness.py
+PASS                          0.0  certs/paper1/family/cert_family_schur_step6_table_iff.py
+PASS                          0.3  certs/paper1/family/cert_family_selector_step0_frozen_objects.py
+PASS                          0.2  certs/paper1/family/cert_family_selector_step1_les_snf.py
+PASS                          0.3  certs/paper1/family/cert_family_selector_step2_reduction_mod5.py
+PASS                          0.3  certs/paper1/family/cert_family_selector_step3_category_homs.py
+PASS                          0.3  certs/paper1/family/cert_family_selector_step4_phi5_dictionary.py
+PASS                          0.2  certs/paper1/family/cert_family_selector_step5_visibility.py
+PASS                          0.2  certs/paper1/family/cert_family_selector_step6_negative_controls.py
+PASS                          6.4  certs/paper1/family/cert_family_selector_step7_perfectness.py
+PASS                          0.2  certs/paper1/family/cert_family_singer_gl52.py
+PASS                          0.0  certs/paper1/family/independent_family_control_pg22.py
+PASS                          0.0  certs/paper1/family/independent_family_cyclotomic.py
+PASS                          0.0  certs/paper1/family/independent_family_dictionary_prime_pattern.py
+PASS                          0.0  certs/paper1/family/independent_family_dictionary_sl27_stable.py
+PASS                          0.1  certs/paper1/family/independent_family_dictionary_su3_degree6.py
+PASS                          0.2  certs/paper1/family/independent_family_dictionary_z3_cohomology.py
+PASS                          0.0  certs/paper1/family/independent_family_intlinalg.py
+PASS                          0.0  certs/paper1/family/independent_family_pg32.py
+PASS                          0.0  certs/paper1/family/independent_family_pg42.py
+PASS                          1.7  certs/paper1/family/independent_family_pg62_claim_3.py
+PASS                          0.2  certs/paper1/family/independent_family_pg62_claim_4.py
+PASS                          0.3  certs/paper1/family/independent_family_pg62_claim_5.py
+PASS                          2.0  certs/paper1/family/independent_family_pg62_claims_1_2.py
+PASS                          0.6  certs/paper1/family/independent_family_schur_2A8_spin.py
+PASS                          0.1  certs/paper1/family/independent_family_schur_L52_perfect.py
+PASS                          1.1  certs/paper1/family/independent_family_schur_gl42_a8_iso.py
+PASS                          0.3  certs/paper1/family/independent_family_schur_h2_s4_cocycles.py
+PASS                          0.6  certs/paper1/family/independent_family_schur_singer_mints.py
+PASS                          0.1  certs/paper1/family/independent_family_schur_sl27_s4_preimages.py
+PASS                          0.1  certs/paper1/family/independent_family_schur_stem_L32.py
+PASS                          0.3  certs/paper1/family/independent_family_selector_cohomology.py
+PASS                          0.2  certs/paper1/family/independent_family_selector_conjugator.py
+PASS                          0.4  certs/paper1/family/independent_family_selector_family_scan.py
+PASS                          0.5  certs/paper1/family/independent_family_selector_fixed_sectors.py
+PASS                         22.1  certs/paper1/family/independent_family_selector_perfect.py
+PASS                         23.3  certs/paper1/family/independent_family_selector_run_all.py
+PASS                          3.5  certs/paper1/family/independent_family_stabiliser.py
+PASS                          0.2  certs/paper1/family/lib_family.py
+PASS                          0.1  certs/paper1/family/lib_family_dictionary_twin_intlinalg.py
+PASS                          0.2  certs/paper1/gauge/cert_gauge_colour_step1_construction.py
+PASS(refutation-record)       0.1  certs/paper1/gauge/cert_gauge_colour_step2_c3_cohomology.py  -- registered original-hypothesis checks fail; mirror confirmed
+PASS(refutation-record)       0.1  certs/paper1/gauge/cert_gauge_colour_step3_composite.py  -- registered original-hypothesis checks fail; mirror confirmed
+PASS(refutation-record)       0.1  certs/paper1/gauge/cert_gauge_colour_step4_fox_c1.py  -- registered original-hypothesis check fails; mirror confirmed
+PASS                          0.3  certs/paper1/gauge/cert_gauge_colour_step5_family.py
+PASS                          6.9  certs/paper1/gauge/cert_gauge_dimensions.py
+PASS                          0.4  certs/paper1/gauge/cert_gauge_duality.py
+PASS                          0.2  certs/paper1/gauge/cert_gauge_fano_heawood.py
+PASS                          0.2  certs/paper1/gauge/cert_gauge_galois_component.py
+PASS                          0.4  certs/paper1/gauge/cert_gauge_group_psl27.py
+PASS                         16.9  certs/paper1/gauge/cert_gauge_integral_cohomology.py
+PASS                         55.3  certs/paper1/gauge/cert_gauge_klein_quartic.py
+PASS                          7.2  certs/paper1/gauge/cert_gauge_nerve.py
+PASS                          0.4  certs/paper1/gauge/cert_gauge_steinberg_triplet.py
+PASS                          0.5  certs/paper1/gauge/independent_gauge_colour_global_h1.py
+PASS                          0.3  certs/paper1/gauge/independent_gauge_colour_local_cohomology.py
+PASS                          0.1  certs/paper1/gauge/independent_gauge_colour_rep_check.py
+PASS                          0.7  certs/paper1/gauge/independent_gauge_colour_selftest.py
+PASS                          0.8  certs/paper1/gauge/independent_gauge_galois_colour.py
+PASS                          0.4  certs/paper1/gauge/independent_gauge_galois_fresh.py
+PASS                          4.4  certs/paper1/gauge/independent_gauge_klein_fresh.py
+PASS                          1.0  certs/paper1/generation/cert_generation_morphism_run_all.py
+PASS                          0.0  certs/paper1/generation/cert_generation_morphism_step1_bands_anomalies.py
+PASS                          0.1  certs/paper1/generation/cert_generation_morphism_step2_lift_czprime.py
+PASS                          0.0  certs/paper1/generation/cert_generation_morphism_step3_correspondence.py
+PASS                          0.3  certs/paper1/generation/cert_generation_morphism_step4_anchorflip.py
+PASS                          0.0  certs/paper1/generation/cert_generation_morphism_step5_residue.py
+PASS                          0.2  certs/paper1/generation/cert_generation_morphism_step6_controls.py
+PASS                          1.1  certs/paper1/generation/cert_generation_run_all.py
+PASS                          0.0  certs/paper1/generation/cert_generation_sanity_audit_enum.py
+PASS                          0.0  certs/paper1/generation/cert_generation_sanity_audit_spotchecks.py
+PASS                         12.7  certs/paper1/generation/cert_generation_sanity_basic.py
+PASS                          0.0  certs/paper1/generation/cert_generation_sanity_control_twoobj.py
+PASS                          0.0  certs/paper1/generation/cert_generation_sanity_design.py
+PASS                          0.0  certs/paper1/generation/cert_generation_sanity_designC.py
+PASS                          1.6  certs/paper1/generation/cert_generation_sanity_feasibility.py
+PASS                          0.0  certs/paper1/generation/cert_generation_sanity_tractability.py
+PASS                         87.7  certs/paper1/generation/cert_generation_sanity_wide.py
+PASS                          0.0  certs/paper1/generation/cert_generation_step0_dictionary.py
+PASS                          0.4  certs/paper1/generation/cert_generation_step1_lemmas.py
+PASS                          0.0  certs/paper1/generation/cert_generation_step2_cr.py
+PASS                          0.0  certs/paper1/generation/cert_generation_step3_cz.py
+PASS                          0.0  certs/paper1/generation/cert_generation_step4_band11_12.py
+PASS                          0.0  certs/paper1/generation/cert_generation_step5_controls.py
+PASS                          0.0  certs/paper1/generation/cert_generation_step6_convention_audit.py
+PASS                          0.2  certs/paper1/generation/cert_generation_step7_measure.py
+PASS                          3.4  certs/paper1/generation/cert_generation_suite.py
+PASS                          0.2  certs/paper1/generation/independent_generation_enum.py
+PASS                          3.1  certs/paper1/generation/independent_generation_morphism_checks.py
+PASS                          0.0  certs/paper1/generation/independent_generation_t0_libtest.py
+PASS                          0.2  certs/paper1/generation/independent_generation_t1_main.py
+PASS                          1.7  certs/paper1/generation/independent_generation_t2_crosscheck.py
+PASS                          0.2  certs/paper1/generation/independent_generation_t3_controls.py
+PASS                          0.0  certs/paper1/generation/independent_generation_t4_exterior.py
+PASS                          0.2  certs/paper1/generation/independent_generation_t5_cardinality.py
+PASS                          0.2  certs/paper1/generation/independent_generation_t6_margin.py
+PASS                          0.4  certs/paper1/weak/cert_weak_canonical_cover.py
+PASS                          1.1  certs/paper1/weak/cert_weak_doublet.py
+PASS                          0.2  certs/paper1/weak/cert_weak_galois_action.py
+PASS                          0.3  certs/paper1/weak/cert_weak_point_stabiliser.py
+PASS                          0.0  certs/paper1/weak/independent_weak_galois.py
+PASS                          0.0  certs/paper2/lattice/cert_lattice_clifford_step0_gram.py
+PASS                          0.1  certs/paper2/lattice/cert_lattice_clifford_step1_warmup.py
+PASS                          0.1  certs/paper2/lattice/cert_lattice_clifford_step2_centre.py
+PASS                          0.0  certs/paper2/lattice/cert_lattice_clifford_step3_spin_lift.py
+PASS                          0.1  certs/paper2/lattice/cert_lattice_clifford_step4_trace_identities.py
+PASS                          0.5  certs/paper2/lattice/cert_lattice_clifford_step5_uniqueness.py
+PASS(refutation-record)       0.5  certs/paper2/lattice/cert_lattice_clifford_step6_duality_det.py  -- module's own checks pass; the registered branch bit is reported separately and was refuted (det = -1)
+PASS                          0.6  certs/paper2/lattice/cert_lattice_deck_conductor.py
+PASS                          1.3  certs/paper2/lattice/cert_lattice_fields.py
+PASS                          0.9  certs/paper2/lattice/cert_lattice_forced_gram.py
+PASS                          0.3  certs/paper2/lattice/cert_lattice_parity_step1_canonical_identification.py
+PASS                          0.2  certs/paper2/lattice/cert_lattice_parity_step2_h1G_duality.py
+PASS                          0.9  certs/paper2/lattice/cert_lattice_parity_step3_category_duality.py
+PASS(refutation-record)       0.3  certs/paper2/lattice/cert_lattice_parity_step4_component_h1_h3.py  -- the registered 'duality-even' wording is refuted for the realized duality; the corrected parity table is the finding
+PASS                          0.3  certs/paper2/lattice/cert_lattice_parity_step5_parity_table.py
+PASS                          0.3  certs/paper2/lattice/cert_lattice_rm_structure.py
+PASS                          4.7  certs/paper2/lattice/cert_lattice_salem.py
+PASS                          0.3  certs/paper2/lattice/cert_lattice_salem_deformation.py
+PASS                          0.8  certs/paper2/lattice/cert_lattice_trace_form.py
+PASS                          0.3  certs/paper2/lattice/independent_lattice_clifford_claims_1_2_3.py
+PASS                          0.9  certs/paper2/lattice/independent_lattice_clifford_duality.py
+PASS                          0.4  certs/paper2/lattice/independent_lattice_clifford_uniqueness.py
+PASS                          0.5  certs/paper2/lattice/independent_lattice_deck_fresh.py
+PASS                          0.5  certs/paper2/lattice/independent_lattice_exploratory.py
+PASS                          0.2  certs/paper2/lattice/independent_lattice_fields.py
+PASS                          0.5  certs/paper2/lattice/independent_lattice_forced_shape.py
+PASS                          0.7  certs/paper2/lattice/independent_lattice_ideal_lattice.py
+PASS                          1.1  certs/paper2/lattice/independent_lattice_obstruction.py
+PASS                          0.0  certs/paper2/lattice/independent_lattice_parity_common.py
+PASS                          0.2  certs/paper2/lattice/independent_lattice_parity_part1_steinberg_duality.py
+PASS                          0.1  certs/paper2/lattice/independent_lattice_parity_part2_galois.py
+PASS                          0.1  certs/paper2/lattice/independent_lattice_parity_part3_unit.py
+PASS                          0.0  certs/paper2/lattice/independent_lattice_parity_part4_c3_cohomology.py
+PASS                          0.0  certs/paper2/lattice/independent_lattice_parity_part5_spt.py
+PASS                          0.5  certs/paper2/lattice/independent_lattice_parity_run_all.py
+PASS                          0.3  certs/paper2/lattice/independent_lattice_rm.py
+PASS                          0.5  certs/paper2/rayclass/cert_rayclass_alpha_prime_arithmetic.py
+PASS                        110.2  certs/paper2/rayclass/cert_rayclass_e3_canonicity.py
+PASS                         13.0  certs/paper2/rayclass/cert_rayclass_flavour_targets_strict.py
+PASS                          0.7  certs/paper2/rayclass/cert_rayclass_gate_step1_curve_conductor_cm.py
+PASS                          0.2  certs/paper2/rayclass/cert_rayclass_gate_step2_division_field.py
+PASS                          0.3  certs/paper2/rayclass/cert_rayclass_gate_step3_tower_recompute.py
+PASS                          5.3  certs/paper2/rayclass/cert_rayclass_gate_step4_containment.py
+PASS                        184.2  certs/paper2/rayclass/cert_rayclass_gate_step5_full_field.py
+PASS                          0.2  certs/paper2/rayclass/cert_rayclass_gate_step6_frobenius_character.py
+PASS                          0.5  certs/paper2/rayclass/cert_rayclass_k_linearity_check.py
+PASS                          0.2  certs/paper2/rayclass/cert_rayclass_tower_step1_subfields_disc.py
+PASS                          0.2  certs/paper2/rayclass/cert_rayclass_tower_step2_galois_d4_fixedC4.py
+PASS                          0.2  certs/paper2/rayclass/cert_rayclass_tower_step3_rayclass.py
+PASS                          0.2  certs/paper2/rayclass/cert_rayclass_tower_step4_conductor_disc.py
+PASS                          0.6  certs/paper2/rayclass/cert_rayclass_tower_step5_frobenius_hecke.py
+PASS                          0.2  certs/paper2/rayclass/cert_rayclass_tower_step6_theta_newform.py
+PASS                          0.0  certs/paper2/rayclass/independent_rayclass_alpha_prime.py
+PASS                        224.5  certs/paper2/rayclass/independent_rayclass_gate_curve_cm.py
+PASS                          0.2  certs/paper2/rayclass/independent_rayclass_gate_deuring.py
+PASS                          0.2  certs/paper2/rayclass/independent_rayclass_gate_psi3_ML.py
+PASS                        208.8  certs/paper2/rayclass/independent_rayclass_gate_run_all.py
+PASS                          0.2  certs/paper2/rayclass/independent_rayclass_gate_theta_mod3_coverage.py
+PASS                          0.3  certs/paper2/rayclass/independent_rayclass_gate_torsion_C8.py
+PASS                          0.3  certs/paper2/rayclass/independent_rayclass_psl27_over_k.py
+PASS                          0.1  certs/paper2/rayclass/independent_rayclass_tower_discriminant.py
+PASS                          0.2  certs/paper2/rayclass/independent_rayclass_tower_galois.py
+PASS                          0.2  certs/paper2/rayclass/independent_rayclass_tower_maximal_order.py
+PASS                          0.4  certs/paper2/rayclass/independent_rayclass_tower_pointcount.py
+PASS                          0.1  certs/paper2/rayclass/independent_rayclass_tower_ramification.py
+PASS                          0.0  certs/paper2/rayclass/independent_rayclass_tower_rayclass.py
+PASS                          1.1  certs/paper2/rayclass/independent_rayclass_tower_run_all.py
+PASS                          0.0  certs/paper2/rayclass/independent_rayclass_tower_theta.py
+PASS                          1.2  certs/paper2/spectra/cert_spectra_charged_v1_verify.py
+PASS                          2.4  certs/paper2/spectra/cert_spectra_charged_v2_sibling_menu.py
+PASS                          0.5  certs/paper2/spectra/cert_spectra_charged_v3_statistic.py
+PASS                          0.3  certs/paper2/spectra/cert_spectra_neutral_v1_verify_pell.py
+PASS                          0.4  certs/paper2/spectra/cert_spectra_neutral_v2_audit.py
+PASS                          0.3  certs/paper2/spectra/cert_spectra_neutral_v3_statistic.py
+PASS                          0.0  certs/paper2/spectra/cert_spectra_shadow_step1_exactness.py
+PASS                          0.2  certs/paper2/spectra/cert_spectra_shadow_step2_grammar.py
+PASS                          6.8  certs/paper2/spectra/cert_spectra_shadow_step3_jointnull.py
+PASS                          0.0  certs/paper2/spectra/cert_spectra_shadow_step4_sideinventory.py
+PASS                          0.1  certs/paper2/stark/cert_stark_regulator_step1_setup_pins.py
+PASS                          0.1  certs/paper2/stark/cert_stark_regulator_step2_claim1_descent.py
+PASS                          0.5  certs/paper2/stark/cert_stark_regulator_step3_claim2_lattice.py
+PASS                          0.5  certs/paper2/stark/cert_stark_regulator_step4_claim2_character.py
+PASS                          0.2  certs/paper2/stark/cert_stark_regulator_step5_claim3_quadratic.py
+PASS                          0.5  certs/paper2/stark/cert_stark_step10_stark_lside.py
+PASS                          0.6  certs/paper2/stark/cert_stark_step11_stark_unit.py
+PASS                          0.3  certs/paper2/stark/cert_stark_step12_stark_decision.py
+PASS                          1.3  certs/paper2/stark/cert_stark_step13_bar_enum2.py
+PASS                          0.7  certs/paper2/stark/cert_stark_step1_tower_torsion.py
+PASS                          0.9  certs/paper2/stark/cert_stark_step2_characters_theta.py
+PASS                          0.5  certs/paper2/stark/cert_stark_step3_units_classnumbers.py
+PASS                          0.3  certs/paper2/stark/cert_stark_step4_fence.py
+PASS                          2.0  certs/paper2/stark/cert_stark_step5_bar_enum1.py
+PASS                         15.7  certs/paper2/stark/cert_stark_step6_lemma_d0.py
+PASS                          0.4  certs/paper2/stark/cert_stark_step7_spectral.py
+PASS                         16.0  certs/paper2/stark/cert_stark_step8_quarantine_d5.py
+PASS                          0.2  certs/paper2/stark/cert_stark_step9_cs_period.py
+PASS                          0.0  certs/paper2/stark/independent_stark_regulator_check1_field.py
+PASS                          0.1  certs/paper2/stark/independent_stark_regulator_check2_kummer.py
+PASS                          0.3  certs/paper2/stark/independent_stark_regulator_check3_regulators.py
+PASS                          0.0  certs/paper2/stark/independent_stark_regulator_check4_brauer.py
+PASS                          0.0  certs/paper2/stark/independent_stark_regulator_check5_galois.py
+PASS                          0.5  certs/paper2/stark/independent_stark_regulator_run_all.py
+PASS                          0.1  certs/paper2/stark/independent_stark_t1_setup.py
+PASS                          0.4  certs/paper2/stark/independent_stark_t2_lvalue.py
+PASS                          0.3  certs/paper2/stark/independent_stark_t3_stark_unit.py
+PASS                          0.2  certs/paper2/stark/independent_stark_t4_group_structure.py
+PASS                          2.0  certs/paper2/stark/independent_stark_t5_lemma_d0.py
+PASS                          0.3  certs/paper2/stark/independent_stark_t6_fence.py
+PASS                          0.3  certs/paper2/stark/independent_stark_t7_dictionary.py
+PASS                          0.0  certs/paper2/weld/cert_weld_folding_cccmnp_check.py
+PASS                          0.8  certs/paper2/weld/cert_weld_folding_hub.py
+PASS                          0.3  certs/paper2/weld/cert_weld_folding_identify.py
+PASS                          8.8  certs/paper2/weld/cert_weld_folding_reconstruct_24.py
+PASS                          0.6  certs/paper2/weld/cert_weld_folding_web.py
+PASS                          0.3  certs/paper2/weld/cert_weld_glue_step0_rebuild.py
+PASS                          0.5  certs/paper2/weld/cert_weld_glue_step1_module.py
+PASS                          2.0  certs/paper2/weld/cert_weld_glue_step2_linking_data.py
+PASS                          0.4  certs/paper2/weld/cert_weld_glue_step3_decision.py
+PASS                          0.4  certs/paper2/weld/cert_weld_lambda3_step0_build_T.py
+PASS                          0.2  certs/paper2/weld/cert_weld_lambda3_step1_semisimplicity.py
+PASS                          0.3  certs/paper2/weld/cert_weld_lambda3_step2_kernels.py
+PASS                          0.2  certs/paper2/weld/cert_weld_lambda3_step3_gate0.py
+PASS                          0.7  certs/paper2/weld/cert_weld_lambda3_step4_wedge_cube.py
+PASS                          0.8  certs/paper2/weld/cert_weld_lambda3_step5_alpha.py
+PASS                          0.2  certs/paper2/weld/cert_weld_lambda3_step6_beta.py
+PASS                          0.3  certs/paper2/weld/cert_weld_lambda3_step7_glue_and_negatives.py
+PASS                          0.0  certs/paper2/weld/cert_weld_mckay_step1_group_subgroups.py
+PASS                          0.1  certs/paper2/weld/cert_weld_mckay_step2_character_tables.py
+PASS(refutation-record)       0.3  certs/paper2/weld/cert_weld_mckay_step3_correspondence.py  -- core confirmed; the registered a3 derivation is blocked, recorded honestly by the script
+PASS                          0.1  certs/paper2/weld/cert_weld_mckay_step4_restrictions.py
+PASS                          0.1  certs/paper2/weld/cert_weld_mckay_step5_assembly.py
+PASS                          0.1  certs/paper2/weld/cert_weld_mckay_step6_aut_fold.py
+PASS                          0.1  certs/paper2/weld/cert_weld_mckay_step7_s2leg.py
+PASS                          1.6  certs/paper2/weld/cert_weld_quadratic_step0_base_layer.py
+PASS                          0.2  certs/paper2/weld/cert_weld_quadratic_step1_invariants.py
+PASS                          0.6  certs/paper2/weld/cert_weld_quadratic_step2_rho.py
+PASS                          0.4  certs/paper2/weld/cert_weld_quadratic_step3_chain_decision.py
+PASS                          0.0  certs/paper2/weld/independent_weld_folding_cccmnp_crosscheck.py
+PASS                          0.9  certs/paper2/weld/independent_weld_folding_e6hub.py
+PASS                          0.2  certs/paper2/weld/independent_weld_folding_fold_web.py
+PASS                          7.1  certs/paper2/weld/independent_weld_folding_sweep.py
+PASS                          0.5  certs/paper2/weld/independent_weld_lambda3_T_package.py
+PASS                          0.2  certs/paper2/weld/independent_weld_lambda3_freelayer.py
+PASS                          0.2  certs/paper2/weld/independent_weld_mckay_checks_A.py
+PASS                          0.2  certs/paper2/weld/independent_weld_mckay_checks_B.py
+PASS                          0.1  certs/paper2/weld/independent_weld_mckay_common.py
+PASS                          0.4  certs/paper2/weld/independent_weld_mckay_run_all.py
+PASS                          0.6  certs/paper2/weld/independent_weld_quadratic_verify.py
+PASS                          0.0  certs/paper2/weld/lib_weld_mckay.py
+
+libraries (no top-level code; imported by the scripts above):
+  certs/lib/category_core/category.py
+  certs/lib/category_core/intlinalg.py
+  certs/lib/colour_core/colour_common.py
+  certs/lib/core/category.py
+  certs/lib/core/intlinalg.py
+  certs/lib/duality_core/core/category.py
+  certs/lib/duality_core/core/intlinalg.py
+  certs/lib/foundations_registry.py
+  certs/lib/selector_core/selector_lib.py
+  certs/lib/spectral_core/core/category.py
+  certs/lib/spectral_core/core/intlinalg.py
+  certs/paper1/anomaly/lib_anomaly_eta.py
+  certs/paper1/anomaly/lib_anomaly_twist.py
+  certs/paper1/anomaly/lib_anomaly_twist_twin.py
+  certs/paper1/family/lib_family_dictionary_twin.py
+  certs/paper1/family/lib_family_pg62.py
+  certs/paper1/family/lib_family_pg62_twin.py
+  certs/paper1/family/lib_family_pg62_twin_family.py
+  certs/paper1/family/lib_family_selector.py
+  certs/paper1/family/lib_family_selector_twin.py
+  certs/paper1/family/lib_family_singer_pipeline.py
+  certs/paper1/gauge/lib_gauge_colour.py
+  certs/paper1/gauge/lib_gauge_colour_twin.py
+  certs/paper1/generation/lib_generation.py
+  certs/paper1/generation/lib_generation_morphism.py
+  certs/paper1/generation/lib_generation_twin.py
+  certs/paper2/lattice/lib_lattice_clifford.py
+  certs/paper2/lattice/lib_lattice_clifford_twin.py
+  certs/paper2/rayclass/lib_rayclass_tower_twin.py
+  certs/paper2/weld/lib_weld_gcm.py
+  certs/paper2/weld/lib_weld_glue.py
+  certs/paper2/weld/lib_weld_lambda3.py
+  certs/paper2/weld/lib_weld_lambda3_twin.py
+  certs/paper2/weld/lib_weld_mckay_twin.py
+
+excluded exploratory probes (not pass/fail suite members):
+  certs/paper1/anomaly/cert_anomaly_twist_probe4_nowitness.py
+  certs/paper1/gauge/independent_gauge_broadline_probe.py
+  certs/paper1/gauge/independent_gauge_broadline_round2.py
+  certs/paper1/gauge/independent_gauge_broadline_round3.py
+  certs/paper1/gauge/independent_gauge_broadline_round4.py

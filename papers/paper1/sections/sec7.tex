@@ -1,0 +1,764 @@
+%% papers/paper1/sections/sec7.tex
+%% Paper I, Section 7 — The generation theorem.
+
+\section{The generation theorem}\label{sec:generation}
+
+Section~\ref{sec:dichotomy} left one route open: fermion content
+together with anomaly cancellation.  This section takes that route to
+its end.  On the multiplet reading of Theorem~B, the frame's own
+matter content is anomaly-inconsistent --- the frame itself demands
+completion --- and the minimal totally chiral anomaly-consistent
+completion of the Fano multiplet $W$ exists, is unique, and is exactly
+one Standard-Model generation, presented in closed form by the
+exterior algebra of $W$.  The theorem is posed under explicit
+hypotheses --- branch~(ii) of Theorem~B, Definition~F's block-diagonal
+ambient, anomaly completeness on plain Spin structure, minimality as
+the selection principle, and the anchor at $W$ --- and each hypothesis
+is examined after the proof: the anchor is necessary
+(Proposition~\ref{prop:gen-exotic}), the internal arithmetic alone
+forces only the mirror (Proposition~\ref{prop:gen-mirror}), the
+$\mu_6$ congruence is not load-bearing
+(Remark~\ref{rem:gen-congruence-off}), and the frame dependence is
+closed quantitatively by the $\SU(5)$ morphism theorem
+(Theorem~\ref{thm:gen-frame-relativity}).
+
+\subsection{The completion problem}\label{sec:generation-problem}
+
+Throughout this section $G$ denotes the forced gauge group
+\[
+  G \;=\; \SUU \;=\; (\SU(3)\times\SU(2)\times\UU(1))/\mu_6 ,
+\]
+from the one-multiplet reading of Theorem~B with primitive hypercharge
+pair $\pm(2,-3)$, and
+\[
+  W \;=\; U \oplus H \;=\; (\mathbf{3},\mathbf{1})_{2} \oplus
+  (\mathbf{1},\mathbf{2})_{-3}
+\]
+in the integer $y$-normalisation (the Standard-Model hypercharge is
+$Y=y/6$).  The Fano symmetry group $\GL(3,\F_2)$ makes no further
+appearance in this section; the derivation of the pair $(G,W)$ from
+the pointed plane is choice-free by
+Proposition~\ref{prop:object-pointed} and
+Theorems~\ref{thm:object-cover}, \ref{thm:weak-doublet},
+\ref{thm:multiplet}, \ref{thm:dichotomy}, with the residual
+conventions absorbed into the group $\Xi$ below
+\certref{S-DICHOTOMY-1}.
+
+\begin{lemma}[the unitary dual and the descent congruence]
+\label{lem:gen-irr}
+The irreducible representations of $G$ are the labels
+\[
+  \Irr(G) \;=\; \bigl\{\, (a,b;\, d_2;\, y\in\Z) \;:\;
+  y \equiv 2t - 3\tilde p \pmod 6 \,\bigr\},
+\]
+where $(a,b)$ are $\SU(3)$ Dynkin labels with triality
+$t\equiv a-b\pmod 3$, $d_2$ is the $\SU(2)$ dimension with parity
+$\tilde p\equiv d_2-1\pmod 2$, and $y$ the integer hypercharge.
+Moreover:
+\textup{(i)} $W$ is faithful on $G$, and every member of $\Irr(G)$ is
+a subquotient of some mixed tensor power
+$W^{\otimes k}\otimes\overline W^{\otimes l}$ --- the matter universe
+of Definition~\textup{\ref{def:weighted-actions}} is the full unitary
+dual: nothing inserted, nothing excluded.
+\textup{(ii)} Restriction to the derived subgroup
+$[G,G]\cong\SU(3)\times\SU(2)$ (the kernel $\mu_6$ meets
+$\SU(3)\times\SU(2)$ trivially) defines the \emph{shape map}
+$\sigma\colon\Irr(G)\to\Irr(\SU(3)\times\SU(2))$, forgetting $y$.
+\end{lemma}
+
+\begin{proof}
+An irreducible representation of the covering group
+$\SU(3)\times\SU(2)\times\UU(1)$ is a label $(a,b;d_2;y)$, and it
+descends to $G$ iff the kernel generator
+$\xi=(z^{-2}I_3,\,z^{3}I_2,\,z)$, $z=e^{i\pi/3}$, acts trivially.  On
+the $\SU(3)$ factor the central element $z^{-2}I_3=\zeta_3^{-1}I_3$
+acts by $\zeta_3^{-t}$; on the $\SU(2)$ factor $z^3I_2=-I_2$ acts by
+$(-1)^{d_2-1}=(-1)^{\tilde p}=(z^{3})^{\tilde p}$; and the circle acts
+by $z^{y}$.  In total $\xi$ acts by $z^{-2t+3\tilde p+y}$, which is
+trivial iff $y\equiv2t-3\tilde p\pmod6$.  For (i): $W$ is faithful
+(the kernel of $W$ on the covering group is exactly $\mu_6$ by
+Lemma~\ref{lem:kernel}), and for a compact group a faithful
+representation tensor-generates the whole dual: the matrix
+coefficients of $\bigoplus_{k,l\le N}W^{\otimes k}\otimes\overline
+W^{\otimes l}$ form a conjugation-closed unital $*$-algebra separating
+the points of $G$, dense in $C(G)$ by Stone--Weierstrass, so every
+irreducible appears in some mixed tensor power by Peter--Weyl.  For
+(ii): an element of $\mu_6\cap(\SU(3)\times\SU(2))$ has $z=1$ in the
+presentation of Lemma~\ref{lem:forcing}, hence is the identity.  (The
+kernel computation, a constructive tensor-closure sweep of the full
+in-band dual, and the triviality of $\mu_6\cap(\SU(3)\times\SU(2))$
+are verified by \certref{I-GENERATION-1}.)
+\end{proof}
+
+\begin{definition}[matter contents, chirality, measure, anchor]
+\label{def:gen-matter}
+A \emph{matter content} is a finite multiset $X$ over $\Irr(G)$
+(left-handed Weyl states; multiplicities allowed; in sums, $m$ denotes
+a multiplicity, $d_2$ the $\SU(2)$ dimension, $\dim_3$ the $\SU(3)$
+dimension).
+\begin{itemize}
+\item[\textup{(i)}] $X$ is \emph{totally chiral} if the total
+representation admits no $G$-invariant fermion bilinear ---
+equivalently, no member's conjugate is a member and no member is
+self-conjugate (real or pseudoreal; a self-conjugate member is its own
+conjugate, so the first clause covers it).  Chirality is a stipulation
+of the problem, not an output; in particular no spacetime-chirality
+derivation is made anywhere in this section.
+\item[\textup{(ii)}] The \emph{measure} is $D(X)$, the total complex
+dimension of $X$, with cardinality as tiebreak.  (So that the choice
+of measure cannot silently select the winner, a cardinality-primary
+view of the same problem is decided alongside: the minimum
+\emph{cardinality} over all consistent totally chiral anchored
+completions is $3$, by an exact case analysis valid at every $D$ ---
+one- and two-member completions are impossible outright --- and the
+cardinality-primary minimiser is the same multiset
+\eqref{eq:gen-winner}; verified by \certref{I-GENERATION-5}.)
+\item[\textup{(iii)}] The \emph{anchor hypothesis}: completions are
+completions \emph{of the fixed multiplet} $W$; one minimises $D(X)$
+over multisets $X$ such that $W\cup X$ is totally chiral and
+anomaly-consistent.  Minimality is the selection principle of the
+problem, imposed rather than derived.
+\item[\textup{(iv)}] The \emph{convention group} is
+$\Xi=\{1,\ (a,b,d_2,y)\mapsto(b,a,d_2,-y)\}$ (global conjugation).
+Solutions are counted as $\Xi$-orbits of anchored pairs
+$(W,X)\sim(\bar W,\Xi X)$.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}[the convention group suffices]\label{lem:gen-convention}
+Among the label involutions generated by conjugating the colour factor
+alone and inverting $y$ alone, only the identity and the global
+conjugation $\Xi$ preserve $\Irr(G)$; consequently every documented
+convention of the construction --- the marked point, the duality side,
+$U$ versus $\bar U$, the $\theta_6$ inversion, and the
+$\chi/\bar\chi$ bit of Theorem~\textup{\ref{thm:degree6-dict}} ---
+acts on $\Irr(G)$-labels either trivially or as $\Xi$.  Moreover $\Xi$
+intertwines the $W$-anchored and $\bar W$-anchored problems: $X$ is a
+solution of the first iff $\Xi X$ is a solution of the second.
+\end{lemma}
+
+\begin{proof}
+Colour conjugation alone sends $U=(1,0;1;2)$ to $(0,1;1;2)$, whose
+congruence class is $2t-3\tilde p=2\cdot2-0=4\not\equiv2\pmod 6$: the
+image leaves $\Irr(G)$, so colour conjugation alone is not defined on
+the dual; symmetrically for $y$-inversion alone.  The composite $\Xi$
+maps the class $2t-3\tilde p$ to $-(2t-3\tilde p)$ and $y$ to $-y$,
+preserving the congruence.  Global conjugation is induced by complex
+conjugation of representations, which preserves dimensions and total
+chirality, maps each anomaly functional of
+Proposition~\ref{prop:gen-integer-layer} to $\pm$ itself (the five
+integer functionals are odd, the Witten condition and dimensions
+even), and sends $W$ to $\bar W$; hence it maps the constraint set of
+the $W$-anchored problem bijectively onto that of the $\bar
+W$-anchored problem.  (That each documented convention bit computes to
+$1$ or $\Xi$, and the full flipped re-run of the enumeration, are
+verified by \certref{I-GENERATION-2}.)
+\end{proof}
+
+\subsection{The anomaly layers}\label{sec:generation-layers}
+
+The consistency conditions come in three layers, and the provenance
+of each is part of every statement that uses it: an internal descent
+layer, a residue layer, and the classical integer anomaly layer,
+imported whole.  Keeping them separate is what makes the
+division-of-labour results of \S\ref{sec:generation-controls}
+possible.
+
+\begin{definition}[layers \textup{L0} and \textup{L-R}]
+\label{def:gen-layers}
+Let $X$ be a matter content.
+\begin{itemize}
+\item[\textup{L0}] (\emph{descent layer; internal}): membership in
+$\Irr(G)$, i.e.\ the congruence $y\equiv 2t-3\tilde p \pmod 6$ for
+every member (Lemma~\ref{lem:gen-irr}).
+\item[\textup{L-R}] (\emph{residue layer}): the mod-$3$ condition
+\[
+  \sum m\, d_2\, A(R_3) \;\equiv\; 0 \pmod 3,
+\]
+$R_3$ the $\SU(3)$ factor of a member and
+$A(R)\equiv\binom{\dim R}{3}(p-q)\bmod 3$ the dictionary congruence
+of Theorem~\ref{thm:degree6-dict}, together with the mod-$2$ condition
+\[
+  \sum m\, \dim_3\, [\,d_2\equiv 2 \bmod 4\,] \;\equiv\; 0 \pmod 2,
+\]
+Witten's $\SU(2)$ anomaly \cite{witten1982}, imported classical
+($\pi_4(\SU(2))=\Z/2$), applied to the frame's $\SU(2)=\SU(H)$ with
+$FS(H)=-1$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}[imported: the integer anomaly layer \textup{L-Z},
+and its completeness]\label{prop:gen-integer-layer}
+For a matter content $X$ of the global form $G=\SUU$ on plain Spin
+structure, anomaly consistency over the integers is the vanishing of
+the five classical functionals
+$[\SU(3)]^3$, $[\SU(3)]^2\UU(1)$, $[\SU(2)]^2\UU(1)$, $\UU(1)^3$ and
+$\mathrm{grav}^2\,\UU(1)$, evaluated over $\Z$ in the integer
+$y$-normalisation, together with the Witten condition --- which, for
+this global form, is not an independent constraint: given \textup{L0}
+it is the mod-$2$ shadow of $[\SU(2)]^2\UU(1)$
+(Lemma~\ref{lem:gen-shadow} below).  The list is \emph{complete} for
+this global form on plain Spin structure in both halves: the five
+functionals exhaust the local (perturbative) anomalies --- they are
+the coefficients of the degree-six anomaly polynomial of $G$
+\cite{okubopatera1983,okubopatera1984,davighigripaioslohitsiri2020}
+--- and $\Omega^{\mathrm{Spin}}_5(BG)=0$
+\cite{davighigripaioslohitsiri2020} leaves no further global
+(nonperturbative) constraint.
+The per-member charges are the classical closed forms
+\begin{gather*}
+  \dim(a,b) = \tfrac{1}{2}(a{+}1)(b{+}1)(a{+}b{+}2), \qquad
+  A_3(a,b) = \dim\cdot\tfrac{(a-b)(a+2b+3)(2a+b+3)}{60},\\
+  2T_3(a,b) = \dim\cdot\tfrac{a^2+b^2+ab+3a+3b}{12}, \qquad
+  2T_2(d) = \tfrac{d(d^2-1)}{6}, \qquad
+  [\,d_2 \equiv 2 \bmod 4\,].
+\end{gather*}
+Assembled over the members $(a,b;d_2;y)$ of $W\cup X$, of
+multiplicities $m$ and with $\dim_3=\dim(a,b)$ (the two mixed
+functionals doubled by the harmless overall factor $2$), the five
+vanishing conditions and the Witten condition read
+\begin{gather*}
+  \textstyle[\SU(3)]^3\colon\ \sum m\,d_2\,A_3 = 0, \qquad
+  [\SU(3)]^2\UU(1)\colon\ \sum m\,d_2\,(2T_3)\,y = 0,\\
+  \textstyle[\SU(2)]^2\UU(1)\colon\ \sum m\,\dim_3\,(2T_2)\,y = 0,
+  \qquad
+  \UU(1)^3\colon\ \sum m\,\dim_3\,d_2\,y^3 = 0,\\
+  \textstyle\mathrm{grav}^2\,\UU(1)\colon\ \sum m\,\dim_3\,d_2\,y = 0,
+  \qquad
+  \text{Witten}\colon\ \sum m\,\dim_3\,[\,d_2\equiv2\bmod4\,]
+  \equiv 0 \bmod 2.
+\end{gather*}
+This layer is the paper's named import: the functionals and their
+completeness are classical mathematics
+\cite{witten1982,davighigripaioslohitsiri2020,okubopatera1983,okubopatera1984},
+used as a black box and never re-derived.  Completeness is relative to
+plain Spin structure; the twisted reading is \S\ref{sec:sixteenth} and
+is never silently mixed in.  (The closed forms carry named
+integer-divisibility checks, with three-route mod-$3$ agreement on
+every colour irreducible of dimension at most $12$; verified by
+\certref{I-GENERATION-3}.)
+\end{proposition}
+
+\begin{lemma}[the residue layer is the $\mu_6$ shadow of the integer
+layer]\label{lem:gen-shadow}
+Given \textup{L0}, layer \textup{L-R} is exactly the
+$\mu_3\times\mu_2=\mu_6$ shadow of layer \textup{L-Z}: the mod-$3$ leg
+is the reduction of $[\SU(3)]^3$ through the degree-six dictionary,
+and on \textup{L0}-congruent members the Witten condition equals
+$[\SU(2)]^2\UU(1)$ modulo $2$.
+\end{lemma}
+
+\begin{proof}
+The mod-$3$ leg: by Theorem~\ref{thm:degree6-dict},
+$\res_{B\mu_3}c_3(R)=A(R)u^3$ with
+$A(R)\equiv\binom{\dim R}{3}(p-q)\bmod3$, so reducing the integral
+cubic condition $\sum m\,d_2\,A_3=0$ modulo $3$ gives exactly the
+displayed mod-$3$ condition on the $\mu_3$ centre classes.  The
+mod-$2$ leg: a member contributes
+$m\,\dim_3\,2T_2(d_2)\,y$ to $[\SU(2)]^2\UU(1)$.  Now
+$2T_2(d)=d(d-1)(d+1)/6$ is odd exactly when $d\equiv2\bmod4$ (if
+$d\equiv2\bmod4$ the $2$-adic valuation of the numerator is $1$,
+matching the $2$ in $6$; if $d$ is odd, $(d-1)(d+1)$ is divisible by
+$8$; if $4\mid d$, the valuation of $d$ already exceeds $1$), and
+under \textup{L0} the hypercharge has the parity of $d_2-1$
+($y\equiv2t-3\tilde p\equiv\tilde p\bmod 2$), so $y$ is odd exactly
+when $d_2$ is even.  Hence
+$m\,\dim_3\,2T_2(d_2)\,y\equiv m\,\dim_3\,[d_2\equiv2\bmod4]\pmod2$,
+member by member, and the two conditions agree modulo $2$.  (Verified
+on the full band by \certref{I-GENERATION-3}.)
+\end{proof}
+
+\begin{proposition}[$W$ is anomaly-inconsistent]\label{prop:gen-anchor}
+The charge vector of $W$ under
+\[
+  \bigl([\SU(3)]^3,\ [\SU(3)]^2\UU(1),\ [\SU(2)]^2\UU(1),\ \UU(1)^3,\
+  \mathrm{grav}^2\,\UU(1),\ \text{Witten}\bigr)
+\]
+is exactly
+\begin{equation}\label{eq:gen-anchor-vector}
+  (1,\ 2,\ -3,\ -30,\ 0,\ 1),
+\end{equation}
+whose residue class $(1\bmod 3,\ 1\bmod 2)$ is already nonzero.  Hence
+the frame's own matter is anomaly-inconsistent, and the completion
+problem of Definition~\textup{\ref{def:gen-matter}} is the frame's own
+consistency demand rather than an external question.
+\end{proposition}
+
+\begin{proof}
+Direct evaluation of the closed forms on the two members
+$U=(\mathbf3,\mathbf1)_2$ and $H=(\mathbf1,\mathbf2)_{-3}$: for
+$[\SU(3)]^3$, $A_3(1,0)=1$ with $d_2=1$ gives $1$, and $H$ is a colour
+singlet; for $[\SU(3)]^2\UU(1)$, $2T_3(1,0)=1$ and
+$1\cdot1\cdot2=2$; for $[\SU(2)]^2\UU(1)$, $2T_2(2)=1$ and
+$1\cdot1\cdot(-3)=-3$; for $\UU(1)^3$,
+$3\cdot2^3+2\cdot(-3)^3=24-54=-30$; for $\mathrm{grav}^2\,\UU(1)$,
+$3\cdot2+2\cdot(-3)=0$ (the determinant-line triviality of
+Theorem~\ref{thm:multiplet}, re-expressed); for Witten,
+$\dim_3\cdot[d_2\equiv2\bmod4]=1$ from $H$.  (Verified by
+\certref{I-GENERATION-4}.)
+\end{proof}
+
+\subsection{The theorem}\label{sec:generation-theorem}
+
+\begin{theorem}[the generation theorem]\label{thm:generation}
+Let $G=\SUU$ and
+$W=(\mathbf{3},\mathbf{1})_2\oplus(\mathbf{1},\mathbf{2})_{-3}$, and
+impose the anchor hypothesis: $X$ ranges over finite multisets over
+$\Irr(G)$ such that $W\cup X$ is totally chiral and
+anomaly-consistent (\textup{L0}; the five integer functionals of
+Proposition~\textup{\ref{prop:gen-integer-layer}} over $\Z$; Witten
+mod~$2$).  Then the minimum of $D(X)$ is $10$, attained within the
+fixed anchor $W$ by exactly one $X$; counting anchored pairs, the
+solution is a single $\Xi$-orbit $(W,X)\sim(\bar W,\Xi X)$ of the
+convention group (Definition~\textup{\ref{def:gen-matter}}\,(iv)):
+\begin{equation}\label{eq:gen-winner}
+  X \;=\; \bigl\{\, (\bar{\mathbf{3}},\mathbf{2})_{1},\
+  (\mathbf{3},\mathbf{1})_{-4},\ (\mathbf{1},\mathbf{1})_{6} \,\bigr\},
+\end{equation}
+whose hypercharges are pinned by the \emph{linear} conditions alone
+(the solution lattice has rank zero), the cubic then holding
+automatically.  $W\cup X$ is precisely one Standard-Model generation:
+$15$ left-handed Weyl states,
+\begin{equation}\label{eq:gen-hypercharges}
+  6Y \;=\; (2,\,-3,\,1,\,-4,\,6) \;=\; (d^c,\ L,\ Q,\ u^c,\ e^c),
+\end{equation}
+integer-exact, with no $\nu_R$ (a definitional consequence of the
+chirality predicate, not a finding; Remark~\textup{\ref{rem:gen-caps}}).
+Moreover, as an identity of label multisets,
+\begin{equation}\label{eq:gen-exterior}
+  W\cup X \;=\; \Lodd W \ominus \det W .
+\end{equation}
+No completion exists with $D(X)\le 9$, nor --- a certified margin ---
+with $D(X)=11$ or $12$.
+\end{theorem}
+
+The proof is a finite decision procedure, and we present it as one:
+a band bound reduces the problem to finitely many \emph{shapes}; each
+shape is decided by exact integer linear algebra plus a rank-$\le1$
+cubic; and a single structural fact --- chirality, not the cubic, is
+the operative exclusion --- empties the band below the winner.  The
+mechanical sweep is certificate content \certref{I-GENERATION-5}; every
+step of it is an exact integer computation, and the whole enumeration
+was reproduced by an independent re-implementation
+(\S\ref{sec:intro-verification}).
+
+\begin{lemma}[band bound]\label{lem:gen-band}
+For $B\ge1$, any completion $X$ with $D(X)\le B$ has shape multiset
+$\sigma(X)$ of total dimension at most $B$, and the shapes of total
+dimension $\le B$ form a finite set: $346$ nonempty shape multisets
+for $B=10$, and $832$ for $B=12$.
+\end{lemma}
+
+\begin{proof}
+Each member has dimension $\ge1$, so a completion in the band has at
+most $B$ members, each with $\dim_3\,d_2\le B$; there are finitely
+many such $\sigma$-labels and finitely many multisets of them with
+bounded total dimension.  The two censuses are computed twice --- by
+direct enumeration and by an independent generating-function count ---
+with exact agreement \certref{I-GENERATION-5}.
+\end{proof}
+
+\begin{lemma}[per-shape decision]\label{lem:gen-pershape}
+Fix a shape $s$ with members $R_1,\dots,R_k$ and unknown integer
+hypercharges $y_1,\dots,y_k$.  The anchored consistency conditions
+split as follows, and decide $s$ exactly.
+\textup{(a)}~$[\SU(3)]^3$ and the Witten condition do not involve the
+$y_i$: they are integer conditions on the shape alone, and if either
+fails (against the anchor's contribution
+\eqref{eq:gen-anchor-vector}) the shape admits no completion.
+\textup{(b)}~$[\SU(3)]^2\UU(1)$, $[\SU(2)]^2\UU(1)$ and
+$\mathrm{grav}^2\,\UU(1)$ are linear forms in the $y_i$ with integer
+coefficients determined by $s$, and \textup{L0} is a congruence
+condition; exact integer linear algebra computes the solution set: an
+affine sublattice of $\Z^k$ (possibly empty, possibly a point).
+\textup{(c)}~If the solution set pins a coordinate $y_i$ to a value
+making $R_i$ the conjugate of an anchor member or of another pinned
+member (or self-conjugate), total chirality fails identically on the
+solution set.
+\textup{(d)}~On the residual parameters the cubic $\UU(1)^3$ condition
+is decided exactly: by evaluation at residual rank zero; by exact
+integer root extraction of a univariate cubic at residual rank one
+(an identically satisfied cubic returns an explicit family, then
+tested member-by-member against chirality); residual rank $\ge2$ is
+flagged rather than searched.
+In the certified sweep, every shape of the band $D\le10$ is decided
+with zero flags; in the margin band $D=11$--$12$ exactly one shape is
+flagged at residual rank two and is decided exactly in the independent
+suite (its cubic factors into linear forms, and every solution line
+fails chirality).  At that one node the roles of the two suites
+invert --- the primary flags, the independent suite decides --- so
+its decision rests on a single suite; the inversion is disclosed at
+the protocol level in \S\ref{sec:intro-verification}.  (Direct
+computation; verified by \certref{I-GENERATION-5}.)
+\end{lemma}
+
+\begin{lemma}[chirality is the operative exclusion]
+\label{lem:gen-chirality-exclusion}
+In every shape of total dimension $\le9$ that survives the shape-level
+conditions \textup{(a)}, the linear layer \textup{(b)} pins the lone
+$\bar{\mathbf{3}}$ to $y=-2$ --- exactly the conjugate
+$(\bar{\mathbf{3}},\mathbf{1})_{-2}=\bar U$ of the anchor member $U$
+--- so total chirality, not the cubic, kills the shape.  (Direct
+computation --- this structural fact was found independently by the
+primary computation and by the independent re-implementation;
+verified by \certref{I-GENERATION-5}.)
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:generation}}]
+By Lemma~\ref{lem:gen-band} the band $D\le10$ contains $346$ shapes,
+and by Lemma~\ref{lem:gen-pershape} each is decided exactly.  The
+certified kill census: $297$ shapes fail $[\SU(3)]^3$, $31$ fail the
+Witten condition, $4$ have empty linear layer, $13$ die by pinned
+chirality (Lemma~\ref{lem:gen-chirality-exclusion} accounts for the
+sub-$10$ part), and exactly one shape admits a solution.  In
+particular the band $D\le9$ is empty --- every one of its nodes is
+decided, none survives --- and no shape in the band needs the cubic to
+be excluded: the descent congruence, the linear layer, and chirality
+do all the excluding (the congruence, in fact, excludes no node that
+the rest would not; Remark~\ref{rem:gen-congruence-off}).
+
+At $D=10$, the surviving shape is
+$\{(\bar{\mathbf3},\mathbf2),(\mathbf3,\mathbf1),(\mathbf1,\mathbf1)\}$,
+and its linear system pins the hypercharges completely.  Explicitly,
+with $y_1,y_2,y_3$ the hypercharges of the three members, the linear
+conditions against the anchor vector \eqref{eq:gen-anchor-vector}
+read
+\[
+2T_3\colon\ 2y_1+y_2=-2,\qquad
+2T_2\colon\ 3y_1=3,\qquad
+\mathrm{grav}\colon\ 6y_1+3y_2+y_3=0,
+\]
+with unique solution $(y_1,y_2,y_3)=(1,-4,6)$, which also satisfies
+\textup{L0} ($1\equiv2\cdot2-3\cdot1$, $-4\equiv2$, $6\equiv0$ modulo
+$6$); the shape conditions hold
+($[\SU(3)]^3$: $2\cdot(-1)+1=-1$ against the anchor's $+1$; Witten:
+$3\equiv1\bmod2$ against the anchor's $1$); the cubic is then
+automatic, $6\cdot1^3+3\cdot(-4)^3+1\cdot6^3=6-192+216=30$ against
+the anchor's $-30$; and $W\cup X$ is totally chiral (the conjugates
+$(\mathbf3,\mathbf2)_{-1}$, $(\bar{\mathbf3},\mathbf1)_{4}$,
+$(\mathbf1,\mathbf1)_{-6}$, $(\bar{\mathbf3},\mathbf1)_{-2}$,
+$(\mathbf1,\mathbf2)_{3}$ of the five members are not members, and no
+member is self-conjugate).  Reading off $Y=y/6$ gives
+\eqref{eq:gen-hypercharges}: one Standard-Model generation.
+Uniqueness at $D=10$ within the fixed anchor is the certified sweep;
+solutions are counted as $\Xi$-orbits
+(Lemma~\ref{lem:gen-convention}), and within the fixed anchor there
+is exactly one.
+
+The exterior identity \eqref{eq:gen-exterior} is a direct
+computation.  With $\Lambda^kW=\bigoplus_{a+b=k}\Lambda^aU\otimes
+\Lambda^bH$ and $U=(\mathbf3,\mathbf1)_2$,
+$H=(\mathbf1,\mathbf2)_{-3}$:
+\[
+\Lambda^2U=(\bar{\mathbf3},\mathbf1)_{4},\quad
+\Lambda^3U=(\mathbf1,\mathbf1)_{6},\quad
+\Lambda^2H=(\mathbf1,\mathbf1)_{-6},
+\]
+so
+\[
+\Lambda^3W=\Lambda^3U\;\oplus\;\Lambda^2U\otimes H\;\oplus\;
+U\otimes\Lambda^2H
+=(\mathbf1,\mathbf1)_{6}\oplus(\bar{\mathbf3},\mathbf2)_{1}
+\oplus(\mathbf3,\mathbf1)_{-4},
+\]
+and $\Lambda^5W=\Lambda^3U\otimes\Lambda^2H=(\mathbf1,\mathbf1)_0
+=\det W$.  Hence
+$\Lodd W=W\oplus\Lambda^3W\oplus\Lambda^5W=W\cup X\cup\{\det W\}$,
+which is \eqref{eq:gen-exterior}; the identity was also verified label
+by label against the enumeration winner by an independent construction
+\certref{I-GENERATION-7}.  (The underlying isomorphism
+$\Lodd\C^5\ominus\det\cong\bar{\mathbf5}\oplus\mathbf{10}$ is
+classical \cite{georgiglashow1974,baezhuerta2010}; no discovery credit
+attaches to it, and it is quoted here as a $\Xi'$-orbit in the sense
+of Theorem~\ref{thm:gen-frame-relativity}.)
+
+Finally, the margin: the $832-346=486$ shapes at $D=11$--$12$ are
+enumerated and decided by the same procedure
+(Lemma~\ref{lem:gen-pershape}); none yields a further solution
+\certref{I-GENERATION-5}.
+\end{proof}
+
+\subsection{The hypotheses, examined}\label{sec:generation-controls}
+
+Each hypothesis of Theorem~\ref{thm:generation} is now tested by
+running the same machinery with that hypothesis removed or weakened.
+
+\begin{proposition}[the internal arithmetic forces only the mirror]
+\label{prop:gen-mirror}
+Pose the completion problem at layers
+\textup{L0}${}+{}$\textup{L-R} only, on shapes (via the shape map
+$\sigma$ of Lemma~\textup{\ref{lem:gen-irr}}, forgetting $y$; the
+problem is then identical on both branches of Theorem~B).  The
+minimal completion of $\sigma(W)$ has $D=5$ and is unique:
+\[
+  \{(\bar{\mathbf{3}},\mathbf{1}),\ (\mathbf{1},\mathbf{2})\}
+  \;=\; \sigma(\bar W).
+\]
+The internal mod-$3$/mod-$2$ arithmetic of the construction ---
+exactly the $\mu_6$ arithmetic of Theorem~A, by
+Lemma~\textup{\ref{lem:gen-shadow}} --- alone sees only the
+\emph{mirror} of $W$ and does not force a generation.
+\end{proposition}
+
+\begin{proof}
+The anchor's residue class is $(1\bmod3,\,1\bmod2)$
+(Proposition~\ref{prop:gen-anchor}), so a completion must contribute
+$(2\bmod3,\,1\bmod2)$.  The mirror does:
+$\sigma(\bar W)$ contributes $d_2A(\bar{\mathbf3})=-1\equiv2\bmod3$
+and Witten $1$ from the doublet, at $D=5$.  Minimality and uniqueness
+are a finite enumeration over the $346$ shapes of the band, decided at
+the two residue conditions alone: direct computation, verified by
+\certref{I-GENERATION-6} and reproduced independently.  (The mod-$2$
+leg of \textup{L-R} is itself imported --- Witten's anomaly --- so
+even this mirror statement is not purely internal; the purely internal
+layer is the mod-$3$ leg.)
+\end{proof}
+
+\begin{proposition}[necessity of the anchor: the unanchored minimum is
+a colour-blind configuration]\label{prop:gen-exotic}
+Drop the anchor hypothesis, keeping all other conditions (totally
+chiral, \textup{L0}, \textup{L-Z}).  Then the minimum is not attained
+by the generation: the colour-blind multiset
+\begin{equation}\label{eq:gen-exotic}
+  X_0=\bigl\{\, (\mathbf{1},\mathbf{2})_{3}\times 3,\
+  (\mathbf{1},\mathbf{2})_{-9},\
+  (\mathbf{1},\mathbf{1})_{12},\
+  (\mathbf{1},\mathbf{1})_{-6}\times 2 \,\bigr\}
+\end{equation}
+is totally chiral, satisfies \textup{L0} and all of \textup{L-Z}, and
+has $D(X_0)=11<15=D(W\cup X)$.  The anchor hypothesis is therefore
+necessary for Theorem~\textup{\ref{thm:generation}}, and it is not an
+arbitrary choice: it is the frame's own consistency demand
+(Proposition~\textup{\ref{prop:gen-anchor}}).
+\end{proposition}
+
+\begin{proof}
+All members are colour singlets, so $[\SU(3)]^3$ and
+$[\SU(3)]^2\UU(1)$ vanish.  \textup{L0}: $3\equiv-9\equiv2\cdot0-3\cdot1
+\bmod 6$ for the doublets and $12\equiv-6\equiv0\bmod6$ for the
+singlets.  $[\SU(2)]^2\UU(1)$: $3\cdot3+(-9)=0$.
+$\mathrm{grav}^2\,\UU(1)$: $3\cdot(2\cdot3)+2\cdot(-9)+12+2\cdot(-6)
+=18-18+12-12=0$.  $\UU(1)^3$:
+$3\cdot2\cdot3^3+2\cdot(-9)^3+12^3+2\cdot(-6)^3
+=162-1458+1728-432=0$.  Witten: four doublet slots,
+$3+1\equiv0\bmod2$.  Total chirality: the conjugates
+$(\mathbf1,\mathbf2)_{-3}$, $(\mathbf1,\mathbf2)_{9}$,
+$(\mathbf1,\mathbf1)_{-12}$, $(\mathbf1,\mathbf1)_{6}$ are not
+members and no member is self-conjugate.  $D(X_0)=6+2+1+2=11$.
+(That $11$ is the unanchored minimum in the band is part of the
+certified sweep, \certref{I-GENERATION-8}.)  A companion control runs
+with chirality dropped instead: the minimal \textup{L-Z} completion
+of $W$ is then
+$\bar W=\{(\bar{\mathbf3},\mathbf1)_{-2},(\mathbf1,\mathbf2)_{3}\}$
+at $D=5$, unique and integer-pinned, with $W\cup\bar W$ vector-like
+--- chirality is what forbids the doubling, and the only condition
+that does.
+\end{proof}
+
+\begin{remark}[the $\mu_6$ congruence is not load-bearing]
+\label{rem:gen-congruence-off}
+Re-running the entire procedure on the simply-connected form
+$\SU(3)\times\SU(2)\times\UU(1)$, with unconstrained integer $y$ (no
+layer \textup{L0}), returns the same minimum $10$ and the same unique
+winner \eqref{eq:gen-winner}; every solution's hypercharge vector
+happens to satisfy the descent congruence
+\certref{I-GENERATION-8}.  Consistently, in the in-band sweep of
+Theorem~\ref{thm:generation} the congruence kills no shape that the
+integer layer and chirality would not.  The load-bearing inputs of the
+theorem are thus $W$, the anchor hypothesis, and the forced group; the
+forcing engine is the imported integer layer.  The congruence is
+consistency-compatible --- the theory selected satisfies it --- but
+does not select.
+\end{remark}
+
+\begin{remark}[scope]\label{rem:gen-caps}
+Six boundaries bind every reading of
+Theorem~\ref{thm:generation}.
+(1)~\emph{Generation count.}  All anomaly functionals are additive
+and vanish on the winner, so $k$ stacked copies of $W\cup X$ are
+anomaly-consistent for every $k\ge1$: one generation wins because
+minimality is the imposed selection principle, and no statement of
+this section counts generations --- $N_{\mathrm{gen}}=3$ sits exactly
+in the construction's blind spot.
+(2)~\emph{Hypercharge pinning.}  The integer pinning in
+\eqref{eq:gen-hypercharges} is the work of the imported linear layer,
+not of the internal dictionary.
+(3)~\emph{No $\nu_R$.}  The singlet $(\mathbf1,\mathbf1)_0$ is
+self-conjugate and charge-null, hence excluded a priori by the
+chirality predicate and trivially by minimality; its absence from the
+winner is definitional, contingent on plain Spin structure, and is
+not a finding (see \S\ref{sec:sixteenth}).
+(4)~\emph{No spacetime chirality.}  ``Left-handed'' is a labelling
+convention of the problem (Definition~\ref{def:gen-matter}); no
+spacetime-chirality derivation is made.
+(5)~\emph{Nothing continuous, nothing flavoured.}  No Yukawa
+couplings, masses, mixings, or ratios are claimed anywhere.
+(6)~\emph{Counting coincidences carry no weight.}  That $W$'s residue
+class generates $\Z/6$, or that $15+1=16$, proves nothing; only exact
+minimiser sets decide.  The conditioning is likewise fixed: the
+theorem is posed on branch~(ii) and does not decide the dichotomy;
+it is posed in Definition~F's block-diagonal ambient (the
+$\SU(5)$-ambient question is Theorem~\ref{thm:gen-frame-relativity});
+completeness of the anomaly list is relative to plain Spin structure;
+and even as a theorem the statement remains ``given the imported
+integer layer'' --- the import stays named.
+\end{remark}
+
+\begin{remark}[relation to the classical anomaly literature]
+\label{rem:gen-classical}
+The classical results run the other way: given the matter content of
+one generation, anomaly cancellation (nearly) fixes the hypercharges
+\cite{gengmarshak1989,minahanramondwarner1990}.  Here the content
+itself is the unknown, with the hypercharges pinned by the linear
+layer en route.  The residue layer belongs, in form, to the tradition
+of discrete anomaly-cancellation conditions
+\cite{ibanezross1991,ibanezross1992,banksdine1992,csakimurayama1998};
+its provenance and its exact strength are here theorems
+(Lemma~\ref{lem:gen-shadow}, Proposition~\ref{prop:gen-mirror}).
+\end{remark}
+
+\subsection{Frame relativity: restriction is a morphism of forcing
+problems}\label{sec:generation-frame}
+
+With the machinery of Theorem~\ref{thm:generation} in hand, the frame
+dependence noted in Remark~\ref{rem:frame-menu} can be closed
+two-sidedly: the ambient frame poses its own forcing problem, the two
+problems are connected by a morphism, and each side's controls
+illuminate the other's.  Two lemmas carry the structural weight.
+
+\begin{lemma}[global lift]\label{lem:gen-global-lift}
+In the ambient reading of Definition~F, the gauge group is
+$G'=S(\UU(W))=\SU(5)$ exactly, and no analogue of layer \textup{L0}
+exists ambiently.
+\end{lemma}
+
+\begin{proof}
+An element $x\in\mathfrak{u}(5)$ acts on $\Lambda^5W$ by
+$\operatorname{tr}x$, so the annihilator of $\det W$ is the tracefree
+subalgebra $\mathfrak{su}(5)$, and the full connected compact subgroup
+of $\UU(W)$ fixing $\det W$ pointwise is $\SU(5)$.  The defining
+multiplet $W=\mathbf5$ is faithful on $\SU(5)$, so no nontrivial
+central subgroup acts trivially on all admissible representations, and
+no descent congruence is available.  (The ambient stabiliser fact was
+computed and frozen before the ambient enumeration below was run;
+\certref{I-GENERATION-9}.)
+\end{proof}
+
+\begin{lemma}[span]\label{lem:gen-span}
+The weights of any nontrivial irreducible representation of $\SU(5)$
+span the full dual Cartan subalgebra; hence no nontrivial irreducible
+restricts to a colour-blind representation of $\SUU$.  In particular
+the configuration \eqref{eq:gen-exotic} is unreachable from the
+ambient frame.
+\end{lemma}
+
+\begin{proof}
+The weight set of a nontrivial irreducible is a nonempty
+Weyl-invariant subset of $\mathfrak{h}^*$ not reduced to $\{0\}$, so
+its span is a nonzero Weyl-invariant subspace; the Weyl group $S_5$
+acts irreducibly on $\mathfrak{h}^*$ (the reflection representation),
+so the span is all of $\mathfrak{h}^*$.  A colour-blind restriction
+would confine every weight to the annihilator of the
+$\mathfrak{su}(3)$ Cartan directions, a proper subspace ---
+contradiction.
+\end{proof}
+
+\begin{theorem}[frame relativity, closed two-sidedly]
+\label{thm:gen-frame-relativity}
+Pose the completion problem of
+Definition~\textup{\ref{def:gen-matter}} in the ambient frame:
+$G'=\SU(5)$ (Lemma~\textup{\ref{lem:gen-global-lift}}), anchor
+$W'=\mathbf{5}$, no congruence layer, anomaly consistency the integer
+functionals of $\SU(5)$ on plain Spin structure (complete:
+$\Omega^{\mathrm{Spin}}_5(B\SU(5))=0$
+\cite{garciaetxebarriamontero2019,wanwang2020}).  Then:
+\begin{enumerate}
+\item[\textup{(i)}] the minimal totally chiral anomaly-free ambient
+completion of $W'$ has minimum $D=10$, unique:
+$X'=\Lambda^3W'$ (the band $D\le9$ is empty, every node decided);
+\item[\textup{(ii)}] restriction along $\SUU\subset\SU(5)$ is a
+\emph{morphism of forcing problems}: $\res(W')=W$ (with hypercharge
+coweight $6Y=\diag(2,2,2,-3,-3)$) and $\res(X')=X$, the winner
+\eqref{eq:gen-winner}, label by label; indeed
+$\res\circ\Lambda^3=\Lambda^3\circ\res$, so
+$\res(\Lambda^3W')=\Lambda^3W=X$ by the computation in the proof of
+Theorem~\textup{\ref{thm:generation}}, and the two minimum-$D=10$
+statements are one identity;
+\item[\textup{(iii)}] the unanchored ambient minimum is $D=15$,
+attained exactly by the generation orbit
+$\{\bar{\mathbf5}\oplus\mathbf{10}\sim\mathbf5\oplus\bar{\mathbf{10}}\}$
+--- whereas the unanchored block-diagonal minimum is the $D=11$
+colour-blind configuration \eqref{eq:gen-exotic}, which is unreachable
+from the ambient (Lemma~\textup{\ref{lem:gen-span}}): the coarser
+menu does the anchor's exclusion work, so the anchor hypothesis is
+load-bearing blockwise but not ambiently;
+\item[\textup{(iv)}] the centre $\mu_5$ of $\SU(5)$ supports no
+analogue of the residue layer: $A(\mathbf{10})\equiv1$ and
+$A(\mathbf{15})\equiv4\pmod5$ at equal $5$-ality, so the mod-$5$
+centre class does not factor through the anomaly coefficients.
+\end{enumerate}
+Here $\Xi'$ denotes the ambient convention group, global conjugation
+$R\mapsto\bar R$ --- the restriction image of $\Xi$.  In summary: same
+anchor, same count (minimum $D=10$, $15$ Weyl states, the same
+exterior-algebra answer), different menus; the anchor demand itself is
+frame-stable ($A(W')=\pm1\neq0$), while the residue layer and the
+multiplet cardinality are frame-relative.
+\end{theorem}
+
+\begin{proof}
+(i) is the same finite decision procedure as
+Theorem~\ref{thm:generation}, run over $\Irr(\SU(5))$: band bound,
+per-shape integer conditions (here there is no congruence, and the
+only nonvacuous integer condition is the $\SU(5)$ cubic: with no
+$\UU(1)$ factor the mixed and gravitational functionals are absent,
+and $\pi_4(\SU(5))=0$ leaves no Witten-type condition), chirality;
+the certified sweep decides every node at $D\le10$ and finds the
+unique winner $\Lambda^3W'$ \certref{I-GENERATION-9}.  We claim no
+novelty for the answer itself, which is the classical
+$\bar{\mathbf5}\oplus\mathbf{10}$ content
+\cite{georgiglashow1974,baezhuerta2010}, quoted as a $\Xi'$-orbit; the
+content of the theorem is the morphism and the two-sided controls.
+(ii) The restriction of the defining $\mathbf5$ along the block
+inclusion is $\C^3\oplus\C^2$ with the central circle acting by the
+forced coweight, i.e.\ $W$ with $6Y=\diag(2,2,2,-3,-3)$
+(Lemma~\ref{lem:forcing}); restriction is a tensor functor, so it
+commutes with exterior powers, and
+$\res(\Lambda^3W')=\Lambda^3(\res W')=\Lambda^3W
+=(\mathbf1,\mathbf1)_6\oplus(\bar{\mathbf3},\mathbf2)_1\oplus
+(\mathbf3,\mathbf1)_{-4}=X$ by the exterior computation in the proof
+of Theorem~\ref{thm:generation}.  Thus restriction carries the ambient
+anchor to the block anchor and the ambient winner to the block winner:
+the two minimality theorems are related by a morphism of forcing
+problems, and their common exterior form $\Lodd\ominus\det$ is one
+identity.  (Label-by-label agreement, and the convention audit
+identifying global conjugation as the only genuine fork, are certified
+\certref{I-GENERATION-9}.)
+(iii) The unanchored ambient sweep is part of the same certificate;
+unreachability of \eqref{eq:gen-exotic} is
+Lemma~\ref{lem:gen-span}.
+(iv) $A(\Lambda^2\mathbf5)=5-4=1$ and
+$A(\operatorname{Sym}^2\mathbf5)=5+4=9\equiv4\pmod5$, while both
+representations have $5$-ality $2$: a residue condition supported on
+the centre would have to be constant on equal $5$-ality, and is not.
+\end{proof}
+
+\begin{remark}[guards on the ambient reading]\label{rem:gen-su5-guards}
+The ambient $\SU(5)$ of Theorem~\ref{thm:gen-frame-relativity} is the
+gauge group of the \emph{other} reading of Definition~F, not a
+unification group: no unification scale, proton decay, doublet--triplet
+or coupling statement is made anywhere in this paper, ``$15$ Weyl
+states'' is never written as ``the $\mathbf{15}$'', and this $\SU(5)$
+is not identified with the $\Z/5$-related data of the $\PP^4(\F_2)$
+family member in \S\ref{sec:family}.  The numerical coincidence of the
+$D=11$ values in Proposition~\ref{prop:gen-exotic} and
+\S\ref{sec:sixteenth} is likewise meaningless
+(Remark~\ref{rem:gen-caps}(6)).  The dichotomy and the frame remain
+undecided.
+\end{remark}
+
+The family-uniqueness question --- why the Fano plane and not another
+member of its family --- is \S\ref{sec:family}; the completion
+problem returns once more, under an imported twisted spin structure,
+in the logically terminal \S\ref{sec:sixteenth}; the derived
+prohibitions and the boundary of prediction are collected in
+\S\ref{sec:predictions}.

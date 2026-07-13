@@ -1,0 +1,130 @@
+%% papers/shared/notation.tex
+%% Shared notation ledger for Papers I and II: symbol macros plus a
+%% notation-table environment (and pre-filled tables).  Input this file
+%% in the PREAMBLE of each paper's main.tex, after
+%% papers/shared/macros.tex.  Article-class compatible.
+
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{longtable}
+
+%% ------------------------------------------------------------------
+%% Fields and standard sets
+%% ------------------------------------------------------------------
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}          % finite fields: \F_2, \F_8, \F_p
+\newcommand{\PP}{\mathbf{P}}         % projective space: \PP^2(\F_2)
+
+%% ------------------------------------------------------------------
+%% Group names (upright, per standard usage)
+%% ------------------------------------------------------------------
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\UU}{\mathrm{U}}         % unitary group; avoids the colour triplet U
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Spin}{\mathrm{Spin}}
+
+%% ------------------------------------------------------------------
+%% Operators
+%% ------------------------------------------------------------------
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Std}{Std}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\tors}{tors}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\SNF}{SNF}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\cond}{cond}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\trd}{trd}      % reduced trace
+\DeclareMathOperator{\Nm}{N}         % field norm: \Nm_{F_0/\Q}
+
+%% ------------------------------------------------------------------
+%% Named objects of the construction
+%% ------------------------------------------------------------------
+\newcommand{\St}{\mathrm{St}}                    % the Steinberg lattice
+\newcommand{\Hgraph}{\mathcal{H}}                % the Heawood graph
+\newcommand{\Bcat}{\mathcal{B}}                  % fixed-sector transporter category
+\newcommand{\Ccond}{\mathcal{C}}                 % the conductor subspace (Paper II)
+\newcommand{\tGamma}{\widetilde{\Gamma}}         % binary octahedral preimage
+\newcommand{\SUU}{S(\UU(3)\times\UU(2))}         % the Standard-Model global form
+\newcommand{\Lodd}{\Lambda^{\mathrm{odd}}}       % odd exterior powers
+\newcommand{\ringO}[1]{\mathcal{O}_{#1}}         % ring of integers: \ringO{L}
+
+%% ------------------------------------------------------------------
+%% Notation table environment.
+%%   \begin{notationtable} \notarow{$\St$}{the Steinberg lattice} ...
+%%   \end{notationtable}
+%% Built on longtable so a long ledger may break across pages.
+%% ------------------------------------------------------------------
+\newcommand{\notarow}[2]{#1 & #2 \\}
+\newenvironment{notationtable}{%
+  \footnotesize
+  \setlength\LTleft{0pt}\setlength\LTright{\fill}%
+  \begin{longtable}{@{}p{0.24\textwidth}p{0.70\textwidth}@{}}
+  \textbf{Symbol} & \textbf{Meaning} \\
+  \hline
+  \endhead
+}{%
+  \end{longtable}%
+}
+
+%% ------------------------------------------------------------------
+%% Pre-filled ledgers.  Each command takes one optional argument of
+%% extra \notarow lines appended at the end of the table.
+%% ------------------------------------------------------------------
+
+% Shared background (usable by both papers' preliminaries).
+\newcommand{\notationledgercore}[1][]{%
+\begin{notationtable}
+\notarow{$\F_q$; $\Z$, $\Q$, $\C$}{finite field with $q$ elements; integers, rationals, complex numbers}
+\notarow{$E=\F_2^3$}{the ambient binary $3$-space (Paper II reuses $E$ for an elliptic curve; context disambiguates)}
+\notarow{$\PP^2(\F_2)$}{the Fano plane: points the seven nonzero vectors of $E$, lines the two-dimensional subspaces}
+\notarow{$\Hgraph$}{the Heawood graph, the point--line incidence graph of $\PP^2(\F_2)$}
+\notarow{$\partial$}{the boundary map $\Z^{21}\to\Z^{14}$ of $\Hgraph$, edges oriented point $\to$ line}
+\notarow{$\St$; $V$; $\St_{\F_p}$}{the Steinberg lattice $\ker\partial$, free of rank $8$; $V=\St\otimes\Q$; $\St_{\F_p}=\St\otimes\F_p$}
+\notarow{$G$}{$\GL(3,\F_2)\cong\PSL(2,7)$, of order $168$}
+\notarow{$2\cdot G$}{$\SL(2,7)$, the universal central extension of $G$}
+\notarow{$G_p$; $A_p$}{the stabiliser of a point $p$, $G_p\cong S_4$; its unique index-two subgroup, $A_p\cong A_4$}
+\notarow{$\Gamma_p$; $\tGamma_p$}{the preimages of $A_p$, $G_p$ in $2\cdot G$: $\SL_2(\F_3)$ and the binary octahedral group}
+\notarow{$\Sigma$}{a Singer subgroup $C_7\le G$, with $N_G(\Sigma)/\Sigma=\Gal(\F_8/\F_2)$ canonically}
+\notarow{$\zeta_n$; $\mu_n$}{a primitive $n$th root of unity; the group of $n$th roots of unity}
+\notarow{$\Z[\zeta_3]$}{the Eisenstein integers; $\St^{\Sigma}\cong\Z[\zeta_3]$ with Frobenius acting as $\zeta_3$}
+\notarow{$U$, $\bar U$; $H$; $W$}{the conjugate colour triplets; the weak doublet; the multiplet $W=U\oplus H$}
+\notarow{$\iota$}{the polarity-induced outer automorphism $g\mapsto(g^{\mathsf T})^{-1}$ of $G$}
+\notarow{$\UU(n)$; $\SU(n)$}{the unitary and special unitary groups}
+\notarow{$\SUU$}{the subgroup of $\SU(5)$ preserving the splitting $\C^5=\C^3\oplus\C^2$}
+#1
+\end{notationtable}}
+
+% Paper I additions.
+\newcommand{\notationledgerpaperone}[1][]{%
+\begin{notationtable}
+\notarow{$\Bcat$}{the fixed-sector transporter category on the eight fixed-sector subgroup types}
+\notarow{$\St^A$; $C^n(\Bcat;F)$}{the $A$-fixed sublattice; bar cochains of the coefficient system $F(A)=\St^A$}
+\notarow{$\Pi$}{$H^1(\Bcat;\St_{\Z})\cong\Z^4\oplus\Z/3$}
+\notarow{$\tilde\sigma$}{the canonical oriented-chain transport of the polarity}
+\notarow{$\Psi_{a,b}$; $\Psi$}{the weight-pair action of $\SU(3)\times\SU(2)\times\UU(1)$ on $W$; $\Psi=\Psi_{2,-3}$, $\ker\Psi=\mu_6$}
+\notarow{$\Phi$}{the natural anomaly map $H^3(\Bcat;\St_\Z)\to H^3(B\Gal(\F_8/\F_2);\UU(1))$}
+\notarow{$y$; $t$; $\tilde p$}{integer hypercharge, colour triality, weak parity; $y\equiv 2t-3\tilde p \pmod 6$}
+\notarow{$\Lodd W$; $\ominus$}{$\bigoplus_{k\ \mathrm{odd}}\Lambda^k W$; formal (virtual) difference of representations}
+\notarow{$A(R)$; $D$}{the cubic anomaly coefficient of a representation $R$; the total Weyl-state count of a completion}
+\notarow{$\Xi$}{the global-conjugation convention group on irreducible-representation labels}
+#1
+\end{notationtable}}

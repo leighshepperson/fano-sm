@@ -1,0 +1,615 @@
+%% papers/paper2/sections/sec_stark.tex
+%% Paper II, Section 6 — The Stark identity and the regulator ledger.
+
+\section{The Stark identity and the regulator ledger}\label{sec:stark}
+
+This section turns to the transcendental layer.  The headline is that
+the logarithm of the Salem number is an $L$-function derivative:
+\[
+  L'(0,\psi)=\log\lambda .
+\]
+Around this identity we construct the Stark unit of $K_{(3)}/K$
+exactly, prove a descent identity expressing it in the Salem data by a
+Kummer argument, and compute every regulator of the tower in closed
+form, with every constant named.  Nothing conjectural enters: the only
+analytic inputs are Stark's rank-one theorem in its \emph{proven}
+imaginary-quadratic case \cite{stark1980,tate1984} and the Dirichlet
+class number formula in its $S$-unit form \cite{tate1984}.
+
+Notation is that of Definitions~\ref{def:salem-field}
+and~\ref{def:tower}.  We write $\mathfrak p_3=3\ringO{K}$ for the
+(inert) prime of $K$ above $3$, so $\Nm\mathfrak p_3=9$; in $M_L$
+there is a unique prime $P_3$ above $3$, with ramification index
+$e(P_3\mid 3)=4$ and residue degree $f(P_3\mid 3)=2$; the torsion of
+$\ringO{M_L}^\times$ is $\mu_6$ and its unit rank is $3$
+\certref{II-STARK-1}.
+
+\subsection{Stark's theorem in the rank-one imaginary-quadratic case}
+\label{sec:stark-setting}
+
+We recall the setting of the rank-one abelian Stark conjecture in the
+form we use it \cite{tate1984,stark1980}.  Let $M/K$ be a finite
+abelian extension, and let $S$ be a finite set of places of $K$
+containing the archimedean places and all places ramified in $M$, with
+$|S|\ge 2$, such that some $v\in S$ splits completely in $M$.  For a
+character $\chi$ of $\Gal(M/K)$ the $S$-imprimitive $L$-function
+$L_S(s,\chi)$ then vanishes at $s=0$ to order at least one, and the
+conjecture predicts an $S$-unit $\varepsilon_S$ of $M$ --- a
+\emph{Stark unit} --- with
+\begin{equation}\label{eq:stark-formula}
+  L'_S(0,\chi)\;=\;-\frac{1}{e}\sum_{\sigma\in\Gal(M/K)}
+  \chi(\sigma)\,\log\bigl\|\sigma(\varepsilon_S)\bigr\|_w ,
+  \qquad e=|\mu(M)| ,
+\end{equation}
+for a fixed place $w$ of $M$ above the split place $v$ (here
+$\|x\|_w=|x|^2$ at a complex place), together with the abelian
+condition that $M(\varepsilon_S^{1/e})/K$ be abelian.  When $K$ is
+imaginary quadratic this is a \emph{theorem} of Stark
+\cite{stark1980}; see also \cite[Ch.~IV]{tate1984}.
+
+\begin{lemma}[the hypotheses hold]\label{lem:stark-hypotheses}
+For $K=\Q(\sqrt{-7})$, $M=K_{(3)}=M_L$ and
+$S=\{v_\infty,\mathfrak p_3\}$, the hypotheses of Stark's proven case
+are satisfied: $v_\infty$ is complex and splits completely in the
+totally complex $M_L$; $\mathfrak p_3$ is the only place ramified in
+$M_L/K$ and is totally ramified there; and $|S|=2$.  Moreover, since
+the unique finite place of $S$ divides $\cond\psi=(3)$, the Euler
+factor of $\psi$ at $\mathfrak p_3$ is already trivial and
+$L_S(s,\psi)=L(s,\psi)$.
+\end{lemma}
+
+\begin{proof}
+$M_L$ is totally complex (signature $(0,4)$: its subfield $K$ is
+imaginary), and every archimedean place of an abelian extension of an
+imaginary quadratic field lies above the complex place with trivial
+decomposition group: $v_\infty$ splits completely.  By
+Theorem~\ref{thm:rayclass}(ii)--(iii), $\mathfrak p_3$ is the only
+ramified place, totally ramified with $e=4$.  The Euler-factor claim
+is the definition of the $S$-imprimitive $L$-function.
+\end{proof}
+
+\begin{remark}[a precision point]\label{rem:e-vs-ram}
+In \eqref{eq:stark-formula} the integer $e$ is the number of roots of
+unity of $M_L$, $e=|\mu(M_L)|=6$; it is \emph{not} a ramification
+index (that of $P_3$ in $M_L/K$ is $4$).  An earlier working record
+conflated the two; the correction is part of the certified record.
+\end{remark}
+
+\subsection{The Stark unit and the descent identity}
+\label{sec:stark-unit}
+
+\begin{theorem}[the Stark unit, exactly]\label{thm:stark-unit}
+The Stark unit $\varepsilon_S$ of $K_{(3)}/K$ for
+$S=\{v_\infty,\mathfrak p_3\}$, whose existence is Stark's theorem
+(Lemma~\textup{\ref{lem:stark-hypotheses}}), is canonical up to the
+torsion $\mu(M_L)=\mu_6$; for the normalisation within that orbit
+fixed by the descent identity \eqref{eq:descent} below, it is the
+algebraic number with minimal polynomial
+\begin{equation}\label{eq:stark-minpoly}
+  x^8+36x^6+270x^4+4131x^2+729
+\end{equation}
+over $\Q$; it satisfies $\Q(\varepsilon_S)=M_L$ (so
+$K(\varepsilon_S)=K_{(3)}$: the Stark unit generates the ray class
+field), $(\varepsilon_S)=P_3^{\,3}$, and
+$\Nm_{M_L/K}(\varepsilon_S)=-27$.
+\end{theorem}
+
+\begin{proof}
+This is the certified construction-and-identification step
+\certref{II-STARK-3}.  The candidate is produced by the classical
+Kronecker-limit route: the partial zeta derivatives
+$\zeta'_S(0,\sigma_k)$ of the four classes of $\Cl_{(3)}(K)$ are
+computed with rigorous tail bounds, the target vector
+$t_k=-6\,\zeta'_S(0,\sigma_k)$ is matched by Siegel-function values at
+$(1+\sqrt{-7})/2$ of modulus $(3)$, and the algebraic number with
+those conjugate absolute values is recognised (minimal polynomial
+recovered at two working precisions, integral to $150$+ digits, within
+pre-set degree and height bounds).  The identification is then made
+exact: \eqref{eq:stark-minpoly} is irreducible over $\Q$ and splits
+into eight linear factors over $M_L$, so
+$\varepsilon_S\in M_L$ and $\Q(\varepsilon_S)=M_L$ by degree; the
+ideal factorisation $(\varepsilon_S)=P_3^{\,3}$ and the norm are exact
+computations; the Galois orbit of the exact unit reproduces the target
+vector $t_k$ (residuals below $4.5\times10^{-131}$ in the independent
+re-implementation, with a further cross-check to $3.5\times10^{-91}$);
+and a Kronecker height-gap argument \cite{kronecker1857} pins the
+Stark unit up to torsion, so the numerical agreement certifies the
+exact identification rather than an approximation.  Class-group and
+unit-lattice data underlying the computation are unconditional
+(\texttt{bnfcertify} \cite{parigp}).
+\end{proof}
+
+\begin{lemma}[descent to the Salem field; the Kummer argument]
+\label{lem:stark-descent}
+Inside $M_L$:
+\begin{enumerate}
+\item[(i)] $\varepsilon_S^{\,2}$ lies in the embedded Salem field
+$L=\Q(\lambda)$; exactly,
+$\varepsilon_S^{\,2}=-24-21\lambda+6\lambda^2+3\lambda^3$, so
+$\Q(\varepsilon_S^{\,2})=L$ as subfields of $M_L$, and the minimal
+polynomial of $\varepsilon_S^{\,2}$ is
+$y^4+36y^3+270y^2+4131y+729$.
+\item[(ii)] $-\varepsilon_S^{\,2}/3$ is a square in $L^\times$:
+with
+\[
+  \beta=\frac{\lambda-1}{\lambda^{2}},\qquad
+  \Nm_{L/\Q}(\beta)=-3,\qquad v_{P}(\beta)=1
+\]
+(where $P=(\lambda-1)$ is the prime of $L$ above $3$), one has
+$\varepsilon_S^{\,2}=-3\beta^2$ exactly.
+\item[(iii)] Consequently the descent identity
+\begin{equation}\label{eq:descent}
+  \varepsilon_S\;=\;\sqrt{-3}\;\frac{\lambda-1}{\lambda^{2}}
+\end{equation}
+holds for one root of \eqref{eq:stark-minpoly}, the sign orbit being
+absorbed by $\mu_6$; and $L(\varepsilon_S)=L(\sqrt{-3})=M_L$: the
+quadratic extension the Stark unit generates over the Salem field is
+exactly the $\sqrt{-3}$ layer.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i)~The octic \eqref{eq:stark-minpoly} is even: it equals $q(x^2)$
+for $q(y)=y^4+36y^3+270y^2+4131y+729$, so $q(\varepsilon_S^{\,2})=0$.
+Since $\Q(\varepsilon_S)=M_L$ has degree $8$
+(Theorem~\ref{thm:stark-unit}) and
+$[\Q(\varepsilon_S):\Q(\varepsilon_S^{\,2})]\le2$, the field
+$\Q(\varepsilon_S^{\,2})$ has degree at least $4$; and $q$ has degree
+$4$, so the degree is exactly $4$ and $q$ is the (irreducible)
+minimal polynomial.  That this quartic subfield is the embedded Salem
+field, with the displayed coordinates, is an exact linear solve in
+$M_L$, certified \certref{II-STARK-3}.
+
+(ii)~$\Nm_{L/\Q}(\lambda-1)=f(1)=-3$ and
+$\Nm_{L/\Q}(\lambda)=f(0)=1$, so $\Nm_{L/\Q}(\beta)=-3$; since
+$|{\Nm}(\lambda-1)|=3$ is prime, $(\lambda-1)$ is prime, necessarily
+the unique prime $P$ of $L$ above $3$ (Lemma~\ref{lem:dedekind}), and
+$v_{P}(\beta)=v_P(\lambda-1)-2v_P(\lambda)=1$.  The identity
+$\varepsilon_S^{\,2}=-3\beta^2$ is, by (i), the polynomial congruence
+\[
+  -3(\lambda-1)^2\;\equiv\;
+  \lambda^{4}\,\bigl(-24-21\lambda+6\lambda^2+3\lambda^3\bigr)
+  \pmod{f(\lambda)},
+\]
+a direct computation in $\Z[\lambda]/(f)$, verified exactly
+\certref{II-STARK-3}.
+
+(iii)~By (ii), $(\varepsilon_S/\beta)^2=-3$, so
+$\varepsilon_S=\pm\sqrt{-3}\,\beta$; replacing $\varepsilon_S$ by a
+$\mu_6$-associate (which the Stark formalism permits: the unit is
+pinned up to torsion) fixes the sign as displayed.  Since
+$\beta\in L$ and $\sqrt{-3}\notin L$,
+$L(\varepsilon_S)=L(\sqrt{-3})=M_L$
+(Proposition~\ref{prop:field-picture}(g)).  As a consistency check on
+ideals: $(\sqrt{-3})=P_3^{\,2}$ in $M_L$ (as $(3)=P_3^4$), and $P$ is
+inert in $M_L/L$ --- $e(3,M_L/\Q)=4=e(3,L/\Q)$ forces
+$e(P_3\mid P)=1$, and $\Nm_L(P)=3$ with $\Nm_{M_L}(P_3)=9$ forces
+$f(P_3\mid P)=2$ --- so $P\ringO{M_L}=P_3$ and
+$(\varepsilon_S)=P_3^{\,2}\cdot P_3=P_3^{\,3}$, agreeing with
+Theorem~\ref{thm:stark-unit}.
+\end{proof}
+
+\subsection{The Stark identity}\label{sec:stark-theorem}
+
+\begin{theorem}[the Stark identity]\label{thm:stark-identity}
+Let $\psi$ be the conductor-$(3)$ quartic ray class character of
+$K=\Q(\sqrt{-7})$ and $\lambda$ the Salem root of $f$.  Then, exactly,
+\begin{equation}\label{eq:stark-identity}
+  L'(0,\psi)\;=\;\log\lambda .
+\end{equation}
+Moreover, inside the certified $S$-unit lattice of $M_L$, let $G_0$ be
+the subgroup generated by $\mu(M_L)$, the Galois orbit of $\lambda$,
+and the Galois orbit of $\lambda-1$, and let $H$ be the subgroup
+generated by $\mu(M_L)$, the eight conjugates of $\varepsilon_S$, and
+the same $(\lambda-1)$-orbit.  Then:
+\begin{enumerate}
+\item[(i)] $\varepsilon_S\notin G_0$ but $\varepsilon_S^{\,2}\in G_0$,
+and $[\,\langle G_0,\varepsilon_S\rangle:G_0\,]=2$: the Stark unit
+group is an index-two refinement of the Salem unit group;
+\item[(ii)] $\lambda$ is primitive relative to $\varepsilon_S$: the
+least $k\ge1$ with $\lambda^k\in H$ is $k=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix the place $w$ of $M_L$ at which $\lambda$ is the real Salem root,
+and let $\sigma$ generate $\Gal(M_L/K)\cong C_4$.  First, the Galois
+alignment: $\sigma^2$ is the unique order-two element of
+$C_4=\langle\sigma\rangle$, which is the centre of $D_4$, whose fixed
+field is the biquadratic $\Q(\sqrt{-3},\sqrt{-7})$
+(Proposition~\ref{prop:field-picture}(g)); fixing
+$z\in F_0\subset\Q(\sqrt{-3},\sqrt{-7})$ (the biquadratic contains
+all three quadratic subfields, $F_0$ among them) but not $\lambda$,
+it sends $\lambda$ to the other root of
+$x^2-zx+1$, namely $\lambda^{-1}$; consequently the $4$-cycle
+$\sigma^{\pm1}$ sends $\lambda$ to the unit-circle pair.  By the descent identity \eqref{eq:descent},
+for every $k$,
+\[
+  \bigl\|\sigma^k(\varepsilon_S)\bigr\|_w
+  =\bigl|\sqrt{-3}\bigr|^2\cdot\bigl|\sigma^k(\beta)\bigr|_w^2
+  =3\,\bigl|\sigma^k(\beta)\bigr|^2 ,
+\]
+since $\sigma^k(\sqrt{-3})=\pm\sqrt{-3}$.  Writing
+$t_k=\log\|\sigma^k(\varepsilon_S)\|_w$ and evaluating
+$\beta=(\lambda-1)/\lambda^2$ on the conjugates at the fixed
+embedding:
+\begin{align*}
+  t_0&=\log3+2\log(\lambda-1)-4\log\lambda,\\
+  t_2&=\log3+2\log\bigl(\lambda(\lambda-1)\bigr)
+      =\log3+2\log(\lambda-1)+2\log\lambda,\\
+  t_1&=t_3=\log3+\log(1+z),
+\end{align*}
+using $|\lambda^{-1}-1|\,|\lambda^{-1}|^{-2}=\lambda(\lambda-1)$ for
+$t_2$, and, for $t_1=t_3$, that the unit-circle conjugates $w_c$,
+$\bar w_c$ of $\lambda$ satisfy
+$|w_c-1|^2=(w_c-1)(\bar w_c-1)=2-z'=1+z$ and $|w_c|=1$.  By
+Theorem~\ref{thm:stark-unit}, $\varepsilon_S$ \emph{is} the Stark
+unit, so Stark's formula \eqref{eq:stark-formula} applies with
+$e=|\mu(M_L)|=6$ and, by Lemma~\ref{lem:stark-hypotheses},
+$L_S=L$ for $\psi$:
+\[
+  L'(0,\psi)=-\frac16\sum_{k=0}^{3}\psi(\sigma)^k\,t_k
+  =-\frac16\Bigl(t_0-t_2\pm i\,(t_1-t_3)\Bigr)
+  =-\frac16\,(t_0-t_2)
+  =-\frac16\,(-6\log\lambda)=\log\lambda ,
+\]
+where $\psi(\sigma)=\pm i$ (either sign gives the same value, as
+$t_1=t_3$) and $t_0-t_2=-6\log\lambda$ from the displayed values.
+This proves \eqref{eq:stark-identity}.
+
+(i) and (ii) are decided by exact integer linear algebra in the
+certified $S$-unit lattice of $M_L$ (no floating point), and the
+verdicts are invariant under the residual conjugation and
+Galois-relabelling conventions \certref{II-STARK-3}.  For (i):
+$\varepsilon_S^{\,2}\in G_0$ is immediate from
+$\varepsilon_S^{\,2}=-3\beta^2$ (and
+$3=-\Nm_{L/\Q}(\lambda-1)\in G_0$ up to the recorded torsion), while
+$\varepsilon_S\notin G_0$ is a parity obstruction: in the certified
+fundamental-unit coordinates every generator of $G_0$ has even first
+coordinate, and $\varepsilon_S$ has first coordinate $-1$.  Hence the
+index is exactly $2$.  For (ii), the exact witness is a lattice
+identity expressing $\lambda$ itself as a word in $\mu_6$, the
+$\varepsilon_S$-conjugates and the $(\lambda-1)$-conjugates.
+\end{proof}
+
+\begin{remark}[expected, and what is new]\label{rem:stark-expected}
+An affirmative outcome for \eqref{eq:stark-identity} was to be
+expected from CM theory, and was recorded as expected before the
+computation ran: the identity is not presented as an independent
+miracle.  The content that was not expected is exact: the minimal
+polynomial \eqref{eq:stark-minpoly}, the descent identity
+\eqref{eq:descent} with its Kummer argument, and the index-two
+position of the Stark unit group over the Salem unit group with
+$\lambda$ primitive (Theorem~\ref{thm:stark-identity}(i,ii)).
+\end{remark}
+
+\subsection{The dictionary of minted quantities}
+\label{sec:stark-dictionary}
+
+The results so far mint a specific, choice-free inventory of numbers
+and tables --- the currency in which the no-map theorem of
+Section~\ref{sec:nomap} is denominated.  We fix the inventory and its
+stratification here; the force of Section~\ref{sec:nomap} depends on
+this inventory being complete, choice-free, and frozen.
+
+\begin{definition}[the minted dictionary and its stratification]
+\label{def:dictionary}
+The \emph{minted dictionary} $\mathcal D$ is the inventory of
+quantities canonically produced, with no free choices beyond the
+documented convention orbits, by the tower of
+Section~\ref{sec:rayclass}, the gate of Section~\ref{sec:gate}, and
+Theorems~\ref{thm:stark-unit}--\ref{thm:stark-identity}; it is
+stratified as
+$\mathcal D=\mathcal D_{\mathrm{alg}}\oplus\mathcal D_{\mathrm{trans}}$,
+the algebraic entries against the transcendental ones (regulators,
+logarithms, $L$-values, periods).  The stratification is load-bearing:
+the ramification fence (Theorem~\ref{thm:fence}) constrains
+$\mathcal D_{\mathrm{alg}}$ and only $\mathcal D_{\mathrm{alg}}$.  The
+entries, each exact or certified and each invariant under the residual
+$\chi\leftrightarrow\bar\chi$ convention \certref{II-STARK-4}:
+\begin{enumerate}
+\item[(a)] the canonical tower
+$\Q\subset F_0\subset L\subset M_L=K_{(3)}$ (Definition~\ref{def:tower});
+\item[(b)] the class numbers $h(L)=h(M_L)=1$ and the unit group
+$\ringO{L}^\times=\langle-1,\lambda,1+\lambda\rangle$, unconditional
+(\texttt{bnfcertify} \cite{parigp});
+\item[(c)] $\ringO{M_L}^\times$ of rank $3$ with torsion $\mu_6$;
+\item[(d)] the regulators of the tower, given exactly in closed form
+by Theorem~\ref{thm:regulator-ledger} (and as certified reals to at
+least $50$ digits);
+\item[(e)] the discriminants $d_L=-1323=-3^3\cdot7^2$ and
+$d_{M_L}=3^6\cdot7^4$;
+\item[(f)] the trace tables of $\chi_3$ (the mod-$3$ CM residue map,
+a character only after squaring) and of the characters
+$\psi,\ \chi_{-7},\ \chi_{21},\ \chi_{-3}$ of
+Definition~\ref{def:tower}; the values are coefficient-ring data,
+represented by rational traces, not scalars of the tower
+(Remark~\ref{rem:fence-scope});
+\item[(g)] the Salem--Coxeter spectral data: $\lambda$ and its
+conjugates; the cofactor $\Phi_3^2$ of the Coxeter characteristic
+polynomial appearing in Section~\ref{sec:weld}; and the Clifford
+traces $\trd(\Gamma)\in\mu_3$ and $\trd(\Gamma^2)=\bar\zeta_3-2$
+(Theorem~\ref{thm:clifford});
+\item[(h)] the newform $\theta_\psi$ of weight $1$ and level $63$
+(Theorem~\ref{thm:rayclass}(v));
+\item[(i)] the $3$-torsion coordinate $x_0$, the value
+$\delta=\psi_2^2(x_0)$, and the identities \eqref{eq:lambda-x0}
+(Theorem~\ref{thm:gate});
+\item[(j)] the CM period of $K$, normalised as the real period
+$\Omega=1.9333117056\ldots$ of the conductor-$49$ curve $E$ (Cremona
+\texttt{49a1}), with Chowla--Selberg algebraic factor $1$ --- an
+exactness conditional on the Chowla--Selberg theorem
+\cite{selbergchowla1967}, verified numerically at two working
+precisions, not re-proved for this curve: with
+\[
+  P_\Gamma=\prod_{k=1}^{6}\Gamma(k/7)^{\chi_{-7}(k)}
+   =\frac{\Gamma(\tfrac17)\Gamma(\tfrac27)\Gamma(\tfrac47)}
+         {\Gamma(\tfrac37)\Gamma(\tfrac57)\Gamma(\tfrac67)}
+   =11.0171928758\ldots
+\]
+--- the $\Gamma(k/7)$-quotient cited by the frozen bar of
+Section~\ref{sec:nomap} --- the certified normalisation is
+$\Omega=\sqrt{2\pi}\cdot7^{-3/4}\sqrt{P_\Gamma}$ (real-lattice
+branch).  This entry rests on the Chowla--Selberg theorem as a named
+classical import; the displayed normalisation is certified
+numerically at two working precisions, and no independent exactness
+proof for this curve is claimed.
+\end{enumerate}
+\end{definition}
+
+The computations behind the dictionary ran in PARI/GP through the
+\texttt{cypari2} interface, with the primary suite at $273$ checks and
+the independent re-implementation at $167$ \certref{II-STARK-4}; no
+analytic regulator bound is load-bearing anywhere (where a statement
+could have quoted one, it was arranged not to need it).
+
+\subsection{The regulator ledger}
+\label{sec:stark-ledger}
+
+We now compute every regulator in the tower.  Two archimedean unit
+identities do most of the work; we isolate them first.
+
+\begin{lemma}[archimedean unit identities]\label{lem:unit-identities}
+In $L$, with $z=\lambda+\lambda^{-1}$ and
+$\varepsilon=2+z$ the fundamental unit of $F_0$:
+\begin{enumerate}
+\item[(i)] $\Nm_{L/F_0}(1+\lambda)=(1+\lambda)(1+\lambda^{-1})
+=2+z=\varepsilon$, and $(1+\lambda)^2=\varepsilon\lambda$;
+\item[(ii)] at the unit-circle pair $w_c,\bar w_c$ (the conjugates of
+$\lambda$ with $w_c\bar w_c=1$, $w_c+\bar w_c=z'=1-z$):
+$|1+w_c|^2=2+z'=3-z=\varepsilon^{-1}$ and $|1-w_c|^2=1+z$;
+\item[(iii)] hence, at the three places of $L$ (real $\lambda$, real
+$\lambda^{-1}$, complex pair), the logarithm vectors of the
+fundamental units are
+\[
+  \lambda:\ \bigl(\log\lambda,\ -\log\lambda,\ 0\bigr),
+  \qquad
+  1+\lambda:\ \Bigl(\tfrac12(\log\lambda+\log\varepsilon),\
+  \tfrac12(\log\varepsilon-\log\lambda),\ -\log\varepsilon\Bigr),
+\]
+the last coordinate being $\log|\cdot|^2$ at the complex place.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i)~$(1+\lambda)(1+\lambda^{-1})=2+\lambda+\lambda^{-1}=2+z
+=\varepsilon$; and $(1+\lambda)^2=1+2\lambda+\lambda^2
+=(2+z)\lambda=\varepsilon\lambda$, using $z\lambda=\lambda^2+1$.
+(ii)~$|1+w_c|^2=(1+w_c)(1+\bar w_c)=2+z'$, and
+$\varepsilon\varepsilon'=(2+z)(2+z')=4+2(z+z')+zz'=4+2-5=1$ with
+$\varepsilon'=2+z'=3-z$, so $|1+w_c|^2=\varepsilon^{-1}$; similarly
+$|1-w_c|^2=2-z'=1+z$.
+(iii)~The $\lambda$-row is immediate ($|w_c|=1$); the
+$(1+\lambda)$-row follows from (i) at the two real places
+($2\log(1+\lambda)=\log\varepsilon+\log\lambda$, and
+$1+\lambda^{-1}=(1+\lambda)/\lambda$) and from (ii) at the complex
+place.
+\end{proof}
+
+\begin{theorem}[the regulator ledger]\label{thm:regulator-ledger}
+Exactly:
+\begin{equation}\label{eq:ledger}
+  \Reg(L)=\log\lambda\cdot\log\varepsilon,\qquad
+  \Reg(M_L)=(\log\lambda)^2\log\varepsilon,\qquad
+  \Reg_S(M_L)=2\log 3\cdot(\log\lambda)^2\log\varepsilon ,
+\end{equation}
+where $\Reg_S$ is the $S$-regulator for
+$S=\{v_\infty,\mathfrak p_3\}$; the constant
+\[
+  c\;=\;2\;=\;f(P_3\mid 3)
+\]
+is the residue degree of $P_3$ over $3$, and is independent of the
+$S$-unit index of Theorem~\textup{\ref{thm:stark-identity}(i)}.
+Furthermore:
+\begin{enumerate}
+\item[(i)] the ledger is obtained by two independent agreeing routes:
+a lattice-determinant computation on fundamental-unit words, free of
+any analytic input, and the Brauer factorisation
+\begin{equation}\label{eq:brauer}
+  \zeta_{M_L,S}(s)\;=\;\zeta_{K,S}(s)\,
+  L_S(s,\psi)\,L_S(s,\psi^2)\,L_S(s,\psi^3)
+\end{equation}
+evaluated at $s=0$, certified Euler-factor-exactly for all primes
+$p<200$ \certref{II-STARK-5};
+\item[(ii)] the quartic $y^4+36y^3+270y^2+4131y+729$ --- the minimal
+polynomial of $\varepsilon_S^{\,2}$ --- defines a field isomorphic to
+$L$, the factor $5^6$ of its polynomial discriminant being absorbed
+as the square of an index: the field discriminant is untouched and
+the fence of Theorem~\textup{\ref{thm:fence}} is not breached;
+\item[(iii)] as a further exact identity,
+\begin{equation}\label{eq:bonus}
+  \Nm_{M_L/F_{V_4}}(\varepsilon_S)^2\;=\;27\,\varepsilon^{-1}
+  \;=\;27\bigl(3-\lambda-\lambda^{-1}\bigr),
+\end{equation}
+where $F_{V_4}=\Q(\sqrt{-3},\sqrt{-7})$ is the biquadratic quartic
+subfield of $M_L$ (written $F_{V_4}$: the letter $F$ is the free
+layer).
+\end{enumerate}
+The entire continuous side of the construction is thereby denominated
+in two logarithms: $\log\lambda\ (=L'(0,\psi))$ and
+$\log\varepsilon$.
+\end{theorem}
+
+\begin{proof}
+\emph{$\Reg(L)$.}  By Definition~\ref{def:salem-field},
+$\ringO{L}^\times=\langle-1,\lambda,1+\lambda\rangle$
+(unconditional).  The regulator is the absolute value of any
+$2\times2$ minor of the $2\times3$ logarithm matrix of
+Lemma~\ref{lem:unit-identities}(iii); taking the first two columns,
+\[
+  \det\begin{pmatrix}
+    \log\lambda & -\log\lambda\\[2pt]
+    \tfrac12(\log\lambda+\log\varepsilon) &
+    \tfrac12(\log\varepsilon-\log\lambda)
+  \end{pmatrix}
+  =\tfrac12\log\lambda(\log\varepsilon-\log\lambda)
+  +\tfrac12\log\lambda(\log\lambda+\log\varepsilon)
+  =\log\lambda\cdot\log\varepsilon .
+\]
+
+\emph{$\Reg(M_L)$, by the class number formula.}  $M_L$ is totally
+complex of degree $8$, so $\zeta_{M_L}$ vanishes at $s=0$ to order
+$r_1+r_2-1=3$, with leading term
+$-\bigl(h(M_L)\Reg(M_L)/w_{M_L}\bigr)s^3=-\tfrac16\Reg(M_L)\,s^3$
+(as $h(M_L)=1$, $w_{M_L}=6$).  On the other side, the Artin
+factorisation
+$\zeta_{M_L}=\zeta_K\,L(\psi)L(\psi^2)L(\psi^3)$ (the $S$-free
+version of \eqref{eq:brauer}) has, at $s=0$:
+$\zeta_K(0)=-h_K/w_K=-\tfrac12$;
+$L'(0,\psi)=L'(0,\psi^3)=\log\lambda$ (the Stark identity, applied to
+$\psi$ and $\bar\psi=\psi^3$, whose $L$-functions agree by
+reindexing the ideal sum); and, since
+$\psi^2=\chi_{-3}\circ\Nm_{K/\Q}$ (Section~\ref{sec:rayclass}) gives
+$L_K(s,\psi^2)=L(s,\chi_{-3})\,L(s,\chi_{-3}\chi_{-7})
+=L(s,\chi_{-3})L(s,\chi_{21})$,
+\[
+  L'(0,\psi^2)=L(0,\chi_{-3})\cdot L'(0,\chi_{21})
+  =\frac{2h(-3)}{w(-3)}\cdot h(21)\log\varepsilon
+  =\tfrac13\log\varepsilon
+\]
+by the Dirichlet class number formula at $s=0$ for the odd character
+$\chi_{-3}$ and the even character $\chi_{21}$.  Multiplying the four
+leading terms,
+$-\tfrac16\Reg(M_L)=(-\tfrac12)\cdot\log\lambda\cdot
+\tfrac13\log\varepsilon\cdot\log\lambda$, whence
+$\Reg(M_L)=(\log\lambda)^2\log\varepsilon$ --- the constant exactly
+$1$ because $h(M_L)=1$ and $w_{M_L}=6$ cancels
+$\tfrac12\cdot\tfrac13$.  The analytic-input-free lattice route
+reaches the same value: the certified fundamental-unit words of
+$M_L$ express $\lambda$, the circle conjugate and $1+\lambda$ in the
+fundamental units with word matrix of determinant $-8$, and the
+symbolic $3\times3$ minors of their logarithm matrix (all four
+column-drops agreeing) give covolume $8(\log\lambda)^2\log\varepsilon$,
+so $\Reg(M_L)=8/8\cdot(\log\lambda)^2\log\varepsilon$
+\certref{II-STARK-5}.
+
+\emph{$\Reg_S$, and the constant $c$.}  The $S$-unit group of $M_L$
+has rank $4$ ($S_{M_L}$ consists of the four complex places and
+$P_3$).  A fundamental system is given by the three fundamental units
+together with $\pi_3=\lambda-1$: indeed $(\lambda-1)=P_3$ in $M_L$
+(Lemma~\ref{lem:stark-descent}(iii)), so $v_{P_3}(\pi_3)=1$ generates
+the value group and the valuation sequence
+$1\to\ringO{M_L}^\times\to\ringO{M_L,S}^\times
+\xrightarrow{v_{P_3}}\Z\to0$ splits on $\pi_3$.  Form the $4\times5$
+logarithm matrix over the places of $S_{M_L}$: the unit rows are
+$(\,\cdot\,,\,\cdot\,,\,\cdot\,,\,\cdot\,,0)$ --- their $P_3$-entry
+vanishes --- and the $\pi_3$-row is $(p_1,p_2,p_3,p_4,\,-2\log3)$,
+since $\log\|\pi_3\|_{P_3}=-v_{P_3}(\pi_3)\log\Nm(P_3)=-2\log3$; the
+$S$-regulator is the absolute value of any $4\times4$ minor (all
+agree up to sign, every row summing to zero by the product formula).
+Take the minor that drops the $P_3$ column, and add the first three
+archimedean columns to the fourth: the unit rows get $0$ there (their
+archimedean entries sum to zero), and the $\pi_3$-entry becomes
+$\sum_ip_i=+2\log3$ (the product formula again, against the
+$-2\log3$ at $P_3$).  Expanding along that column, only the
+$\pi_3$-row contributes, leaving $2\log3$ times a $3\times3$ minor of
+the unit rows over three archimedean places --- which is
+$\Reg(M_L)$ --- so
+\[
+  \Reg_S(M_L)=2\log3\cdot\Reg(M_L)
+  =2\log3\,(\log\lambda)^2\log\varepsilon ,
+\]
+\emph{identically in the entries $p_i$}: the archimedean logarithms
+of $\pi_3$ drop out of the computation.  This is the independence
+claim: the ratio $\Reg_S/\Reg$ equals $\log\Nm(P_3)=
+f(P_3\mid3)\log3=2\log3$ for \emph{any} choice of fundamental
+($S$-)units, so the constant $c=2$ enters as the residue degree and
+in no other way --- in particular it does not see the index-two
+refinement of Theorem~\ref{thm:stark-identity}(i).  (The Brauer route
+prices the same constant as
+$c=w_{M_L}\,|\zeta_K(0)|\;f(\mathfrak p_3\mid3)\,
+L(0,\chi_{-3})/h_S=6\cdot\tfrac12\cdot2\cdot\tfrac13/1=2$, every
+factor a named classical constant --- $h_S$ is the $S$-class number
+of $M_L$, equal to $1$ here since $h(M_L)=1$ --- using
+$\zeta'_{K,S}(0)=\zeta_K(0)\log\Nm\mathfrak p_3=-\log3$ and the order
+audit $1+1+1+1=4=|S_{M_L}|-1$ for \eqref{eq:brauer} at $s=0$.)
+
+(ii)~is a certified computation \certref{II-STARK-5}: the polynomial
+discriminant of the quartic is exactly $-3^{21}\cdot5^6\cdot7^2$
+(the index-absorption step below uses the exact value, not merely its
+square class), its field is isomorphic to $L$
+(Lemma~\ref{lem:stark-descent}(i)), the field discriminant is
+$-1323$, and the $5^6$ sits in the index squared: $5$ does not
+ramify, and the fence stands.
+
+(iii)~$\Gal(M_L/F_{V_4})=\{1,\sigma^2\}$ with $\sigma^2$ fixing
+$\sqrt{-3}$ and $z$ and sending $\lambda\mapsto\lambda^{-1}$.  Hence,
+with $\beta=(\lambda-1)/\lambda^2$,
+\[
+  \sigma^2(\beta)=\frac{\lambda^{-1}-1}{\lambda^{-2}}
+  =\lambda-\lambda^{2},
+  \qquad
+  \beta\,\sigma^2(\beta)=\frac{(\lambda-1)\,\lambda(1-\lambda)}
+  {\lambda^{2}}=-\frac{(\lambda-1)^2}{\lambda}=2-z ,
+\]
+since $(\lambda-1)^2/\lambda=\lambda-2+\lambda^{-1}=z-2$.  Therefore
+\[
+  \Nm_{M_L/F_{V_4}}(\varepsilon_S)
+  =\bigl(\sqrt{-3}\,\beta\bigr)\bigl(\sqrt{-3}\,\sigma^2\beta\bigr)
+  =-3(2-z)=3(z-2),
+\]
+and, reducing modulo $z^2=z+5$,
+\[
+  \Nm_{M_L/F_{V_4}}(\varepsilon_S)^2=9(z-2)^2=9(z^2-4z+4)
+  =9(9-3z)=27(3-z)=27\,\varepsilon^{-1},
+\]
+using $\varepsilon(3-z)=(2+z)(3-z)=6+z-z^2=1$.  This is
+\eqref{eq:bonus}.
+\end{proof}
+
+\begin{remark}[interpretation of the constants]
+\label{rem:ledger-interpretation}
+The ledger identities are classical bookkeeping --- class number
+formula and Stark formalism --- and were recorded as such when the
+computation was registered: their value rests on the exact proof and
+on the named decomposition of every constant, never on the identities
+being surprising.  Two integers in this section share the value $2$
+and must not be identified: the constant $c=2$ of
+\eqref{eq:ledger} is the residue degree $f(P_3\mid3)$, proved above to
+be independent of the unit lattice; the index
+$[\langle G_0,\varepsilon_S\rangle:G_0]=2$ of
+Theorem~\ref{thm:stark-identity}(i) is a property of the Stark
+refinement.  An equality of small integers, by itself, identifies
+nothing; the proof of Theorem~\ref{thm:regulator-ledger} shows these
+two do not even meet.  For the same reason, a once-proposed
+identification of this constant with the order-two objects of the
+companion paper's weak sector \cite{companionI} was rejected and stays
+rejected; nothing here constructs or suggests such a map.  Finally, a
+transcription note: an earlier working record carried
+\eqref{eq:bonus} with $27\varepsilon$ in place of
+$27\varepsilon^{-1}$; the Galois computation above decides the
+orientation, and the $27\varepsilon$ branch is realised only at the
+unit-circle conjugates (where $z\mapsto z'$) --- the likely source of
+the error, now pinned by the certificate
+\certref{II-STARK-5}.
+\end{remark}
+
+\begin{remark}[what the ledger does not do]\label{rem:ledger-cap}
+The ledger mints no flavour-facing quantity: $\Reg(M_L)$ and its
+companions are transcendental-stratum entries of the dictionary, and
+every algebraic number in this section lies inside the fence of
+Theorem~\ref{thm:fence}.  Any post-hoc numerical coincidence
+involving these quantities is chargeable, with full look-elsewhere
+accounting, to the frozen null models of Section~\ref{sec:nomap} and
+Appendix~\ref{app:flavour}.
+\end{remark}

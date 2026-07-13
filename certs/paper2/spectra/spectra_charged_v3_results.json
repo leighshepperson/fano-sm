@@ -1,0 +1,101 @@
+{
+ "registration": "W3-c-R clause (V3), frozen W3-c grades",
+ "words": {
+  "mue": "q^-6 (1-q^3)^-2  [pair quotient D(3,3)/D(9,5)]",
+  "taumu": "q^-3 (1-q^3)^-3  [(3,3) word inverse]",
+  "R1": "206.783757497958529055457498354564495496",
+  "R2": "16.8135083241268215873225153326226874880"
+ },
+ "targets": {
+  "mue": "206.76828299",
+  "taumu": "16.81769184"
+ },
+ "misses_ppm_log": {
+  "mue": 74.83985326355617,
+  "taumu": -248.75683970068587
+ },
+ "window_halfwidths_log": {
+  "mue": 7.483705290145617e-05,
+  "taumu": 0.0002487877848153138
+ },
+ "null_yardstick": {
+  "family": "M_D = {q^a u3^b}, |a|<=9,|b|<=5 (frozen custodian MD block)",
+  "rho_per_unit_log_h0.1": {
+   "mue": 15.0,
+   "taumu": 15.0
+  },
+  "per_word_prob": {
+   "mue": 0.002245111587043685,
+   "taumu": 0.007463633544459414
+  }
+ },
+ "joint_probability": 1.675669015211376e-05,
+ "N_trials": {
+  "menu": 12,
+  "assignment_permutations": 2,
+  "inverse_conventions": 2,
+  "N": 48
+ },
+ "final_expected": 0.0008043211273014604,
+ "grade": "SHADOW-RECORDED",
+ "sensitivity": {
+  "Nx10": {
+   "N": 480,
+   "E": 0.008043211273014604,
+   "grade": "SHADOW-RECORDED"
+  },
+  "N/10": {
+   "N": 4.8,
+   "E": 8.043211273014604e-05,
+   "grade": "SHADOW-RECORDED"
+  }
+ },
+ "grade_flip_points": {
+  "GRAY-ZONE_at_N": 596.7765656118287,
+  "NUMEROLOGICAL_at_N": 5967.765656118287
+ },
+ "h_scale_robustness": {
+  "0.05": {
+   "rho": [
+    10.0,
+    10.0
+   ],
+   "p_joint": 7.4474178453838926e-06,
+   "E_at_N48": 0.00035747605657842686,
+   "grade": "SHADOW-RECORDED"
+  },
+  "0.1": {
+   "rho": [
+    15.0,
+    15.0
+   ],
+   "p_joint": 1.675669015211376e-05,
+   "E_at_N48": 0.0008043211273014604,
+   "grade": "SHADOW-RECORDED"
+  },
+  "0.2": {
+   "rho": [
+    12.5,
+    12.5
+   ],
+   "p_joint": 1.1636590383412334e-05,
+   "E_at_N48": 0.0005585563384037921,
+   "grade": "SHADOW-RECORDED"
+  }
+ },
+ "alternate_reading_E63_hstar_uniform": {
+  "p_joint": 0.00018618544613459732,
+  "E_at_N48": 0.008936901414460671,
+  "grade_N48": "SHADOW-RECORDED",
+  "E_at_Nx10": 0.08936901414460671,
+  "grade_Nx10": "GRAY-ZONE",
+  "E_at_Ndiv10": 0.0008936901414460671,
+  "grade_Ndiv10": "SHADOW-RECORDED"
+ },
+ "caveats": [
+  "windows keyed to REGISTERED targets (binding); V2 side note: with PDG-2024 m_tau/m_mu = 16.8170 the (3,3) miss is ~ -207.6 ppm, not -248.76 -- input pinned to the registration per W3-c T1 forensics",
+  "mu/e word remains a 3.4e3 sigma_exp NEAR-MISS; no identity claim",
+  "independence of the two windows assumed under the null (words share q; standard for the frozen yardstick)",
+  "HARD CAP unchanged: no outcome is a flavour map; F2 bar unmet"
+ ]
+}

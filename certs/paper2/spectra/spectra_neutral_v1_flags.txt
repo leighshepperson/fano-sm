@@ -1,0 +1,82 @@
+W3-c-N V1 -> V2 HANDOFF FLAG (RECORDED, not adjudicated)
+=========================================================
+Verified: all internal mathematics of thm:neutral is exactly correct
+(verify_neutral_pell.py, 32/32, ALL_CHECKS_PASSED). Below: which steps are
+FORCED arithmetic given their premises, and which are CONVENTIONS/CHOICES
+the theorem statement does not itself force. V2 must audit the choices.
+
+FORCED (theorem-internal, no freedom once the premise is accepted):
+  F-a. NN^T = 2I + J for any Fano incidence matrix; restriction of the form
+       to the sum-zero (transverse) subspace is exactly 2I. Bedrock.
+  F-b. In Z[sqrt2]: 1+sqrt2 is THE fundamental unit (norm -1); the smallest
+       totally positive unit > 1 is forced to be its square 3+2sqrt2 (both
+       verified by exhaustive small-coefficient search). B = [[6,-1],[1,0]]
+       is the companion of x^2-6x+1, the minimal polynomial of 3+2sqrt2.
+  F-c. Given the ansatz C_b = [[sqrt2,b],[b,sqrt2]] with b in Z and det = 1:
+       b = +-1 is forced (2-b^2 = 1). The two signs are conjugate by
+       diag(1,-1) and isospectral, so the SPECTRUM (hence any spectral
+       readout) is chamber-independent.
+  F-d. Given C, everything downstream is forced arithmetic:
+       C^2 has eigenvalues 3+-2sqrt2; (C^2-I)^2 has eigenvalues 12-+8sqrt2;
+       (12+8sqrt2)/(12-8sqrt2) = (3+2sqrt2)^2 = 17+12sqrt2 exactly.
+  F-e. PGL2(F3) = S4; a point stabilizer is S3 acting as full S3 on the
+       other 3 points; C^3 = 1 + Std_2 with equivariant projector I - J/3
+       and trivial line <(1,1,1)>. All standard and verified.
+
+CONVENTIONS / CHOICES (each needs a canonicity ruling or a sibling-menu
+entry in V2):
+  C-1. THE ANSATZ SHAPE ITSELF. "Preserving the transverse norm puts the
+       diagonal entries equal to sqrt2" is asserted, not derived: for a
+       symmetric 2x2 matrix, det = 1 plus symmetry does NOT force diagonal
+       (sqrt2, sqrt2); the diagonal-equals-sqrt2 step imports the norm 2 in
+       a specific way (diag entries = sqrt(norm)). Alternative imports
+       exist (e.g. C'_b = [[2,b],[b,?]] scalings, or B itself acting on the
+       plane). This is the single largest smuggle surface.
+  C-2. THE SQUARING (C^2, not C). The paper's stated reason is that C has
+       norm -1 / is a HALF-transfer and 3+2sqrt2 is the primitive TOTALLY
+       POSITIVE unit; that motivates squaring in the unit group, but using
+       the C^2-plane rather than the C-plane for the readout is a choice:
+       (C-I)^2 would give eigenvalues (sqrt2-1+-1)^2, ratio
+       ((sqrt2)/(sqrt2-2))^2 = ... a DIFFERENT number (~ 5.83 = 3+2sqrt2).
+       V2 sibling menu must include the C-based variants.
+  C-3. THE SHIFT (C^2 - I). Subtracting the identity before squaring is a
+       modeling step ("gap from unity" / mass-shift reading), not forced by
+       the incidence form. Siblings: C^2 (ratio (3+2sqrt2)/(3-2sqrt2) =
+       17+12sqrt2 as well! note: identical value), C^2+I, C^2-C, etc.
+       NOTE FOR V2: eigenvalue ratio of C^2 alone is (3+2sqrt2)^2 =
+       17+12sqrt2 = the SAME word, since (3-2sqrt2) = (3+2sqrt2)^{-1};
+       shift-then-square happens to reproduce the unit-square ratio because
+       (2+2sqrt2)(2-2sqrt2) = -4 (the shifted matrix has det -4, again
+       inverse-pair structure up to scale). So the C^2-I choice is
+       value-irrelevant here; that both roads give 17+12sqrt2 cuts BOTH
+       ways (robustness vs. more chances for the same number).
+  C-4. SQUARED-gap (singular-value-squared) readout. Using Y*Y eigenvalues
+       (i.e. squared singular values of Y_N) rather than singular values is
+       conventional for a Gram/mass-squared reading; the UNSQUARED ratio
+       would be sqrt(17+12sqrt2) = 3+2sqrt2 ~ 5.828. Both must be on the
+       sibling menu; the physics target Delta m^2_31/Delta m^2_21 is itself
+       a ratio of squared masses, which is the claimed alignment.
+  C-5. CHAMBER SIGN b=+1: pure convention, spectrally irrelevant (verified
+       isospectral). No smuggle surface.
+  C-6. TRANSVERSE-vs-FULL restriction: dropping J is forced IF the readout
+       lives on the sum-zero space, but selecting the transverse sector
+       (rather than using eigenvalue 2+7 = 9 of the full form, or the pair
+       (9,2)) is a choice; note 9/2 = 4.5 and sqrt-variants are siblings.
+  C-7. THE BRIDGE from the 7-point incidence norm to a TWO-dimensional
+       Pell plane, and from PGL2(F3) (the F_3 quotient line, not the Fano
+       F_2 geometry) to the THREE-dimensional target. Two different finite
+       geometries (F_2 plane for the norm, F_3 projective line for the
+       null direction) are glued; the theorem verifies each half but the
+       gluing (why THIS S3, why W maps INTO the S3 permutation C^3, and
+       whether Y_N is Std_2-equivariant at all -- nothing in the proof
+       makes W equivariant) is unproven convention. The claimed null
+       direction <(1,1,1)> is just the orthogonal complement of an
+       ARBITRARY isometric W's image; identifying it with the S3-trivial
+       line requires choosing W so that im(W) = Std_2, which is a choice,
+       not a theorem.
+
+MENU SEEDS FOR V2 (numeric): (1+sqrt2)^k for k=1..6 ~ 2.414, 5.828, 14.07,
+33.97, 82.01, 198.0; sqrt of readout 5.828; C-plane variants ~5.83, 34.0;
+full-form pair 9/2 = 4.5. Note k=4 IS the readout word (17+12sqrt2 =
+(1+sqrt2)^4), so the entire construction is equivalent to "the fourth power
+of the fundamental unit"; density of the menu near 34 matters for V3.

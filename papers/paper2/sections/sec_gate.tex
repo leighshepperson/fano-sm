@@ -1,0 +1,383 @@
+%% papers/paper2/sections/sec_gate.tex
+%% Paper II, Section 5 — The 3-division gate.
+
+\section{The 3-division gate}\label{sec:gate}
+
+Class field theory names $K_{(3)}$ abstractly; for an imaginary
+quadratic field the theory of complex multiplication exhibits
+generators: the ray class field of conductor $\mathfrak m$ is
+generated over the Hilbert class field by Weber-function values of the
+$\mathfrak m$-torsion of any elliptic curve with CM by the maximal
+order \cite[Ch.~II, \S5]{silverman1994}, \cite[Ch.~5]{shimura1971}.
+Here $h(K)=1$, the unit group is $\{\pm1\}$, and
+Section~\ref{sec:rayclass} supplies a canonical curve, the
+conductor-$49$ curve $E$ with $j(E)=-3375\notin\{0,1728\}$, so the
+Weber function may be taken to be the $x$-coordinate and the classical
+theory predicts $K\bigl(x(E[3])\bigr)=K_{(3)}$.  This section proves
+the precise statement and more --- the \emph{$3$-division gate}: the
+splitting field of the $3$-division polynomial of $E$ over $\Q$ is
+$M_L$ itself, the Salem number is a rational cubic in a $3$-torsion
+$x$-coordinate, and the ray class character is realised on the full
+$3$-division field through the CM action.
+
+\subsection{CM-linearity of the Klein triplet}\label{sec:gate-cm}
+
+The gate ties together two a priori unrelated $K$-structures on the
+cohomology of the Klein quartic: the representation-theoretic one (the
+Klein triplet $U$, with character field $\Q(\alpha)=K$) and the
+geometric one (the CM action of the centre of
+$\End^0(\Jac X(7))$).  The following proposition identifies them; it
+is also the substrate of the commutant lemma of
+Section~\ref{sec:nomap}.
+
+\begin{proposition}[CM-linearity of the Klein triplet]
+\label{prop:gate-cm-linearity}
+Let $U$ be the Klein triplet, with character
+$\chi_U=(3,-1,0,1,\alpha,\bar\alpha)$ and character field
+$\Q(\alpha)=K=\Q(\sqrt{-7})$, and write $G=\PSL(2,7)$.
+\begin{enumerate}
+\item[(i)] $U$ is realisable over $K$, with Schur index $m_K(U)=1$.
+\item[(ii)] $H^1(X(7),\Q)$ --- six-dimensional, with
+$H^1\otimes\C\cong U\oplus\bar U$ --- is the unique rational
+irreducible $\Q[G]$-module with complexification $U\oplus\bar U$,
+pinned by its character $\chi_U+\bar\chi_U$ (not by its dimension:
+the deleted $7$-point permutation module is a second, non-isomorphic
+rational irreducible of dimension $6$, absolutely irreducible with
+rational character and commutant $\Q$).  Its commutant is
+\[
+  \End_{\Q[G]}\bigl(H^1(X(7),\Q)\bigr)\cong K
+\]
+--- a field, not a quaternion algebra, which is exactly where
+$m_K(U)=1$ enters --- and either embedding of $K$ makes
+$H^1(X(7),\Q)$ a three-dimensional $K$-vector space on which $G$ acts
+$K$-linearly, realising the triplet over its character field.
+\item[(iii)] $\Jac X(7)\sim E^3$ with $E$ CM by $\ringO{K}$, so
+$\End^0(\Jac X(7)_{\bar\Q})\cong M_3(K)$ with centre $K$; the centre
+commutes with the image of $G$ and acts $G$-equivariantly on $H^1$,
+and since $\End_{\Q[G]}(H^1)=K$ exactly, the central CM-field action
+coincides with the character-field $K$-structure (up to
+$\alpha\leftrightarrow\bar\alpha$): the CM field of the Jacobian and
+the character field of the triplet act \emph{identically} on $H^1$,
+not merely as abstractly equal fields.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i)~is exhibited: explicit $3\times3$ matrices over $K$ generating a
+group of exactly $168$ elements isomorphic to $\PSL(2,7)$ with trace
+character exactly $\chi_U$ and $\langle\chi_U,\chi_U\rangle=1$,
+constructed independently twice (once from generators normalised as in
+\cite{fitelorenzosutherland2018}, once by a central-idempotent
+construction inside the permutation algebra $K[G/C_4]$), certified
+\certref{II-RAYCLASS-3}.
+
+(ii)~$U$ and $\bar U$ are Galois-conjugate irreducibles with character
+field $K$, so the sum $\chi_U+\bar\chi_U$ is the character of a
+rational irreducible, unique up to isomorphism, whose complexification
+is $U\oplus\bar U$; $H^1(X(7),\Q)$ realises it (classically, $H^1$ of
+the curve carries $U\oplus\bar U$ over $\C$ \cite{elkies1999}).  Its
+commutant is, by the standard dictionary, a division algebra with
+centre the character field $K$ and index the Schur index $m_K(U)=1$:
+the field $K$.  A $K$-structure then makes $H^1$ three-dimensional
+over $K$ with $K$-linear $G$-action.
+
+(iii)~The isogeny and the CM are the named imports of
+Definition~\ref{def:klein-data}(d,f).  One base-change point must be
+made explicit: the centre of
+$\End^0(\Jac X(7)_{\bar\Q})\cong M_3(K)$ consists of endomorphisms
+defined over $K$, not over $\Q$ --- yet it acts $\Q$-linearly on
+$H^1(X(7),\Q)$ all the same, because $H^1$ here is the Betti
+realisation of the complex curve, on which every
+$\bar\Q$-endomorphism of the Jacobian acts; the commutant of (ii) is
+computed on that same rational vector space, and the field of
+definition affects only Galois-equivariance, which is not claimed
+(Remark~\ref{rem:gate-cm-caveats}(2) makes the parallel point for
+the $G$-action).  The centre thus acts on $H^1$ commuting with all
+of $\Aut(X(7))$, hence lies in the commutant $K$ of (ii); being a
+field acting faithfully, it \emph{is} that commutant, up to the
+$\alpha\leftrightarrow\bar\alpha$ convention.
+\end{proof}
+
+\begin{remark}[field-of-definition caveats]\label{rem:gate-cm-caveats}
+(1)~The isogeny $\Jac X(7)\sim E^3$ is model-sensitive over $\Q$: it
+fails for the standard model $x^3y+y^3z+z^3x=0$ (point counts $(3,5)$
+over $\F_2,\F_4$, against the required $(0,14)$) and holds over $\Q$
+only for the model $C_7^0$
+\cite[Prop.~3.1]{fitelorenzosutherland2018}.  (2)~The $G$-action is
+defined over $K$, not over $\Q$: Galois permutes the automorphisms of
+the curve through the outer $\alpha\leftrightarrow\bar\alpha$
+symmetry, so ``$G$ acts $K$-linearly'' is a statement about the group
+action after base change to $K$, not about a $\Q$-rational action of a
+group scheme.  (3)~Which $K$-structure is ``the'' one is a convention
+($\alpha$ versus $\bar\alpha$).  (4)~The real cyclotomic field
+$\Q(\zeta_7)^+$ plays no role.
+\end{remark}
+
+\subsection{The division polynomial and its Galois data}
+\label{sec:gate-division}
+
+For the model $E\colon y^2+xy=x^3-x^2-2x-1$, the division-polynomial
+formulas (derived from the group law, not imported; certified
+\certref{II-RAYCLASS-5}) give
+\[
+\psi_2^2(x)=4x^3-3x^2-8x-4,\qquad
+\psi_3(x)=3x^4-3x^3-12x^2-12x-1,
+\]
+where $\psi_m$ denotes the $m$-division polynomial of $E$ (standard
+usage; no relation to the ray class character $\psi$), and
+$\gcd(\psi_3,\psi_2^2)=1$, so the roots of $\psi_3$ are exactly the
+$x$-coordinates of the eight points of exact order $3$, each root
+shared by a pair $\pm P$.
+
+\begin{lemma}[Galois data of the $3$-division polynomial]
+\label{lem:gate-galois}
+Let $q(y)=y^4-3y^3-36y^2-108y-27$ be the monic model of $\psi_3$
+(that is, $q(3x)=27\,\psi_3(x)$).  Then $q$ is irreducible over $\Q$
+with Galois group $D_4$ and $\disc q=-3^9\cdot7^6$; the field
+$\Q(x_0)$ of a root has unique quadratic subfield $\Q(\sqrt{21})$;
+and the fixed field of the cyclic $C_4$ inside the splitting field is
+\[
+  \Q\Bigl(\sqrt{\disc q\cdot21}\Bigr)
+  =\Q\Bigl(\sqrt{-7\cdot(3^5\cdot7^3)^2}\Bigr)=\Q(\sqrt{-7})=K .
+\]
+In particular $\Gal\bigl(\mathrm{Split}(\psi_3)/K\bigr)\cong C_4$.
+\end{lemma}
+
+\begin{proof}
+Irreducibility, the Galois group, the discriminant, and the
+uniqueness of the quadratic subfield (an exhaustive check over the
+square classes $\pm\{1,2,3,6,7,14,21,42\}$) are direct computations,
+certified \certref{II-RAYCLASS-5}.  Granting them, the fixed field of
+the $C_4$ is Lemma~\ref{lem:d4} applied to $q$: $\disc q\cdot
+d_{F_0}=-3^9\cdot7^6\cdot21=-7\cdot(3^5\cdot7^3)^2$, of square class
+$-7$.  The last clause is the Galois correspondence.
+\end{proof}
+
+\subsection{The gate theorem}\label{sec:gate-theorem}
+
+\begin{theorem}[the $3$-division gate]\label{thm:gate}
+Let $E$ be the conductor-$49$ CM curve and $K=\Q(\sqrt{-7})$ its CM
+field.
+\begin{enumerate}
+\item[(i)] The splitting field over $\Q$ of the $3$-division
+polynomial of $E$ equals $M_L=K_{(3)}$.
+\item[(ii)] The Salem generator is literally a $3$-torsion coordinate:
+\begin{equation}\label{eq:gate-lambda}
+\lambda=\frac{4+12x_0+6x_0^2-3x_0^3}{7}
+\end{equation}
+at a $3$-torsion $x$-coordinate $x_0$ of $E$, with the inverse
+identity
+\begin{equation}\label{eq:gate-x0}
+x_0=\frac{-\lambda^3+3\lambda^2+3\lambda-2}{3};
+\end{equation}
+in particular $\Q(x_0)=\Q(\lambda)=L$: the Salem field \emph{is} the
+field of a single $3$-torsion $x$-coordinate.
+\item[(iii)] $K(E[3])$ is abelian over $K$, with
+\[
+  \Gal\bigl(K(E[3])/K\bigr)\;\cong\;(\ringO{K}/3)^\times\;\cong\;C_8
+\]
+canonically via the CM action.
+\item[(iv)] The ray class character $\psi$ is realised on
+$\Gal\bigl(K(E[3])/K\bigr)$ via the CM action, as the inflation of
+the character of $\Gal(K_{(3)}/K)$ through the quotient
+$C_8\twoheadrightarrow C_8/\{\pm1\}\cong C_4$; the realisation is
+verified by an exact character comparison at all $81$ split primes
+$p<10^3$ (Deuring's relation
+$a_p(E)=\varphi(\mathfrak p)+\bar\varphi(\mathfrak p)$ at all $167$
+good primes below $10^3$, and the congruence
+\begin{equation}\label{eq:gate-congruence}
+a_p^{\theta}\equiv a_p(E)^2+p \pmod 3
+\end{equation}
+at $81$ of $81$ split primes, where $a_p^{\theta}$ is the $p$-th
+coefficient of the newform $\theta_\psi$ of
+Theorem~\textup{\ref{thm:rayclass}(v)}), with the tested Frobenius
+classes covering all eight classes of $(\ringO{K}/3)^\times$.
+\end{enumerate}
+The free layer's arithmetic lives inside the $3$-torsion of the
+Klein-quartic Jacobian.
+\end{theorem}
+
+\begin{proof}
+(ii)~The two displayed identities are exact polynomial congruences,
+verified by direct computation \certref{II-RAYCLASS-5}: with
+$c(x)=(4+12x+6x^2-3x^3)/7$, one has $f\bigl(c(x)\bigr)\equiv0
+\pmod{\psi_3(x)}$, and with $d(t)=(-t^3+3t^2+3t-2)/3$, one has
+$\psi_3\bigl(d(t)\bigr)\equiv0\pmod{f(t)}$; the inversion statement
+is itself a pair of polynomial congruences,
+\[
+  d\bigl(c(x)\bigr)\equiv x \pmod{\psi_3(x)},\qquad
+  c\bigl(d(t)\bigr)\equiv t \pmod{f(t)},
+\]
+both exact (re-verified in exact arithmetic before printing), so the
+two maps invert each other on the paired roots.  Hence $c$ maps each
+root of $\psi_3$
+to a root of $f$ and $d$ maps back: $c$ is a bijection from the four
+roots of $\psi_3$ to the four roots of $f$ (under which the larger
+real root $x_0\approx2.882784$ corresponds to
+$\lambda\approx2.3692054$), and for corresponding roots
+$\Q(x_0)=\Q(\lambda)=L$, both fields being quartic.
+
+(i)~\emph{First route.}  By (ii) the roots of $\psi_3$ and of $f$
+generate the same fields root-by-root, so their splitting fields
+coincide: $\mathrm{Split}(\psi_3)=\mathrm{Split}(f)=M_L$.  (In the
+certificate this equality is also established directly: $q$ splits
+into four linear factors over $\Q(\lambda,\sqrt{-3})$, and
+$|{\Gal}(q)|=8=[M_L:\Q]$.)
+
+\emph{Second route, independent of \textup{(ii)}: the ray-class
+squeeze.}  Write $M'=\mathrm{Split}(\psi_3)$.  By
+Lemma~\ref{lem:gate-galois}, $M'/\Q$ is $D_4$ with
+$M'^{C_4}=K$, so $M'/K$ is cyclic quartic; and $\disc q$ is
+supported on $\{3,7\}$, so only primes above $3$ and $7$ can ramify.
+At $7$: the inertia group $I_7\le D_4$ is cyclic ($7\nmid8$, tame)
+and surjects onto $\Gal(K/\Q)\neq1$ (as $7$ ramifies in $K$); every
+cyclic subgroup of $D_4$ not contained in $C_4$ has order $2$ and
+meets $C_4$ trivially (a finite check in $D_4$), so
+$I_7\cap\Gal(M'/K)=1$: $M'/K$ is unramified above $7$.  At $3$: the
+extension is tame ($3\nmid8$), so each character of
+$\Gal(M'/K)\cong C_4$ has conductor exponent $\le1$ at the inert
+prime $(3)$; hence $\cond(M'/K)$ divides $(3)$ and
+$M'\subseteq K_{(3)}$.  Since
+$[M':K]=4=[K_{(3)}:K]$ (Theorem~\ref{thm:rayclass}(iii)), $M'=K_{(3)}
+=M_L$.
+
+(iii)~Since $3$ is inert and $E$ has CM by the maximal order, $E[3]$
+is a free $\ringO K/3\cong\F_9$-module of rank one (classical CM
+theory \cite[Ch.~II]{silverman1994}; in the certificate, the reduced
+CM generator has irreducible minimal polynomial $t^2-t+2$ over
+$\F_3$, placing the image in the nonsplit Cartan).  The Galois action
+on $E[3]$ is $\ringO K$-linear, giving a canonical embedding
+\[
+  \Gal\bigl(K(E[3])/K\bigr)\;\hookrightarrow\;
+  (\ringO K/3)^\times\cong C_8 .
+\]
+Because $\pm P$ share an $x$-coordinate, the action on
+$x(E[3])$ factors through $C_8/\{\pm1\}\cong C_4$, and by (i) the
+restriction of the image to
+$K\bigl(x(E[3])\bigr)=K\cdot M'=M_L$ is all of
+$\Gal(M_L/K)\cong C_4$.  Let $G'\le C_8$ be the image.  Then
+$G'/(G'\cap\{\pm1\})$ surjects onto $C_4$, so $|G'|\ge4$; and the
+unique subgroup of order $4$ in $C_8$ contains $-1$, so its image in
+$C_8/\{\pm1\}$ has order $2$ --- too small.  Hence $G'=C_8$:
+$\Gal(K(E[3])/K)\cong(\ringO K/3)^\times$, cyclic, hence abelian.
+
+(iv)~With the CM identification of (iii), composing the Artin symbol
+of $K(E[3])/K$ with the embedding realises characters of
+$\Gal(K(E[3])/K)$ as characters of $(\ringO K/3)^\times$; the
+construction $\psi=\iota\circ\chi_3^2$ of Definition~\ref{def:tower}
+is by its definition the inflation through
+$C_8\twoheadrightarrow C_4$ of the ray class character.  The exact
+comparison is then checked Frobenius by Frobenius, as a certified
+computation \certref{II-RAYCLASS-5}: at split
+$p=\mathfrak p\bar{\mathfrak p}$ of good reduction, Deuring's theorem
+\cite{deuring1953} gives
+$a_p(E)=\varphi(\mathfrak p)+\bar\varphi(\mathfrak p)$ (at inert $p$,
+$a_p(E)=0$), verified at all $167$ good primes below $10^3$; in
+\eqref{eq:gate-congruence} the left side is
+$\psi(\mathfrak p)+\psi(\bar{\mathfrak p})$ and the right side is
+$\varphi(\mathfrak p)^2+\bar\varphi(\mathfrak p)^2\bmod3$ (squaring
+the Deuring relation); and the tested Frobenius classes cover all
+eight classes of $(\ringO K/3)^\times$ and all four ray classes, so
+the character is identified on the whole group, up to the single
+$\chi/\bar\chi$ convention bit.
+\end{proof}
+
+The suite behind Theorem~\ref{thm:gate} comprises $109$ named checks,
+with a blind independent re-implementation ($77$ checks) in which the
+CM structure of $E$ is certified through an independent
+V\'elu-quotient construction \cite{velu1971} and part~(i) is
+re-established by a resultant root-bijection route
+\certref{II-RAYCLASS-5}.
+
+\begin{remark}[what the congruence does and does not test]
+\label{rem:gate-congruence-honesty}
+Given the construction $\psi=\iota\circ\chi_3^2$ and the separately
+verified Deuring rows, the congruence \eqref{eq:gate-congruence} is an
+implied identity rather than an independent test --- the $81/81$ count
+could not have failed independently of those rows, and it does not
+distinguish $\psi$ from $\bar\psi$.  The genuinely load-bearing
+verified content at the primes is the Deuring sign law (the point
+counts of $E$ select the quadratic-residue branch of the form solution
+$4p=A^2+7B^2$: $a_p(E)\bmod7\in\{1,2,4\}$ at every split prime, never
+the non-residue branch --- a theorem-shaped output, not a convention)
+and the coverage of all eight Frobenius classes.
+\end{remark}
+
+A finer reading of part (iv) identifies the factorisation type of the
+division polynomial at each split prime.
+
+\begin{proposition}[the residual factorisation degrees]
+\label{prop:gate-kp}
+For split $p\nmid21$, the monic model $q$ of the $3$-division
+polynomial factors modulo $p$ into irreducibles of one common degree
+$k_p$, and
+\[
+  k_p=\text{the order of }\psi(\mathfrak p)\ \text{in}\ \mu_4 .
+\]
+\end{proposition}
+
+\begin{proof}
+For split $p\nmid 21$, reduction is injective on $E[3]$ and
+$\mathrm{Frob}_p$ acts $\ringO K$-linearly as multiplication by the
+Deuring generator $\pi$ (up to the $\chi/\bar\chi$ bit).  The four
+roots of $q$ correspond to the four $\pm$-classes
+$\F_9^\times/\{\pm1\}\cong C_4$, on which multiplication by $\pi$ is
+translation by the class $[\pi]$ --- a regular action.  Every
+Frobenius orbit (equivalently, every irreducible factor of $q$ mod
+$p$) therefore has size equal to the order of $[\pi]$ in $C_4$, which
+is the order of $\psi(\mathfrak p)$ in $\mu_4$, as $\psi$ is faithful
+on $C_4$.
+\end{proof}
+
+\begin{corollary}[the full $3$-division field]\label{cor:gate-full}
+$K(E[3])=M_L(\sqrt\delta)$ with
+$\delta=\psi_2^2(x_0)=4x_0^3-3x_0^2-8x_0-4$.  For this model
+$\psi_2=2y+x$, so $\sqrt\delta=\pm(2y_0+x_0)$ for the two
+$y$-coordinates above $x_0$: the quadratic step $M_L(\sqrt\delta)/M_L$
+is precisely the adjunction of a $y$-coordinate.  The tower is
+\[
+K \;\subset\; K_{(3)}=M_L \;\subset\; K(E[3]),
+\]
+with $\Gal\bigl(K(E[3])/K\bigr)\cong C_8$ and the Weber quotient
+$\Gal(K_{(3)}/K)\cong\F_9^\times/\{\pm1\}\cong C_4$ cut out by passing
+from torsion points to their $x$-coordinates.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:gate}(i,iii), $K(E[3])\supseteq M_L$ with
+$[K(E[3]):M_L]=8/4=2$, and $K(E[3])$ is generated over
+$K(x(E[3]))=M_L$ by any $y$-coordinate; for this model
+$y=(\psi_2-x)/2$ with $\psi_2^2$ the displayed cubic, so adjoining
+$y_0$ is adjoining $\sqrt\delta$.  That $\delta$ is not a square in
+$M_L$ (so the step is genuinely quadratic), that all four conjugates
+of $\delta$ lie in one square class (so the step is well defined
+independently of the root chosen), and that $\delta\cdot m$ is a
+nonsquare for every rational square class $m\in\pm\{1,3,7,21\}$ (so
+the step is genuinely $3$-division data, not a rational quadratic
+twist) are certified computations \certref{II-RAYCLASS-5}
+\certref{II-STARK-1}.  The norm $\Nm_{L/\Q}(\delta)=-7^6/3^3$ and the
+ramification bookkeeping of the quadratic step belong to the fence,
+Theorem~\ref{thm:fence}(c).
+\end{proof}
+
+\begin{remark}[scope]\label{rem:gate-scope}
+Since $L=\Q(x_0)$, every scalar of the Salem tower --- $\lambda$, $z$,
+$\varepsilon$ --- is a rational expression in a $3$-torsion
+$x$-coordinate of $E$; and because every isogeny degree within the
+class \texttt{49a} is coprime to $3$
+(Definition~\ref{def:klein-data}(f)), the field $K(E[3])$ is an
+invariant of the isogeny class: the location of the free layer's
+arithmetic inside the $3$-division data of $E$ does not depend on the
+choice of model within the class.  (The decomposition
+$\Jac X(7)\sim E^3$ itself enters as a named import with no recorded
+isogeny degree --- Definition~\ref{def:klein-data}(f) --- and no
+claim here rests on that degree.)
+Two features exceed the classical prediction
+$K(x(E[3]))=K_{(3)}$: the identification holds over $\Q$, not merely
+over $K$; and the dictionary is explicit, the cubic
+\eqref{eq:gate-lambda} and its inverse \eqref{eq:gate-x0}.  What the
+theorem does \emph{not} do is produce any statement about flavour: it
+makes such comparisons formulable against these objects, and their
+assessment is the business of Section~\ref{sec:nomap} and
+Appendix~\ref{app:flavour}, nothing stronger.
+\end{remark}

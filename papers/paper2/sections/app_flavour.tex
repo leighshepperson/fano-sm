@@ -1,0 +1,373 @@
+%% papers/paper2/sections/app_flavour.tex
+%% Paper II, Appendix A — The flavour observations.
+
+\section{The flavour observations}
+\label{app:flavour}\label{sec:shadows}
+
+This appendix records the two places where the free layer's
+arithmetic casts a post-hoc numerical shadow on measured flavour
+data, together with one structural observation the second of them
+carries.  Both records sit strictly below the no-map theorem
+(Theorem~\ref{thm:nomap}) and its admissibility bar
+(Remark~\ref{rem:nomap-bar}); neither is a map, neither is used
+anywhere else in this paper, and the paper's theorems are unaffected
+if the appendix is ignored.  What \emph{is} proved here is finite
+mathematics: a character-theoretic derivation of two exponent pairs,
+and an incidence-arithmetic derivation of one Pell number.  The
+comparisons with measured data are then stated as numerical
+observations, each with its look-elsewhere statistic --- the expected
+number of comparably good chance matches under a stated menu of
+alternatives --- and with sources and vintages at the point of use.
+Physics vocabulary is interpretive only; every mathematical statement
+is verifiable with no physics background.
+
+\subsection{The charged-lepton determinant words}
+\label{sec:shadow-charged}
+
+The charged construction is built from finite group theory this paper
+already owns: the four-point quotient line of the mod-$3$ reduction
+(Theorem~\ref{thm:deck-conductor}(vi)).
+
+\begin{definition}[quotient-line tower; charged deck; channels]
+\label{def:shadow-tower}
+The pointed Fano geometry supplies the pair $S_4\supset A_4$ twice
+over, canonically identified: the stabiliser in $G=\GL(3,\F_2)$ of a
+point of the Fano plane is $G_p\cong S_4$, with even part
+$A_p\cong A_4$ \certref{S-WEAK-1}, and the quotient line
+$\PP(\mathcal X/\Ccond)\cong\PP^1(\F_3)$ carries
+$\PGL_2(\F_3)\cong S_4\supset\PSL_2(\F_3)\cong A_4$
+(Theorem~\ref{thm:deck-conductor}(vi)); the two routes agree, the
+point-stabiliser route being primary.  The \emph{quotient-line tower}
+is this pair $S_4\supset A_4$, acting through the four quotient-line
+points; the \emph{charged deck} is $C_3=\langle c\rangle$ for a
+$3$-cycle $c\in A_4$.  Left multiplication by $c$ on either group is
+fixed-point-free of order $3$, so the group algebras restrict to free
+$C_3$-modules: $\C[A_4]|_{C_3}$ is $4$ regular copies and
+$\C[S_4]|_{C_3}$ is $8$ (verified two ways, by orbit count and by
+exact character multiplicities \certref{II-SPECTRA-1}).  With a
+grammar variable $q$, the \emph{deck norm} of one regular
+$C_3$-fibre is
+\begin{equation}\label{eq:shadow-decknorm}
+\det(1-q\,c) \;=\; (1-q)(1-q\omega)(1-q\omega^2) \;=\; 1-q^3
+\;=:\; r, \qquad \omega=e^{2\pi i/3}
+\end{equation}
+(in this appendix $\omega$ is this root of unity, not the CM
+generator $(1+\sqrt{-7})/2$ of Definition~\ref{def:klein-data}).
+A \emph{channel} of a floor is a splitting of that floor's group
+algebra into an \emph{accounted} block and its complementary
+\emph{remaining} block, each restricting to a sum of regular
+$C_3$-copies, with the accounted block a union of isotypic
+constituents anchored by the route convention (the determinant block
+on the $A_4$ floor; the $\Std_{S_4}$ block, sign twists quotiented,
+on the $S_4$ floor); the channel's \emph{copy counts} $(m,n)$ are the
+regular multiplicities of the two blocks.  A channel is
+\emph{scale-free} when its determinant contribution is a monomial
+$q^ar^b$.
+\end{definition}
+
+\begin{lemma}[exactly two channels]\label{lem:shadow-channels}
+The tower of Definition~\textup{\ref{def:shadow-tower}} restricted to
+the charged deck has exactly two scale-free channels: the orientation
+channel of the $A_4$ floor, with copy counts $(1,3)$, and the
+$\Std_{S_4}$ channel of the $S_4$ floor, with copy counts $(3,5)$.
+\end{lemma}
+
+\begin{proof}
+(i)~\emph{The orientation channel.}  $[A_4,A_4]=V_4$ and
+$A_4/V_4\cong C_3$, so every one-dimensional (determinant) character
+of $A_4$ factors through $A_4/V_4$; a $3$-cycle generates $A_4/V_4$,
+so the three one-dimensional characters restrict to the three
+\emph{distinct} characters of $C_3$: the abelianisation block of
+$\C[A_4]$ is exactly one regular copy.  Its complement is the
+isotypic block of the three-dimensional irreducible, of
+$C_3$-character $(9,0,0)$ --- exactly three regular copies.
+
+(ii)~\emph{The $\Std_{S_4}$ channel.}  $\Std_{S_4}$ is irreducible
+($\langle\chi,\chi\rangle=1$) and occurs $\dim\Std_{S_4}=3$ times in
+$\C[S_4]$; its $C_3$-character is $(3,0,0)$, so each copy restricts
+to one regular copy.  The complement of the three copies in
+$\C[S_4]$ is exactly five regular copies.
+
+(iii)~\emph{Sign twists add no channel.}  $\sgn|_{C_3}$ is trivial
+and $(\sgn\otimes\Std)|_{C_3}=\Std|_{C_3}$; sign twists are
+quotiented in the channel count.
+
+(iv)~\emph{Exhaustiveness.}  The residual two-dimensional isotypic
+block is not a channel: its $C_3$-restriction is
+$\omega\oplus\omega^2$, not a sum of regular copies.  It factors
+through $S_4/V_4\cong S_3$ (the kernel of the pair-partition map is
+$V_4$); the image of $c$ has order $3$ with eigenvalues
+$\omega,\omega^2$, so its determinant factor is
+$(1-q\omega)(1-q\omega^2)=1+q+q^2=(1-q^3)/(1-q)$.  If
+$1+q+q^2=q^a(1-q^3)^b$ identically, then comparing orders of
+vanishing at $q=0$ forces $a=0$, at $q=1$ (where $1+q+q^2=3\neq0$)
+forces $b=0$, and at $q=\omega$ (a simple zero) forces $b=1$ --- a
+contradiction.  The constituents not yet named (trivial and sign
+characters) restrict without regular copies, so (i)--(iii) exhaust
+the channels.  (All character-theoretic steps are also verified
+exactly by fresh code \certref{II-SPECTRA-1}.)
+\end{proof}
+
+\begin{convention}[the typing rule]\label{def:shadow-typing}
+Each \emph{accounted} copy of a channel is typed as the product of
+the three quotient-line $q$-weights, $q^3$; each \emph{remaining}
+regular copy is typed as the deck norm $r$.  Under this rule the
+orientation channel carries the exponent pair $(3,3)$ and the
+$\Std_{S_4}$ channel the pair $(9,5)$.  The forced arithmetic of
+Lemma~\textup{\ref{lem:shadow-channels}} yields only the copy counts
+$(1,3)$ and $(3,5)$: the accounted-versus-remaining $\mapsto$
+$q^3$-versus-$r$ direction is the \emph{entire} content of
+$(3,3)/(9,5)$ beyond those counts (the opposite convention gives
+$(9,1)/(15,3)$), and the monomials-only grammar is likewise part of
+the convention.  The rule is \emph{not} forced --- $(9,1)$ is an
+equally natural sibling --- and the full sibling menu is charged in
+the statistic below.  The anchoring of the accounted blocks, one
+channel per floor, is also part of the route convention.
+\certref{II-SPECTRA-1}
+\end{convention}
+
+\begin{definition}[the charged determinant words]\label{def:shadow-words}
+With $q=1/\lambda$ --- zero \emph{continuous} freedom ($\lambda$ is
+the Salem root, fixed throughout this paper), while the inversion
+$q=1/\lambda$ rather than $q=\lambda$ is a discrete route choice ---
+and $r=1-q^3$, set $D_{(a,b)}=q^a(1-q^3)^b$.  The two independent
+charged words are
+\begin{equation}\label{eq:shadow-words}
+R_1 \;=\; q^{-6}(1-q^3)^{-2}, \qquad
+R_2 \;=\; q^{-3}(1-q^3)^{-3},
+\end{equation}
+the third ratio $R_1R_2$ being automatic; equivalently, masses
+$\propto(D_{(9,5)},D_{(3,3)},1)$.  The exponent pairs are those of
+the two channels under the typing rule.  \certref{II-SPECTRA-2}
+\end{definition}
+
+The numerical comparison.  With $q=1/\lambda$ the words
+\eqref{eq:shadow-words} match the measured charged-lepton mass
+ratios as
+\[
+R_1 \leftrightarrow m_\mu/m_e \ \text{at}\ +74.84~\text{ppm},
+\qquad
+R_2 \leftrightarrow m_\tau/m_\mu \ \text{at}\ -248.76~\text{ppm}
+\]
+(the third ratio automatic at $-174$~ppm)
+\sourcevintage{PDG~2024 \cite{pdg2024} masses; the registered targets
+embed the CODATA-2018 $m_e$ \cite{codata2018}}.  The measured inputs
+and vintages: $m_e=0.510\,998\,950\,69(16)$~MeV
+\sourcevintage{PDG~2024 \cite{pdg2024}; CODATA~2022
+\cite{codata2022}}, $m_\mu=105.658\,375\,5(23)$~MeV and
+$m_\tau=1776.93(9)$~MeV \sourcevintage{PDG~2024 \cite{pdg2024}}, and
+the directly measured $m_\mu/m_e=206.768\,282\,7(46)$
+\sourcevintage{CODATA~2022 \cite{codata2022}}; the CODATA-2022 $m_e$
+shifts $\mu/e$ by $-1.35\times10^{-9}$ relative
+($0.06\,\sigma_{\mathrm{exp}}$, negligible), and the match windows
+are keyed to the registered targets.
+
+\begin{remark}[statistical assessment, charged words]
+\label{rem:shadow-charged-stat}
+The look-elsewhere-corrected expected number of comparably good
+chance matches, under the stated menu, is
+\begin{equation}\label{eq:shadow-charged-E}
+E \;=\; 1.676\times10^{-5}\times48 \;=\; 8.04\times10^{-4},
+\end{equation}
+where the per-trial joint probability is $p_1p_2$ with
+$p_i=2\delta_i\rho_i$ ($\delta_i$ the observed fractional offsets and
+$\rho_i$ the local density of the word family at the target, both
+recomputed mechanically \certref{II-SPECTRA-5}), and
+$48=12\times2\times2$ is the menu: the $12$ exponent-pair siblings of
+the unforced typing rule times the permutation and inversion
+conventions.  The verdict is robust in this direction: $E$ stays
+below $10^{-2}$ under a tenfold menu inflation, crossing only at
+$597$ siblings.  The assessment history is part of the record; the
+ordering asserted below is recorded in the suite's internal status
+board, not in an externally timestamped registry.  Judged against
+the frozen enumeration of Remark~\ref{rem:nomap-bar} --- frozen
+\emph{before} the words were proposed --- the words fail outright,
+on two separate counts.  First, they lie outside the frozen grammar
+altogether, by a valuation argument at the two ramified primes:
+every letter of the frozen alphabet has even $v_{P_3}$ (the letters
+$3$ and $\sqrt{21}$ have $v_{P_3}=4$ and $2$; the remaining letters
+are $P_3$-units), so every frozen word does too, while
+$v_{P_3}(R_2)=-9$ is odd; and $R_1$, with valuation pair
+$(v_{P_3},v_{P_7})=(-6,0)$, is excluded because a frozen word with
+$v_{P_3}\equiv2\pmod4$ must carry an odd power of $\sqrt{21}$,
+forcing $v_{P_7}$ odd --- but $v_{P_7}(R_1)=0$.  Second, and
+separately from the grammar exclusion, the pre-registered menu
+assessment returns expected count $272.7$: a mechanical
+\grade{NUMEROLOGICAL} verdict, terminal at that bar, which remains
+on the record.  The assessment above became admissible only after a
+target-blind derivation of the exponent pairs was located and
+verified --- it is Lemma~\ref{lem:shadow-channels} with
+Convention~\ref{def:shadow-typing}, and the suite's record places
+its origin before the numerical comparison --- upon which an
+adversarial audit charged the full sibling menu of the typing
+convention.  The caveats are part of the
+record: $\mu/e$ remains a $3.4\times10^{3}\,\sigma$ near-miss (no
+identity is claimed; $m_\mu/m_e$ is measured to
+$2.3\times10^{-8}$ relative \sourcevintage{CODATA~2022
+\cite{codata2022}}, and the words miss at the ppm scale); there is no
+radiative-correction story; the level assignment
+$(9,5)\leftrightarrow e$, $(3,3)\leftrightarrow\mu$ has no forced
+reason beyond magnitude ordering; a two-letter sub-grammar statistic
+($1.0\times10^{-4}$) proposed after the assessment is recorded and
+inadmissible (a post-hoc redesign of the menu); and the bar of
+Remark~\ref{rem:nomap-bar} is \emph{not} met by this construction
+(dimensionless words, not a mass functor) --- no flavour map is
+claimed.  \certref{II-SPECTRA-5}
+\end{remark}
+
+\subsection{The neutral incidence word}\label{sec:shadow-neutral}
+
+The neutral construction needs nothing beyond the Fano incidence
+matrix and the arithmetic of $\Z[\sqrt2]$.  We build it from scratch.
+
+\begin{construction}[incidence, transverse form, half-transfer,
+neutral plane]\label{def:shadow-incidence}
+\emph{Incidence.}  Build the Fano plane from scratch --- points the
+seven nonzero vectors of $\F_2^3$, lines the kernels of the seven
+nonzero functionals, matching the incidence conventions of the shared
+background \certref{S-GAUGE-1} --- and let $N$ be the $7\times7$
+incidence matrix, $N_{\ell,p}=1$ iff $\langle \ell,p\rangle=0$.
+Then, with $J_7$ the all-ones matrix,
+\begin{equation}\label{eq:shadow-incidence}
+NN^{\mathsf T} \;=\; 2I + J_7 .
+\end{equation}
+\emph{The transverse form.}  The \emph{transverse subspace} is the
+orthogonal complement of the all-ones vector; on it the incidence
+form restricts to twice the identity: with the projector
+$P_J=I-J_7/7$,
+\begin{equation}\label{eq:shadow-transverse}
+P_J\,(NN^{\mathsf T})\,P_J \;=\; 2P_J .
+\end{equation}
+The transverse norm $2$ attaches the real quadratic order
+$\Z[\sqrt2]$: fundamental unit $1+\sqrt2$ (norm $-1$, not totally
+positive), primitive totally positive unit $(1+\sqrt2)^2=3+2\sqrt2$
+(norm $+1$; no totally positive unit lies strictly between $1$ and
+it).
+\emph{The half-transfer.}  Among the matrices
+$C_b=\bigl(\begin{smallmatrix}\sqrt2&b\\b&\sqrt2\end{smallmatrix}\bigr)$,
+$\det C_b=2-b^2=1$ forces $b=\pm1$; conjugation by $\diag(1,-1)$
+flips $b\mapsto-b$ preserving the spectrum, and the positivity
+convention $b>0$ fixes the representative
+$C=\bigl(\begin{smallmatrix}\sqrt2&1\\1&\sqrt2\end{smallmatrix}\bigr)$,
+with $C^2$ of eigenvalues $3\pm2\sqrt2$ --- the totally positive Pell
+unit and its conjugate.
+\emph{The neutral plane and its receiving $3$-space.}  For any
+isometric embedding $\iota\colon\C^2\to\C^3$ ($\iota^*\iota=I_2$),
+the \emph{neutral plane} $Y_N=\iota\,(C^2-I)$ has Gram matrix
+$Y_N^{\mathsf T}Y_N=(C^2-I)^2$ with eigenvalues $12\pm8\sqrt2$, and
+rank $2$ in target dimension $3$: exactly one null direction.  The
+receiving $3$-space carries the quotient-line symmetry:
+$\PGL_2(\F_3)\cong S_4$ acts on the four points of $\PP^1(\F_3)$
+(Theorem~\ref{thm:deck-conductor}(vi)), a point stabiliser is $S_3$,
+acting fully on the remaining three points, and
+$\C^3=\mathbf 1\oplus\Std_2$ equivariantly, with
+$\langle(1,1,1)\rangle$ the trivial summand.
+\end{construction}
+
+\begin{proof}[Verification of the displayed identities]
+\eqref{eq:shadow-incidence}: the diagonal entry counts the points of
+a line, $3=2+1$; the off-diagonal entry counts the points on two
+distinct lines, $1$.  \eqref{eq:shadow-transverse}:
+$J_7P_J=P_JJ_7=0$, so
+$P_J(NN^{\mathsf T})P_J=P_J(2I+J_7)P_J=2P_J$.  For the
+half-transfer, $C^2-I=
+\bigl(\begin{smallmatrix}2&2\sqrt2\\2\sqrt2&2\end{smallmatrix}\bigr)$
+has eigenvalues $2\pm2\sqrt2$ on $(1,\pm1)$, whose squares are
+$12\pm8\sqrt2$; since $\iota$ is isometric,
+$Y_N^{\mathsf T}Y_N=(C^2-I)\,\iota^*\iota\,(C^2-I)=(C^2-I)^2$, of
+rank $2$ in dimension $3$.  All identities, the $\Z[\sqrt2]$ unit
+arithmetic, and the equivariant splitting are additionally verified
+exactly by fresh code \certref{II-SPECTRA-3}.
+\end{proof}
+
+\begin{definition}[the neutral word]\label{def:shadow-pell}
+The squared-gap ratio of the rank-two neutral plane is exactly
+\begin{equation}\label{eq:shadow-pellword}
+\frac{12+8\sqrt2}{12-8\sqrt2} \;=\; (3+2\sqrt2)^2 \;=\; 17+12\sqrt2
+\;=\; 33.97056\ldots,
+\end{equation}
+with the one null direction $\langle(1,1,1)\rangle$ (the
+$S_3$-trivial summand of the receiving $3$-space).  The physics
+reading, interpretive only: $\Delta m^2_{31}/\Delta m^2_{21}$ with
+one (near-)massless state, i.e.\ normal ordering with $m_1\approx0$.
+Four audit findings are part of this definition's honest status
+\certref{II-SPECTRA-4}: the half-transfer machinery is a proven
+no-op --- the readout reduces to the square of the totally positive
+Pell unit of $\Z[\sqrt2]$; the load-bearing unforced step is the
+attachment norm-$2\to\Z[\sqrt2]$; the exponent $k=4$ in
+$17+12\sqrt2=(1+\sqrt2)^4$ \emph{is} pinned within the construction;
+and the identification of the null direction with the $S_3$-trivial
+summand is \emph{embedding-chosen} (all four points of $\PP^1(\F_3)$
+are conjugate --- the construction's own obstruction).
+\end{definition}
+
+\begin{remark}[statistical assessment, neutral word]
+\label{rem:shadow-neutral-stat}
+Compared as a single target against the observed
+$\Delta m^2_{31}/\Delta m^2_{21}$, the word
+\eqref{eq:shadow-pellword} sits at $+0.47\sigma$ inside the
+normal-ordering band \sourcevintage{NuFIT~6.0 \cite{nufit60}}.  The
+look-elsewhere-corrected expected count is
+\[
+E \;=\; 0.0766 ,
+\]
+under a menu of $13$ candidate words of which only the claimed word
+lies in the band \certref{II-SPECTRA-6}.  The number is limited by
+the ${\sim}3\%$ width of the experimental band --- a consistency
+test, not a ppm test; at best a ${\sim}$1-in-13 coincidence --- and
+it is not robust: defensible estimators span $0.061$--$0.22$.
+Nothing stronger is claimed; the bar of Remark~\ref{rem:nomap-bar}
+is unmet.  Two prior negative results about the same number stand
+alongside this observation, and the coexistence is exact:
+$17+12\sqrt2$ is excluded from the canonical tower by
+Proposition~\ref{prop:nomap-pell}, and the strict-target search over
+the canonical invariants of $(X(7),E)$ found no match for it
+(Proposition~\ref{prop:nomap-targets}); the neutral construction
+mints the number from the \emph{incidence} form, outside the fence's
+scope (Remark~\ref{rem:fence-scope}).
+\end{remark}
+
+\subsection{The structural observation:
+\texorpdfstring{$m_1\approx0$}{m1 ~ 0}, normal ordering}
+\label{sec:shadow-m1}
+
+\begin{remark}[the $m_1\approx0$ record and its falsifiers]
+\label{rem:shadow-m1}
+The neutral construction carries one piece of falsifiable content
+independent of the statistics of
+Remark~\ref{rem:shadow-neutral-stat}: its null direction
+$\langle(1,1,1)\rangle$.  Read through the interpretive dictionary it
+says $m_1\approx0$ with normal ordering (NO), hence, with the
+oscillation splittings fixed by the global fit,
+\begin{equation}\label{eq:shadow-sumnu}
+\Sigma m_\nu \;=\; 0.0588 \pm 0.0002~\mathrm{eV}
+\quad \sourcevintage{NuFIT~6.0 \cite{nufit60}},
+\end{equation}
+against the cosmological bound $\Sigma m_\nu<0.064$~eV
+\sourcevintage{DESI DR2 \cite{desidr2}, 95\% CL}: at that vintage the
+observation is alive, with roughly $0.005$~eV of headroom, while the
+minimal inverted-ordering sum, $0.099$~eV \sourcevintage{NuFIT~6.0
+\cite{nufit60}}, is already cosmologically excluded
+\sourcevintage{DESI DR2 \cite{desidr2}}.  The record is falsified by:
+an inverted-ordering determination (JUNO/DUNE/HK); a robust
+$\Sigma m_\nu$ detection $\gtrsim0.07$~eV;
+$m_{\mathrm{lightest}}\gtrsim10$~meV; or a bound $<0.059$~eV.  The
+caveat prints with the record, here and identically in the companion
+paper's predictions section \cite{companionI}: the null-direction
+identification is embedding-chosen
+(Definition~\ref{def:shadow-pell}), so the observation is a property
+of the stated construction route, not a theorem.  What makes it worth
+printing is that it is cleanly falsifiable, and the experiments
+capable of deciding it are running.  \certref{S-SPECTRA-1}
+\end{remark}
+
+\subsection{Scope}\label{sec:shadow-caps}
+
+Nothing in this appendix modifies the no-map theorem.  Neither
+comparison is a flavour map; the admissibility bar of
+Remark~\ref{rem:nomap-bar} is met by neither construction; the
+derivations above are finite mathematics with their unforced steps
+itemised where they occur; and the numerical records are post-hoc
+observations whose statistics, assessment history, and caveats are
+stated in full.  Nothing stronger is claimed here or anywhere else in
+this paper.

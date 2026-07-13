@@ -1,0 +1,73 @@
+{
+  "target": "17+12sqrt2 = 33.970562748477141",
+  "source": "NuFIT 6.0 (Sep 2024), JHEP 12 (2024) 216 / arXiv:2410.05380, IC24 with SK-atm; IC19 robustness variant",
+  "observed": {
+    "NO_R31_over_R21": [
+      33.55140186915888,
+      0.8960953701306725,
+      1.1314774839973547
+    ],
+    "NO_z_sigma": 0.46776369267161655,
+    "IO_R31_over_R21_abs": [
+      32.16421895861148,
+      0.8588722371291478
+    ],
+    "IO_z_sigma": 2.103157736130253,
+    "IC19_z_sigma": 0.15071820389993315,
+    "band_1s_conservative_NO": [
+      32.41992438516152,
+      34.68287935315624
+    ]
+  },
+  "menu_N": 13,
+  "direct_inband_count": 1,
+  "inband_words": [
+    "u^4"
+  ],
+  "density_per_ln": {
+    "pell": 1.134592657106511,
+    "win_1.0": 2.0,
+    "win_0.5": 1.0,
+    "nn": 1.4298857575546822
+  },
+  "expected_count": {
+    "pinned": {
+      "cons_1s x d_pell": 0.07655435996409744,
+      "cons_1s x d_win_1.0": 0.13494598168708372,
+      "cons_1s x d_win_0.5": 0.06747299084354186,
+      "cons_1s x d_nn": 0.09647866862679798,
+      "quad_1s x d_pell": 0.06062012436522635,
+      "cons_2s x d_pell": 0.1532833785317904
+    },
+    "pinned_range_1s": [
+      0.06062012436522635,
+      0.13494598168708372
+    ],
+    "loose_union_4bands": [
+      0.12444110042818707,
+      0.21935819811410084
+    ],
+    "primary": 0.07655435996409744
+  },
+  "grade": "GRAY-ZONE",
+  "structural_prediction": {
+    "statement": "one null direction <(1,1,1)> => m1 ~ 0, normal ordering",
+    "minimal_NO_sum_eV": [
+      0.05878431004734465,
+      0.00023647677580303003
+    ],
+    "minimal_IO_sum_eV": 0.09892232664659655,
+    "cosmology_bound_eV": {
+      "DESI_DR2_BAO+CMB_LCDM_95CL": 0.064,
+      "ref": "arXiv:2503.14738 (Mar 2025)"
+    },
+    "falsifiers": [
+      "mass ordering measured INVERTED (JUNO/DUNE/HyperK)",
+      "robust cosmological detection Sigma m_nu significantly above ~0.07 eV (m1 not ~0; m1>10 meV => Sigma>0.069 eV)",
+      "direct/0vbb measurement m_lightest > ~10 meV",
+      "a robust 95% bound below 0.059 eV would contradict minimal NO itself (prediction dies with it)"
+    ]
+  },
+  "checks_passed": 22,
+  "checks_failed": 0
+}

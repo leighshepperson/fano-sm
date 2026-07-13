@@ -1,0 +1,432 @@
+%% papers/paper1/sections/sec3.tex
+%% Paper I, Section 3 — Colour at the level of the group.
+
+\section{Colour at the level of the group}
+\label{sec:colour}
+
+Section~\ref{sec:object} attached to the Fano plane a simple group of
+order $168=2^3\cdot3\cdot7$ and a canonical $G$-lattice, the
+rank-eight Steinberg lattice $\St$.  This section computes the first
+cohomology of the bare group with these coefficients:
+\begin{equation}\label{eq:colour-h1g}
+  H^1(G;\St)\;\cong\;\Z/3 ,
+\end{equation}
+exactly --- no torsion at any other prime --- and proves three
+refinements: the class is \emph{Singer-supported} (its generator is
+the image of a class living on the normaliser of a Singer subgroup);
+the supporting class is arithmetic, giving the identification
+$\mu_3\cong H^1(\Gal(\F_8/\F_2);\Z[\zeta_3])$
+(Theorem~\ref{thm:colour-identity}); and the minting mechanism is
+rigid --- across all cyclotomic orders it produces groups of prime
+order only (Theorem~\ref{thm:colour-prime-rigidity}).  At degree three
+the same method yields a vanishing, $H^3(G;\St)_{(3)}=0$, which
+becomes decisive in \S\ref{sec:category}.  Throughout, $A_{(p)}$
+denotes the $p$-primary component of an abelian group $A$.
+
+\subsection{The Singer normaliser and its Galois module}
+\label{sec:colour-singer}
+
+A \emph{Singer subgroup} of $G$ is a cyclic subgroup acting simply
+transitively on the seven nonzero vectors of $E=\F_2^3$
+\cite{singer1938}; in $G$ these are exactly the Sylow $7$-subgroups.
+For $A\le G$ write $V^A\subseteq V=\St\otimes\Q$ for the fixed
+subspace and $\St^A=\St\cap V^A$ for the (saturated) fixed sublattice.
+The following lemma is the entire geometric input of this section: it
+hands the Galois group $\Gal(\F_8/\F_2)$ a canonical rank-one module
+over the Eisenstein integers.
+
+\begin{lemma}[Singer--Galois lemma]
+\label{lem:colour-singer-galois}
+Let $\Sigma=C_7\le G$ be a Singer subgroup.  Then
+$N_G(\Sigma)/\Sigma=\Gal(\F_8/\F_2)$ canonically:
+$|N_G(\Sigma)|=21$, $C_G(\Sigma)=\Sigma$, and conjugation by
+$n\in N_G(\Sigma)$ acts on $\Sigma$ by a field automorphism
+$r\mapsto r^{2^k}$, with the same exponent for every choice of Singer
+generator, independently of the identification $E\cong\F_8$.  The
+Singer-fixed lattice $\St^\Sigma$ is a rank-one free
+$\Z[\zeta_3]$-module on which the Frobenius generator acts as
+multiplication by $\zeta_3$ (its matrix $A$ satisfies $A^2+A+I=0$).
+Which primitive cube root the Frobenius acts by is a convention tied
+to the choice of generator $\phi$ versus $\phi^2$ of the Galois group
+(one inversion; cohomology unaffected).
+\end{lemma}
+
+\begin{proof}
+By Sylow's theorem the number of Sylow $7$-subgroups is
+$\equiv1\pmod7$ and divides $24$; simplicity of $G$ rules out $1$, so
+there are eight and $|N_G(\Sigma)|=168/8=21$.  A nontrivial
+$s\in\Sigma$ fixing a nonzero vector would, by transitivity of
+$\Sigma$ on $E\smallsetminus\{0\}$ and commutativity, fix all seven;
+hence $\Sigma$ acts simply transitively, and the subalgebra
+$F=\F_2[\Sigma]\subseteq\End(E)$ is a field isomorphic to $\F_8$, with
+$E$ a one-dimensional $F$-vector space and $\Sigma=F^{\times}$ ---
+canonically, since $F$ depends only on $\Sigma$.  An element of $G$
+centralising $\Sigma$ is $F$-linear, i.e.\ lies in $F^{\times}$, so
+$C_G(\Sigma)=\Sigma$; and conjugation by $n\in N_G(\Sigma)$ is a ring
+automorphism of $F$, giving a canonical injection
+$N_G(\Sigma)/\Sigma\hookrightarrow\Gal(\F_8/\F_2)$, surjective by
+order count ($21/7=3$).  The exponent $k$ in $r\mapsto r^{2^k}$ is
+intrinsic to the coset of $n$.
+
+For the module: averaging the character $\chi_{\St}$ of
+table~\eqref{eq:object-chartable} over $\Sigma$ gives
+$\dim V^{\Sigma}=(8+6\cdot1)/7=2$, and over the whole of $N_G(\Sigma)$
+--- whose $14$ elements of order $3$ carry $\chi_{\St}=-1$ and whose
+$6$ elements of order $7$ carry $\chi_{\St}=1$ --- gives
+$\dim V^{N_G(\Sigma)}=(8-14+6)/21=0$.  Hence the matrix
+$A$ of a generator of $N_G(\Sigma)/\Sigma$ on the rank-two lattice
+$\St^{\Sigma}$ satisfies $A^3=I$ and has no fixed vector, so
+$A^2+A+I=0$ (its minimal polynomial divides $x^2+x+1$, and $A\neq I$).
+This makes $\St^{\Sigma}$ a torsion-free module over
+$\Z[x]/(x^2+x+1)=\Z[\zeta_3]$ of $\Z$-rank two, hence a rank-one
+$\Z[\zeta_3]$-module; since $\Z[\zeta_3]$ is a principal ideal domain,
+$\St^{\Sigma}\cong\Z[\zeta_3]$ with the Frobenius acting as
+$\zeta_3$.  Replacing $\phi$ by $\phi^2$ inverts the root: the
+disclosed convention.  The Eisenstein structure is recomputed from
+scratch by \certref{I-GAUGE-4} (the Smith normal form of $A-I$ is
+$\diag(1,3)$; the norm operator $I+A+A^2$ vanishes identically).
+\end{proof}
+
+\subsection{The cyclotomic mechanism and prime rigidity}
+\label{sec:colour-rigidity}
+
+The next theorem computes the first cohomology of the configuration
+produced by Lemma~\ref{lem:colour-singer-galois} at every cyclotomic
+order $n$ and shows the mechanism to be rigid.  Only the instance
+$n=3$ is consumed here; \S\ref{sec:family} cites the theorem in its
+full range.  Throughout, for a cyclic group
+$C_m=\langle\sigma\rangle$ acting on a module $M$,
+$H^1(C_m;M)=\ker(N)/(\sigma-1)M$ with
+$N=1+\sigma+\dots+\sigma^{m-1}$ the norm operator \cite{brown1982}.
+
+\begin{theorem}[prime rigidity of the cyclotomic mechanism]
+\label{thm:colour-prime-rigidity}
+For $n\ge2$ let $\zeta=\zeta_n$ and let $C_n$ act on $\Z[\zeta]$ by
+multiplication by $\zeta$.  Then
+\[
+  H^1(C_n;\Z[\zeta])\;\cong\;\Z[\zeta]/(1-\zeta),
+\]
+and $\Z[\zeta]/(1-\zeta)\cong\Z/p$ if $n=p^k$ is a prime power, while
+$\Z[\zeta]/(1-\zeta)=0$ if $n$ has at least two distinct prime
+factors; correspondingly $(1-\zeta_n)$ is the totally ramified prime
+above $p$ (of residue degree $1$) when $n=p^k$, and is a unit
+otherwise.  The mechanism can only mint groups of prime order.
+\end{theorem}
+
+\begin{proof}
+Since $\sigma$ acts as multiplication by $\zeta$ and
+$1+\zeta+\dots+\zeta^{n-1}=(\zeta^n-1)/(\zeta-1)=0$ for $n\ge2$, the
+norm operator is the zero endomorphism of $\Z[\zeta]$.  Hence
+$\ker N=\Z[\zeta]$ and
+$H^1(C_n;\Z[\zeta])=\Z[\zeta]/(\sigma-1)\Z[\zeta]
+=\Z[\zeta]/(1-\zeta)$ on the nose.  In the quotient ring
+$\zeta\equiv1$, so every element is congruent to a rational integer:
+the quotient is cyclic, generated by the image of $1$, of order the
+absolute norm
+$|\Nm_{\Q(\zeta)/\Q}(1-\zeta)|=|\Phi_n(1)|$, since
+$\Phi_n(x)=\prod_{a\in(\Z/n)^\times}(x-\zeta^a)$.
+
+It remains to evaluate $\Phi_n(1)$: evaluating
+$x^n-1=\prod_{d\mid n}\Phi_d(x)$ at $x=1$ after dividing by $x-1$
+gives $n=\prod_{d\mid n,\,d>1}\Phi_d(1)$, and induction on $n$ pins
+every factor --- $\Phi_{p^k}(1)=p$ and $\Phi_n(1)=1$ when $n$ has two
+distinct prime factors.  For the ramification clause, each
+$1-\zeta^a$ ($a$ prime to $n$) is a unit multiple of $1-\zeta$, so
+for $n=p^k$ the identity $p=\Phi_{p^k}(1)\cdot(\text{unit factors})$
+becomes $(p)=(1-\zeta)^{\varphi(n)}$: the totally ramified prime above
+$p$, of residue degree $1$; otherwise $(1-\zeta)$ is the unit ideal.
+Since the output is $\Z/p$ or $0$, only prime-order groups arise.
+(The closed forms, Smith normal forms, and operator identities are
+recomputed for every $n=2,\dots,24$ by \certref{S-FAMILY-1}.)
+\end{proof}
+
+Combining the theorem at $n=3$ with
+Lemma~\ref{lem:colour-singer-galois} gives the \emph{Galois colour
+class}:
+\begin{equation}\label{eq:colour-galois}
+  H^1\bigl(\Gal(\F_8/\F_2);\Z[\zeta_3]\bigr)
+  \;=\;\Z[\zeta_3]/(1-\zeta_3)\;\cong\;\Z/3 ,
+\end{equation}
+the quotient of the Eisenstein integers by the ramified prime above
+$3$.  Cyclic-group cohomology is $2$-periodic \cite{brown1982}, so the
+same mechanism returns $\Z/3$ in every odd degree; the degree-three
+companion of \eqref{eq:colour-galois} becomes load-bearing in
+\S\ref{sec:category}.
+
+\subsection{Stable elements and the Sylow $3$-subgroup}
+\label{sec:colour-stable}
+
+The class \eqref{eq:colour-galois} lives on a subquotient of $G$.  To
+transport it to the whole group we use the classical description of
+the $p$-primary cohomology of a finite group by stable elements.  Let
+$P\le G$ and let $M$ be a $G$-module.  A class $u\in H^n(P;M)$ is
+\emph{stable} if for every $s\in G$ its two natural images in
+$H^n(P\cap sPs^{-1};M)$ --- direct restriction, and the conjugation
+isomorphism applied to the restriction of $u$ to $s^{-1}Ps\cap P$ ---
+coincide.
+
+\begin{lemma}[stable elements, prime-order case]
+\label{lem:colour-stable}
+For $P$ a Sylow $p$-subgroup of a finite group $\Gamma$ and any
+$\Gamma$-lattice $M$, restriction identifies $H^n(\Gamma;M)_{(p)}$
+with the subgroup of stable elements of $H^n(P;M)$, for every
+$n\ge1$.  If moreover
+$|P|=p$ is prime, then stability reduces to invariance under the
+action of $N_\Gamma(P)$ on $H^n(P;M)$, by conjugation on $P$
+together with the coefficient action on $M$.  If in addition
+$C_\Gamma(P)=P$, this action factors through
+$N_\Gamma(P)/C_\Gamma(P)$ and
+\[
+  H^n(\Gamma;M)_{(p)}\;\cong\;H^n(P;M)^{N_\Gamma(P)/C_\Gamma(P)}
+  \qquad(n\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+The first statement is the stable-elements theorem
+\cite[XII, Theorem~10.1]{cartaneilenberg1956}; see also
+\cite[III.10.3]{brown1982}.  Now let $|P|=p$.  A subgroup of prime
+order meets any conjugate of itself in itself or trivially.  If
+$P\cap sPs^{-1}=1$, both images of a positive-degree class land in
+$H^n(1;M)=0$ and the condition is vacuous.  If $P\cap sPs^{-1}=P$
+then $s\in N_\Gamma(P)$ and the condition compares $u$ with its
+conjugate: stability is invariance under the action of
+$N_\Gamma(P)$ on $H^n(P;M)$, where $s$ acts by conjugation on $P$
+together with the coefficient action of $s$ on $M$.  The action of
+an element of $P$ itself --- inner on $P$, coefficient on $M$ --- is
+trivial on $H^n(P;M)$ \cite[III.8]{brown1982}; so when
+$C_\Gamma(P)=P$, the action factors through
+$N_\Gamma(P)/C_\Gamma(P)=N_\Gamma(P)/P$, which is the displayed
+formula.  The hypothesis is not removable: an element of
+$C_\Gamma(P)$ acts trivially on $P$ but still acts on the
+coefficients, and for a general $\Gamma$-lattice that action is
+nontrivial on $H^n(P;M)$ --- already for $\Gamma=C_6$, $P=C_3$,
+$M=\Z$ with the involution acting by $-1$, the left side of the
+display has trivial $3$-part in positive even degrees while
+$N_\Gamma(P)/C_\Gamma(P)$ is trivial and the right side is $\Z/3$.
+\end{proof}
+
+\begin{lemma}[the Sylow $3$-subgroup and its normaliser]
+\label{lem:colour-sylow3}
+$G$ has $28$ Sylow $3$-subgroups; for each of them, $C_3=\langle
+g\rangle$, one has $C_G(C_3)=C_3$ and $N_G(C_3)/C_3=\langle t\rangle$
+of order two, with $tgt^{-1}=g^{2}$.  A Sylow $3$-subgroup may be
+chosen inside the Singer normaliser $N_G(\Sigma)$, and its generator
+$g$ may be chosen to project onto the Frobenius generator of
+$N_G(\Sigma)/\Sigma=\Gal(\F_8/\F_2)$; it then acts on
+$\St^{\Sigma}\cong\Z[\zeta_3]$ as multiplication by $\zeta_3$
+(Lemma~\ref{lem:colour-singer-galois}).
+\end{lemma}
+
+\begin{proof}
+The class $3A$ has $56$ elements (Proposition~\ref{prop:object-group});
+each subgroup of order three contains two of them and two such
+subgroups meet trivially, so there are $28$ Sylow $3$-subgroups and
+$|N_G(C_3)|=168/28=6$.  The centraliser $C_G(C_3)$ contains $C_3$ and
+has order dividing $6$; if it had order $6$ it would be abelian with
+an element of order $6$ (an order-$2$ element commuting with $g$),
+but $G$ has no elements of order $6$
+(Proposition~\ref{prop:object-group}).  Hence $C_G(C_3)=C_3$ and
+$N_G(C_3)/C_3$ has order two; a representative $t$ is an involution
+inducing the nontrivial automorphism of $C_3$, i.e.\ $tgt^{-1}=g^2$.
+Since $|N_G(\Sigma)|=21$, any Sylow $3$-subgroup of $N_G(\Sigma)$ is
+a $C_3$ of $G$ mapping isomorphically onto
+$N_G(\Sigma)/\Sigma$ (order $3$); choosing the generator projecting
+onto the Frobenius (rather than its square: the disclosed convention)
+gives the final statement.
+\end{proof}
+
+We fix from now on the pair $(g,t)$ of
+Lemma~\ref{lem:colour-sylow3}.  Two finite computations feed the main
+theorem; both are exact integer linear algebra.
+
+\begin{lemma}[local cohomology at the colour prime]
+\label{lem:colour-local}
+$H^1(C_3;\St)\cong\Z/3$ and $H^3(C_3;\St)\cong\Z/3$.  Moreover the
+inclusion $\St^{\Sigma}\subset\St$, which is $C_3$-equivariant by
+Lemma~\textup{\ref{lem:colour-sylow3}}, induces an injection
+$H^1(C_3;\St^{\Sigma})\hookrightarrow H^1(C_3;\St)$ whose image is
+invariant under the conjugation action of $t$.  (Direct computation
+--- exact Smith normal forms on the periodic resolution, with the
+$t$-action realised by two independent families of semilinear chain
+maps returning the same answers; verified by \certref{I-GAUGE-5}.)
+\end{lemma}
+
+\begin{lemma}[the integral $H^1$ by Fox calculus]
+\label{lem:colour-fox}
+On the presentation $\;G=\langle a,b\mid
+a^2=b^3=(ab)^7=[a,b]^4=1\rangle$ \cite{coxetermoser1980}, validated
+in-run by coset enumeration, Fox calculus \cite{fox1953} computes
+$H^1(G;\St)$ in two exact steps.  The Fox-derivative relation matrix
+of the $G$-lattice $\St$ (size $32\times16$) has saturated kernel the
+cocycle lattice $Z^1\cong\Z^8$; the coboundary sublattice
+$B^1\subseteq Z^1$ then has presentation matrix --- the matrix of
+coboundary coordinates in a basis of $Z^1$, the presentation matrix
+of the quotient $Z^1/B^1$, and the object the certificate computes
+--- with Smith invariant factors $(1,\dots,1,3)$; hence
+\[
+H^1(G;\St)\;=\;Z^1/B^1\;\cong\;\Z/3\quad\text{exactly:}
+\]
+no $2$-torsion and no $7$-torsion.  (The invariant factors
+$(1,\dots,1,3)$ belong to the coboundary-quotient step, not to the
+relation matrix itself.  Direct computation --- relation matrix,
+saturated kernel, coboundary coordinates, Smith form; verified by
+\certref{I-GAUGE-5}.)
+\end{lemma}
+
+\subsection{The colour theorem}
+\label{sec:colour-mirror}
+
+\begin{theorem}[colour at group level; the mirror theorem]
+\label{thm:colour-mirror}
+Let $G=\GL(3,\F_2)$ act on $\St$, and let $(g,t)$ be as in
+Lemma~\textup{\ref{lem:colour-sylow3}}.  Then:
+\begin{enumerate}
+\item[\textup{(i)}] $H^1(G;\St)\cong\Z/3$ exactly, and restriction to
+$C_3=\langle g\rangle$ is an isomorphism
+$H^1(G;\St)\xrightarrow{\ \sim\ }H^1(C_3;\St)$; equivalently, $t$ acts
+as $+1$ on $H^1(C_3;\St)$.
+\item[\textup{(ii)}] $t$ acts as $-1$ on $H^3(C_3;\St)$, and
+consequently
+\[
+H^3(G;\St)_{(3)}\;=\;0 :
+\]
+at degree three the bare group sees nothing.
+\item[\textup{(iii)}] \textup{(Singer support.)}  The generator of
+$H^1(G;\St)$ is the image of the Galois colour class: restriction
+along $C_3\hookrightarrow G$ followed by the inverse of the injection
+of Lemma~\textup{\ref{lem:colour-local}} identifies $H^1(G;\St)$ with
+$H^1(C_3;\St^{\Sigma})=H^1(\Gal(\F_8/\F_2);\Z[\zeta_3])\cong\Z/3$ of
+\eqref{eq:colour-galois}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Lemma~\ref{lem:colour-fox} gives $H^1(G;\St)\cong\Z/3$, so
+$H^1(G;\St)=H^1(G;\St)_{(3)}$.  By Lemma~\ref{lem:colour-stable} ---
+its hypothesis $C_G(C_3)=C_3$ supplied by
+Lemma~\ref{lem:colour-sylow3} --- restriction identifies
+$H^1(G;\St)_{(3)}$ with $H^1(C_3;\St)^{\langle t\rangle}$.  By
+Lemma~\ref{lem:colour-local}, $H^1(C_3;\St)\cong\Z/3$, on which the
+involution $t$ acts as $+1$ or $-1$; the invariants are $\Z/3$ in the
+first case and $0$ in the second.  Since the group-level $H^1$ is
+$\Z/3$, the sign is forced: $t$ acts as $+1$, and restriction is an
+isomorphism onto all of $H^1(C_3;\St)$.
+
+(ii) Write $\varepsilon_n\in\{\pm1\}$ for the sign by which $t$ acts
+on $H^n(C_3;\St)$ when that group is $\Z/3$.  Cohomology of a finite
+cyclic group is $2$-periodic: cup product with a generator
+$e\in H^2(C_3;\Z)\cong\Z/3$ is an isomorphism
+$H^n(C_3;\St)\to H^{n+2}(C_3;\St)$ for $n\ge1$ \cite{brown1982}.
+Conjugation by $t$ acts on $H^2(C_3;\Z)\cong\Hom(C_3,\Q/\Z)$ by
+precomposition with $g\mapsto g^2$, i.e.\ by $-1$: $t\cdot e=-e$.
+Equivariance of the cup product then gives, for $u\in H^1$,
+\[
+t\cdot(u\smile e)\;=\;(t\cdot u)\smile(t\cdot e)
+\;=\;-\,\varepsilon_1\,(u\smile e),
+\]
+so $\varepsilon_3=-\varepsilon_1=-1$.  (The certified chain maps of
+Lemma~\ref{lem:colour-local} confirm both signs directly.)  By stable
+elements, $H^3(G;\St)_{(3)}=H^3(C_3;\St)^{\langle t\rangle}
+=(\Z/3)^{\,t=-1}=0$.
+
+(iii) By Lemmas~\ref{lem:colour-singer-galois}
+and~\ref{lem:colour-sylow3}, the $C_3$-module $\St^{\Sigma}$ is
+$\Z[\zeta_3]$ with $g$ acting as $\zeta_3$, so
+$H^1(C_3;\St^{\Sigma})\cong\Z/3$ is exactly the Galois colour class
+\eqref{eq:colour-galois} (Theorem~\ref{thm:colour-prime-rigidity} at
+$n=3$).  By Lemma~\ref{lem:colour-local} the induced map
+$H^1(C_3;\St^{\Sigma})\to H^1(C_3;\St)$ is injective, hence an
+isomorphism between groups of order three, with $t$-invariant image;
+composing with the restriction isomorphism of (i) identifies
+$H^1(G;\St)$ with the Galois class.  (That the composite matches the
+generator on explicit cocycles is part of the same certificate,
+\certref{I-GAUGE-5}.)
+\end{proof}
+
+\begin{remark}\label{rem:colour-mirror-history}
+Theorem~\ref{thm:colour-mirror} was first conjectured with the
+opposite signs --- the expectation, fixed in advance of the
+computation, was that fusion to the group kills colour in degree one
+while the degree-three class survives.  The computation refuted the
+expected signs exactly, in both degrees at once, and the theorem
+records the confirmed mirror image; hence its name.  The refuted
+clauses are retained in the primary certificates as named failing
+checks (\S\ref{sec:intro-verification}).  Two supplementary
+computations, $H^1(S_3;\St)\cong\Z/3$ and
+$H^1(F_{21};\St)\cong\Z/3$ for $F_{21}=N_G(\Sigma)$, are recorded as
+consistency checks only; the analogous exact computation for the
+ambient $\GL(5,2)$ (an exact Smith normal form at rank $1024$) was not
+completed and is consumed nowhere --- the family analysis of
+\S\ref{sec:family} states its own evidence.
+\end{remark}
+
+\subsection{The Galois colour identity}
+\label{sec:colour-identity}
+
+Throughout, $\mu_n$ denotes the group of $n$th roots of unity; for the
+colour triplet $U$ of \S\ref{sec:object} we write
+$\mu_3=Z(\SU(U))$, the centre of its special unitary group.  The
+following theorem is the colour half of the arithmetic identity
+$\mu_6\cong\mu_3\times\mu_2$ assembled in \S\ref{sec:dichotomy}; the
+weak half is produced in \S\ref{sec:weak}.
+
+\begin{theorem}[the Galois colour identity]
+\label{thm:colour-identity}
+The colour $\Z/3$ of the bare symmetry group satisfies
+\begin{equation}\label{eq:colour-mu3}
+  \mu_3\;\cong\;H^1\bigl(\Gal(\F_8/\F_2);\Z[\zeta_3]\bigr),
+\end{equation}
+with coefficients the module the geometry attaches to the Galois group
+--- the rank-one $\Z[\zeta_3]$-module $\St^{\Sigma}$ with the
+Frobenius generator acting as $\zeta_3$.  The identification
+\eqref{eq:colour-mu3} is an isomorphism of abstract order-three
+groups, canonical up to the inversion exchanged by projective duality;
+here $\mu_3$ is not a subgroup of $G$ (whose centre is trivial) but
+the centre of $\SU(U)$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:colour-singer-galois} and
+Theorem~\ref{thm:colour-prime-rigidity} at $n=3$, the right-hand side
+is $\Z[\zeta_3]/(1-\zeta_3)\cong\Z/3$, and by
+Theorem~\ref{thm:colour-mirror} it supports the generator of
+$H^1(G;\St)$.  Both sides of \eqref{eq:colour-mu3} are cyclic of
+order three, and an isomorphism between order-three groups is
+determined up to composition with inversion --- a counting fact, true
+of any pair of order-three groups, so this clause by itself carries
+no geometric content; the residual inversion
+is a single convention orbit, and projective duality exchanges its two
+members --- this last fact is Lemma~\ref{lem:duality-group}\,(ii),
+whose proof is group-theoretic and independent of the present
+section.  The substance of the theorem is accordingly not the
+abstract isomorphism but its two inputs: the provenance (the geometry
+itself attaches the coefficient module $\St^{\Sigma}$ to the Galois
+group, and its $H^1$ supports the group-level generator,
+Theorem~\ref{thm:colour-mirror}\,(iii)) and the duality action on the
+inversion orbit.
+\end{proof}
+
+\begin{remark}[reading the identity]\label{rem:colour-identity-usage}
+Four qualifications are part of Theorem~\ref{thm:colour-identity}
+wherever it is used.  (1)~The sense of the identification is $\cong$,
+not $=$: the construction produces an order-three group together with
+its restriction isomorphism, not an embedding of one named group into
+another.  (2)~``Galois cohomology'' here means cohomology of the
+Galois group with coefficients in the module the geometry attaches to
+it --- the lattice $\St^{\Sigma}$ --- not in a module functorially
+attached to the field $\F_8$ itself.  (3)~The residual inversion is a
+symmetry orbit, exchanged by projective duality; nothing downstream
+depends on the choice.  (4)~The content of the identification is the
+provenance of the coefficient module $\St^{\Sigma}$ and the duality
+action on the inversion orbit, not the isomorphism itself: any two
+order-three groups are isomorphic, uniquely up to inversion, so the
+isomorphism clause alone would be vacuous.
+\end{remark}
+
+This closes the group-level account of colour.
+Section~\ref{sec:category} constructs the finer fixed-sector invariant
+whose degree-three $\Z/3$ survives where the group's vanishes
+(Theorem~\ref{thm:colour-mirror}\,(ii)); \S\ref{sec:weak} produces the
+weak-sector companion of \eqref{eq:colour-mu3}; \S\ref{sec:family}
+consumes Theorem~\ref{thm:colour-prime-rigidity} in its full range.

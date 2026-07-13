@@ -1,0 +1,52 @@
+[PASS] a_A4_free_action :: left mult by c on A4: 0 fixed points, all orbits length 3
+[PASS] a_A4_orbit_count :: |A4|/3 = 4 free C3-orbits = 4 regular copies
+[PASS] a_A4_char_mults :: C3-irrep multiplicities [4, 4, 4] (regular iff all equal)
+[PASS] a_S4_free_action :: left mult by c on S4: 0 fixed points, all orbits length 3
+[PASS] a_S4_orbit_count :: |S4|/3 = 8 free C3-orbits = 8 regular copies
+[PASS] a_S4_char_mults :: C3-irrep multiplicities [8, 8, 8] (regular iff all equal)
+[PASS] b_Std_restriction_values :: chi_Std on (e,c,c^2) = [3, 0, 0]
+[PASS] b_Std_is_regular_C3 :: Std|C3 multiplicities [1, 1, 1] -> one copy of C[C3]
+[PASS] b_Std_irreducible :: <chi_Std,chi_Std> = 1
+[PASS] b_Std_multiplicity_in_CS4 :: Std-isotypic part of C[S4] = 3 copies of Std
+[PASS] c_commutator_is_V4 :: [A4,A4] has order 4 and equals the Klein V4
+[PASS] c_quotient_C3 :: V4 normal in A4, |A4/V4|=3 (cyclic), image of c generates
+[PASS] c_det_characters_factor :: g -> c-power of gV4 is a homomorphism A4 -> C3: every 1-dim (determinant) character factors through A4/V4
+[PASS] c_three_1dim_chars_restrict_regular :: the 3 one-dim A4-chars restrict to the 3 distinct C3-chars -> orientation channel = exactly ONE regular C3-copy
+[PASS] d_sign_trivial_on_C3 :: sgn on (e,c,c^2) = [1, 1, 1]
+[PASS] d_sgn_tensor_Std_same :: chi_(sgn x Std)|C3 = [3, 0, 0] = chi_Std|C3
+[PASS] d_quotient_map_kernel_V4 :: kernel of S4 -> Sym(pair-partitions) is V4, so the 2-dim irrep factors through S4/V4 = S3
+[PASS] d_c_maps_to_3cycle :: image of c in S3 is the 3-cycle (2, 0, 1)
+[PASS] d_2dim_eigenvalues :: order-3 element in 2-dim S3-rep: trace -1, eigenvalues {w, w^2}
+[PASS] d_det_factor_1qq2 :: (1-qw)(1-qw^2) = 1+q+q^2 exactly
+[PASS] d_r_factorisation :: 1+q+q^2 = (1-q^3)/(1-q): the residual is a regular fibre norm with the invariant (1-q)-branch deleted
+[PASS] e_mult_at_0 :: LHS(0)=1 => ord_{q=0} LHS = 0 => a = 0 forced
+[PASS] e_mult_at_1 :: LHS(1)=3 != 0 => ord_{q=1} LHS = 0; RHS has ord_{q=1} = b => b = 0
+[PASS] e_mult_at_omega :: LHS(w)=0, LHS'(w)=sqrt(3)*I != 0 => ord_{q=w} LHS = 1; RHS has ord = b => b = 1. Contradiction with b=0: NO solution
+[PASS] e_bruteforce_window :: no (a,b) in [-8,8]^2 gives q^a(1-q^3)^b = 1+q+q^2 as rational fn
+[PASS] f_regular_fibre_det :: det(1 - q g_C) on a regular C3-fibre = (1-q)(1-qw)(1-qw^2) = 1-q^3 = r
+[PASS] f_A4_counting :: 4 regular copies - 1 orientation = 3
+[PASS] f_A4_remaining_regular :: remaining C[A4] part restricts with multiplicities [3, 3, 3] = 3 regular copies
+[PASS] f_A4_pair :: orientation channel: q^3 r^3, exponent pair (3,3)  [q^3 step = TYPING RULE; copy counts = forced arithmetic]
+[PASS] f_S4_counting :: 8 regular copies - 3 Std = 5
+[PASS] f_S4_remaining_regular :: remaining C[S4] part restricts with multiplicities [5, 5, 5] = 5 regular copies
+[PASS] f_S4_pair :: Std channel: q^9 r^5, exponent pair (9,5)  [q^3-per-Std-copy = TYPING RULE; copy counts = forced arithmetic]
+[PASS] g_reciprocal :: f is reciprocal: t^4 f(1/t) = f(t)
+[PASS] g_s_substitution :: f(t)/t^2 = s^2 - s - 5, s = t + 1/t (cor:charged-readouts)
+[PASS] g_two_real_roots :: f has 2 real roots
+[PASS] g_salem_pair :: the two real roots are lambda > 1 and 1/lambda (product exactly 1)
+[PASS] g_unit_circle_pair :: s_-^2 - 4 = 3/2 - sqrt(21)/2 < 0: complex pair xi, xi-bar with xi*xi-bar = 1 (|xi| = 1 exactly) => f is Salem
+[PASS] g_re_xi :: Re(xi) = s_-/2 = (1-sqrt(21))/4 (cor:charged-readouts)
+[PASS] g_closed_form_root :: min poly of the closed-form q equals f exactly
+[PASS] g_closed_form_is_1_over_lambda :: closed-form q agrees with 1/lambda to 50+ digits, q in (0,1)
+    1/V_A        = 16.813508324126821587322515332622687488025225730312
+    (V_S/V_A)^-1 = 206.78375749795852905545749835456449549676781839128
+    1/V_S        = 3476.7604279861477856391356884581084222235157420088
+[PASS] g_VS_over_VA :: V_S/V_A = q^6 r^2 exactly
+[PASS] g_ratio_16_8135 :: 1/V_A = 16.813508324... matches 16.8135...
+[PASS] g_ratio_206_7837 :: (V_S/V_A)^-1 = 206.783757497... matches 206.7837...
+[PASS] g_ratio_3476_760 :: 1/V_S = 3476.76042798... matches 3476.760...
+[PASS] g_word_R1 :: R1 = q^-6 (1-q^3)^-2 = (V_S/V_A)^{-1} (the mu/e word)
+[PASS] g_word_R2 :: R2 = q^-3 (1-q^3)^-3 = 1/V_A (the tau/mu word)
+
+46 passed, 0 failed of 46 checks
+ALL_CHECKS_PASSED

@@ -1,0 +1,129 @@
+{
+  "fast": false,
+  "modules": {
+    "cert_gauge_fano_heawood": {
+      "ok": true,
+      "n_checks": 9,
+      "failed": [],
+      "seconds": 0.01
+    },
+    "cert_gauge_group_psl27": {
+      "ok": true,
+      "n_checks": 9,
+      "failed": [],
+      "seconds": 0.13
+    },
+    "cert_gauge_steinberg_triplet": {
+      "ok": true,
+      "n_checks": 11,
+      "failed": [],
+      "seconds": 0.06
+    },
+    "cert_gauge_klein_quartic": {
+      "ok": true,
+      "n_checks": 4,
+      "failed": [],
+      "seconds": 47.09
+    },
+    "cert_gauge_dimensions": {
+      "ok": true,
+      "n_checks": 21,
+      "failed": [],
+      "seconds": 5.07
+    },
+    "cert_gauge_galois_component": {
+      "ok": true,
+      "n_checks": 21,
+      "failed": [],
+      "seconds": 0.01
+    },
+    "cert_gauge_integral_cohomology": {
+      "ok": true,
+      "n_checks": 38,
+      "failed": [],
+      "seconds": 12.82
+    },
+    "cert_gauge_duality": {
+      "ok": true,
+      "n_checks": 37,
+      "failed": [],
+      "seconds": 0.17
+    },
+    "cert_weak_point_stabiliser": {
+      "ok": true,
+      "n_checks": 13,
+      "failed": [],
+      "seconds": 0.01
+    },
+    "cert_weak_canonical_cover": {
+      "ok": true,
+      "n_checks": 10,
+      "failed": [],
+      "seconds": 0.03
+    },
+    "cert_weak_doublet": {
+      "ok": true,
+      "n_checks": 18,
+      "failed": [],
+      "seconds": 0.51
+    },
+    "cert_weak_galois_action": {
+      "ok": true,
+      "n_checks": 40,
+      "failed": [],
+      "seconds": 0.0
+    },
+    "cert_dichotomy_kernel_identity": {
+      "ok": true,
+      "n_checks": 14,
+      "failed": [],
+      "seconds": 0.06
+    },
+    "cert_dichotomy_canonical_multiplet": {
+      "ok": true,
+      "n_checks": 12,
+      "failed": [],
+      "seconds": 0.17
+    },
+    "cert_dichotomy_forcing": {
+      "ok": true,
+      "n_checks": 15,
+      "failed": [],
+      "seconds": 0.0
+    },
+    "cert_dichotomy_envelope": {
+      "ok": true,
+      "n_checks": 26,
+      "failed": [],
+      "seconds": 0.02
+    },
+    "cert_dichotomy_arithmetic_identity": {
+      "ok": true,
+      "n_checks": 9,
+      "failed": [],
+      "seconds": 0.13
+    },
+    "cert_lattice_deck_conductor": {
+      "ok": true,
+      "n_checks": 27,
+      "failed": [],
+      "seconds": 0.29
+    },
+    "cert_lattice_salem": {
+      "ok": true,
+      "n_checks": 17,
+      "failed": [],
+      "seconds": 3.63
+    },
+    "cert_gauge_nerve": {
+      "ok": true,
+      "n_checks": 9,
+      "failed": [],
+      "seconds": 6.07
+    }
+  },
+  "adversarial": {},
+  "total_checks": 360,
+  "all_passed": true,
+  "timestamp": "2026-07-13T23:45:26"
+}

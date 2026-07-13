@@ -1,0 +1,251 @@
+%% papers/paper1/sections/sec10.tex
+%% Paper I, Section 10 — Predictions and prohibitions.
+
+\section{Predictions and prohibitions}\label{sec:predictions}
+
+The construction of this paper outputs structure, not numbers: its
+honest yield is discrete.  This section collects that yield,
+deliberately briefly: a route-level neutrino record from the
+companion paper, with its falsifiers (\S\ref{sec:pred-m1}); the global
+form of the gauge group as an in-principle discrete prediction
+(\S\ref{sec:pred-globalform}); the prohibitions that follow from
+statements already proved (\S\ref{sec:pred-prohibitions}); and, with
+equal weight, an explicit list of what is \emph{not} predicted
+(\S\ref{sec:pred-notpredicted}).
+
+\subsection{A route-level neutrino record:
+\texorpdfstring{$m_1\approx 0$}{m1 ~ 0}, normal ordering}
+\label{sec:pred-m1}
+
+The appendix of the companion paper records a small family of
+numerical observations about the arithmetic constructed there;
+exactly one carries falsifiable content ahead of experiment, and it is
+recorded here for that content alone.  For the route itself --- the
+construction, its conventions, and its verification record --- we cite
+the companion paper once and entirely \cite[\S7]{companionII}; the
+derivation is not restated.  So that the record can be weighed without
+the companion in hand, the route is, at record level: the Fano
+incidence matrix $N$ satisfies $NN^{\mathsf T}=2I+J$ ($J$ the all-ones
+matrix); the norm-$2$ transverse form leads to the order $\Z[\sqrt2]$
+with primitive totally positive Pell unit $(1+\sqrt2)^2$; and the
+resulting rank-two-plus-null structure --- a rank-two plane with
+squared-gap ratio exactly $(1+\sqrt2)^4=17+12\sqrt2=33.97\ldots$,
+read as $\Delta m^2_{31}/\Delta m^2_{21}$, together with one null
+direction, read as one (near-)massless state --- is the entire physics
+content.  The companion paper discloses two unforced steps on this
+route: the norm-$2\to\Z[\sqrt2]$ step, and the embedding-chosen
+identification of the null direction.  Below, NO and IO abbreviate the
+normal and inverted neutrino-mass orderings.
+
+\begin{remark}[the neutrino record]\label{rem:pred-m1}
+The neutral-sector route of \cite[\S7]{companionII} has one null
+direction, $\langle(1,1,1)\rangle$.  It implies $m_1\approx0$ with
+normal ordering, hence, with the oscillation splittings fixed by the
+global fit,
+\begin{equation}\label{eq:pred-sumnu}
+\Sigma m_\nu \;=\; 0.0588 \pm 0.0002~\mathrm{eV}
+\qquad \sourcevintage{NuFIT~6.0 \cite{nufit60}},
+\end{equation}
+against the cosmological bound $\Sigma m_\nu<0.064~\mathrm{eV}$
+\sourcevintage{DESI DR2 \cite{desidr2}, 95\% CL}: at that vintage the
+record is alive, with roughly $0.005~\mathrm{eV}$ of headroom.  The
+minimal inverted-ordering sum, $0.099~\mathrm{eV}$
+\sourcevintage{NuFIT~6.0 \cite{nufit60}}, is already cosmologically
+excluded \sourcevintage{DESI DR2 \cite{desidr2}}.  The record is
+falsified by: an IO determination (JUNO/DUNE/HK); a robust
+$\Sigma m_\nu$ detection $\gtrsim0.07~\mathrm{eV}$;
+$m_{\mathrm{lightest}}\gtrsim10~\mathrm{meV}$; or a bound
+$<0.059~\mathrm{eV}$.  \certref{S-SPECTRA-1}
+
+The record is route-level, not theorem-level: the null-direction
+identification is embedding-chosen (the same caveat prints in the
+companion paper), and the numbers attach to one disclosed
+identification route inside a verified structure, not to a theorem of
+the present construction.  What makes the record worth printing is
+that it is sharply falsifiable, and the experiments capable of
+refuting it are running.
+\end{remark}
+
+\subsection{The global form as an in-principle discrete prediction}
+\label{sec:pred-globalform}
+
+Which quotient of $\SU(3)\times\SU(2)\times\UU(1)$ is realised in
+nature is a physical question of long standing
+\cite{oraifeartaigh1986,hucks1991}: the four quotients by subgroups of
+$\mu_6$ share perturbation theory but differ in their Wilson and
+'t~Hooft line spectra \cite{aharonyseibergtachikawa2013,tong2017}.
+The construction therefore makes one discrete prediction that is in
+principle --- though not at present in practice --- testable: the
+$\mu_6$ form, with its charge-quantisation congruence.
+
+\begin{proposition}[charge quantisation in the $\mu_6$ form]
+\label{prop:pred-quantisation}
+In the $\mu_6$ global form, hypercharge is quantised: a representation
+of $\SU(3)\times\SU(2)\times\UU(1)$ descends to $\SUU$ if and only if
+its integer hypercharge $y$ (normalised so that $W$ carries $(2,-3)$)
+satisfies
+\begin{equation}\label{eq:pred-congruence}
+y \;\equiv\; 2t-3\tilde p \pmod 6,
+\end{equation}
+with $t$ the colour triality and $\tilde p$ the $\SU(2)$ parity.
+Consequently colour singlets carry integral electric charge, and
+fractional charges occur only for coloured states, in units of one
+third graded by triality.
+\end{proposition}
+
+\begin{proof}
+The congruence is Lemma~\ref{lem:gen-irr} (the kernel generator
+$(z^{-2}I_3,z^3I_2,z)$, $z=e^{\pi i/3}$, acts on $(a,b;d_2;y)$ by
+$z^{-2t+3\tilde p+y}$); it holds for the defining multiplets
+$(t,\tilde p,y)=(1,0,2)$ and $(0,1,-3)$ and is checked across all
+residue classes by \certref{I-DICHOTOMY-10}.  For the consequence:
+the electric charge in this normalisation is $Q=T_3+y/6$; on a colour
+singlet $t=0$, so $y\equiv-3\tilde p\equiv3\tilde p\pmod 6$, and
+$T_3$ runs over half-integers of parity matching $\tilde p$, making
+$Q$ integral; on a coloured state the congruence grades the
+fractional part of $y/6$ by $t/3$.
+\end{proof}
+
+\begin{remark}[the $\SU(5)$ coweight; a translation statement]
+\label{rem:pred-su5}
+Under $\SUU\subset\SU(5)$ the forcing lemma
+(Lemma~\ref{lem:forcing}) is precisely the primitivity of the
+hypercharge coweight $v=\diag(2,2,2,-3,-3)$:
+$\exp(2\pi iv/2)=(I_3,-I_2)$,
+$\exp(2\pi iv/3)=(\zeta_3^{2}I_3,I_2)$,
+$\exp(2\pi iv/6)=(\zeta_3I_3,-I_2)$, none the identity
+\certref{I-DICHOTOMY-10}.  This is a translation statement only;
+nothing in this paper derives, or relies on, unification.
+\end{remark}
+
+\subsection{Derived prohibitions}\label{sec:pred-prohibitions}
+
+Three prohibitions follow from statements already proved; each names
+its source.
+
+\emph{No fractionally charged colour singlets.}  By
+Proposition~\ref{prop:pred-quantisation}, in the predicted global form
+every colour-singlet state carries integral electric charge.  The
+observation of an uncoloured, fractionally charged state would falsify
+the predicted global form outright --- a second discrete falsifier,
+alongside the line-operator spectrum.
+
+\emph{No exotic minimal matter.}  Within the anchored completion
+problem the minimum is $D=10$, attained by exactly one multiset ---
+the Standard-Model generation --- with the levels $D\le9$ empty and,
+as a certified margin, $D=11$--$12$ empty as well
+(Theorem~\ref{thm:generation}).  The one competitor disclosed there,
+the colour-blind configuration at $D=11$ that wins the
+\emph{unanchored} problem (Proposition~\ref{prop:gen-exotic}), is in
+turn unreachable from the ambient reading of the frame
+(Lemma~\ref{lem:gen-span}).  The prohibition is thus two-sided: in the
+block reading, nothing anomaly-consistent and totally chiral completes
+$W$ more cheaply than the generation, and nothing else completes it at
+comparable cost; in the ambient reading, the configuration that would
+undercut it cannot arise at all.
+
+\emph{The hypercharge-free branch is structurally dark.}  The
+two-object reading of Theorem~B (branch~B) carries
+$\SU(3)\times\SU(2)$ with no $\UU(1)$ factor.  For any sector of that
+shape, renormalisable communication with the visible sector is sharply
+limited:
+
+\begin{remark}[structural darkness]\label{rem:pred-dark-branch}
+Consider a gauge sector whose gauge group contains no $\UU(1)$ factor
+(semisimple Lie algebra), and assume its fields are Standard-Model
+gauge singlets.  Then the sector admits no renormalisable
+kinetic-mixing portal to hypercharge, and its renormalisable portals
+to the Standard Model are restricted to the Higgs portal, built on
+$\phi^\dagger\phi$, and the neutrino portal, built on
+$\bar L\tilde\phi$ with $\tilde\phi=i\sigma^2\phi^{*}$; the
+classification is by Lorentz type, modulo operators redundant by the
+equations of motion or total derivatives.  Gravity couples universally
+but non-renormalisably.  This is a standard effective-field-theory
+dimension count, stated at remark grade rather than at the rigor
+standard of the paper's theorems, and it carries no certificate.
+The argument:
+kinetic mixing requires a gauge-invariant antisymmetric tensor of mass
+dimension two on the hidden side \cite{holdom1986}; the candidates
+transform in the coadjoint representation, which for a semisimple
+algebra has no nonzero fixed vector --- so no such operator exists.
+The remaining channels are classified by Lorentz type and dimension
+counting.  Scalar channel: the gauge-singlet Standard-Model scalars of
+dimension $<4$ reduce, modulo redundancy, to $\phi^\dagger\phi$ (the
+Higgs portal \cite{pattwilczek2006,darksectors2016}).  Spinor channel:
+the gauge-singlet dimension-$\tfrac52$ fermionic operator is
+$\bar L\tilde\phi$ (the neutrino portal; $\bar L\phi$ carries
+hypercharge $+1$ in the conventional normalisation, $\pm6$ in the
+integer normalisation --- nonzero either way).  Vector channel: no
+gauge-invariant hidden vector of dimension one exists, so
+vector-channel portals have dimension $\ge5$ (current--current
+$\ge6$).  Tensor channel: the kinetic-mixing exclusion above.  Gravity
+couples through operators of dimension $\ge5$.
+\end{remark}
+
+If nature realises branch~B alongside the visible branch~A --- a
+question on which this paper is silent --- the remark says the
+corresponding matter is dark in a structural sense: not dark because
+couplings happen to be small, but because the renormalisable couplings
+that would make it visible do not exist to be tuned.  Both branches
+are internally consistent; the visible sector realises branch~A; this
+paper asserts nothing about the existence of a branch-B sector.  The
+known-physics context of branch~B is discussed with the related work
+in \S\ref{sec:related-work}.
+
+\subsection{What is not predicted}\label{sec:pred-notpredicted}
+
+The list below has the same standing as the predictions above.
+
+\begin{enumerate}
+\item[(i)] \emph{Continuous parameters.}  Nothing continuous and
+nothing flavoured is claimed: no Yukawa couplings, masses, mixings, or
+ratios (Remark~\ref{rem:gen-caps}(5)).  In the companion paper this is
+a theorem rather than a disclaimer: the no-map theorem of
+\cite[\S6]{companionII} shows that generation-labelled observables,
+label-free spectral observables, and continuous parameters are each
+unreachable from the verified structure, and fixes the bar any future
+flavour claim would have to clear.  We cite that theorem and do not
+restate it.
+
+\item[(ii)] \emph{The generation count.}  $k$ stacked copies of the
+winning multiset remain anomaly-consistent for every $k\ge1$; one
+generation wins in Theorem~\ref{thm:generation} because minimality is
+an imposed selection principle.  No outcome of this paper counts
+generations; $N_{\mathrm{gen}}=3$ sits exactly in the blind spot
+(Remark~\ref{rem:gen-caps}(1)).
+
+\item[(iii)] \emph{Four-dimensional matter forcing from the
+categorical anomaly class.}  The class of
+Theorem~\ref{thm:anomaly-map} has forcing content in its native
+dimension only; the precise four-dimensional limit, with the missing
+ingredient named, is Remark~\ref{rem:matter-limits}, and the
+degree-six dictionary supplies the home in which a four-dimensional
+statement could be posed without itself forcing fermion content
+(Remark~\ref{rem:dict-scope}).
+
+\item[(iv)] \emph{A right-handed neutrino.}  In the generation
+theorem, ``no $\nu_R$'' is definitional, not derived
+(Remark~\ref{rem:gen-caps}(3)); and the sixteenth-slot statement is
+conditional on an imported twisted structure at its stated
+verification status (Theorem~\ref{thm:twist-singlet},
+Remark~\ref{rem:sixteenth-verification}).  The import stays named; no
+reading of the form ``the frame forces $\nu_R$'' is available.
+
+\item[(v)] \emph{The reading, and the weights behind it.}  The paper
+does not predict the structural bit
+(Remark~\ref{rem:structural-bit}): the geometry does not distinguish
+the two readings of Theorem~B, and in the visible sector it is the
+existence of hypercharge that selects the multiplet reading.  The
+frame itself is declared, not derived, and the menu of gauge groups
+--- not the count of minimal completions --- is frame-relative, in the
+quantitative sense of Theorem~\ref{thm:gen-frame-relativity}.  Nor are
+the weights $(2,-3)$ minted internally below the forcing lemma: of the
+pairings examined, none produces a distinguished weight pair
+(Remark~\ref{rem:pairings-negative}), and the supported conclusion is
+deliberately the bounded one.  Given the multiplet reading, the
+weights enter through Lemma~\ref{lem:forcing}; given the frame, the
+completion enters through the anomaly layer of
+\S\ref{sec:generation}.
+\end{enumerate}
+
+This inventory is the claim boundary of the paper.

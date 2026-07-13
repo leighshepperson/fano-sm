@@ -1,0 +1,20 @@
+{
+ "D_bit_eps_in_G0": false,
+ "m_prim": 1,
+ "index_H_over_G0": 2,
+ "lambda_expression_exponents": [
+  1,
+  2,
+  0,
+  2,
+  2,
+  0,
+  -1,
+  0,
+  -9,
+  -2,
+  1,
+  -8
+ ],
+ "zeta6_power": 0
+}

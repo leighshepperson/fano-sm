@@ -1,0 +1,535 @@
+%% papers/paper2/sections/sec_lorentz.tex
+%% Paper II, Section 7 — The Lorentzian presentation.
+
+\section{The Lorentzian presentation}
+\label{sec:weld}
+
+This section presents the arithmetic of
+Section~\ref{sec:lattice} a third way: welded into a single even
+Lorentzian lattice $T$ of rank $8$ and signature $(7,1)$, arising from
+a Lorentzian Kac--Moody diagram whose two Coxeter kernels are the free
+layer (after a canonical rescale) and a hermitian square of the colour
+module.  The section is deliberately short.  Its one genuinely new
+theorem describes how the two halves are glued
+(Theorem~\ref{thm:weld-anti}); the identification of the halves
+themselves is a consequence of the ideal-lattice theorem, a point
+stated honestly in Remark~\ref{rem:weld-entailment}.  A construction
+of the diagram of $T$ from finite group data closes the section.
+
+\subsection{Conventions}
+\label{sec:weld-conventions}
+
+\begin{convention}[GCMs, Coxeter elements, folding]
+\label{def:weld-gcm}
+A \emph{generalized Cartan matrix} (GCM) is an integer matrix $A$ with
+$a_{ii}=2$, $a_{ij}\le 0$ for $i\neq j$, and $a_{ij}=0\iff a_{ji}=0$
+\cite{kac1990}.  $A$ is \emph{symmetrizable} when there is a primitive
+positive integer vector $d$ with $d_i a_{ij}=d_j a_{ji}$, giving the
+symmetrization $B=\diag(d)\,A$; \emph{hyperbolic} (of rank $r$) when
+$A$ is indefinite of Lorentzian signature $(r-1,1)$ and every proper
+connected subdiagram is of finite or affine type.  Simple reflections
+act by $s_i(\alpha_j)=\alpha_j-a_{ij}\alpha_i$; a \emph{Coxeter
+element} is the product of all simple reflections in some order, and
+its characteristic polynomial is ordering-dependent in general (on a
+tree all Coxeter elements are conjugate
+\cite[\S3.16]{humphreys1990}, \cite{shi1997}, so ordering-dependence
+is live only for diagrams with cycles; the enumerations below
+nevertheless run over \emph{all} orderings).  \emph{Folding rule}: for
+a subgroup of diagram automorphisms of $A$ whose node orbits are
+\emph{independent} (no intra-orbit edges), the folded GCM is
+\begin{equation}
+\label{eq:weld-fold-rule}
+a^{\mathrm{fold}}_{IJ}\;=\;\sum_{j\in J} a_{ij}
+\qquad\text{for any representative } i\in I,
+\end{equation}
+well-definedness over the choice of representative being checked, not
+assumed (cf.\ \cite{feingoldnicolai2004}).  The folding rule was fixed
+before any of the computations reported in this section were run; the
+certificates for this section are fresh code, sharing only the
+reflection convention with the certificate of
+Proposition~\ref{prop:salem} \certref{II-WELD-1}.
+\end{convention}
+
+\subsection{The Salem path diagram and its unfolding}
+\label{sec:weld-path}
+
+Recall from Proposition~\ref{prop:salem}(iii) that, among rank-$4$
+GCMs with off-diagonal entries in $\{0,-1,-2,-3\}$, the non-symmetric
+realisers of the Salem quartic $f$ are exactly $24$ matrices supported
+on a four-vertex path.  They are one diagram.
+
+\begin{proposition}[the $24$ path realisers are one diagram]
+\label{prop:weld-path}
+The $24$ non-symmetric Salem-realising rank-$4$ path GCMs are all
+equal, up to node relabelling and matrix transposition, to
+\begin{equation}
+\label{eq:weld-P}
+P=\begin{pmatrix}
+2 & -1 & 0 & 0\\
+-1 & 2 & -1 & 0\\
+0 & -3 & 2 & -1\\
+0 & 0 & -1 & 2
+\end{pmatrix}
+\end{equation}
+(nodes $0\text{--}1\text{--}2\text{--}3$ a path; middle bond
+$a_{12}=-1$, $a_{21}=-3$).  $P$ is symmetrizable with primitive
+symmetrizer $d=(3,3,1,1)$; $\det P=-3$; $P$ is Lorentzian, with every
+proper connected subdiagram of finite or affine type --- a rank-$4$
+hyperbolic GCM, identified as $H_{38}^{(4)}$ in the standard rank-$4$
+hyperbolic enumeration \cite{carbone2010}.  Its two rank-$3$ affine
+subdiagrams containing the triple bond are $G_2^{(1)}$ (marks
+$(1,2,3)$, comarks $(1,2,1)$) and $D_4^{(3)}$ (marks $(1,2,1)$,
+comarks $(1,2,3)$) \cite{kac1990} --- a Kac dual pair glued along
+their shared $G_2$; transposition of $P$ (the other twelve realisers)
+swaps the two, leaving all numeric identifications invariant.  These
+are finite verifications, certified with an independent exhaustive
+re-implementation \certref{II-WELD-2}.
+\end{proposition}
+
+\begin{remark}[a refuted unfolding conjecture]
+\label{rem:weld-fold-refuted}
+The first unfolding guess --- that $P$ is the $S_3$ (triality) folding
+of over-extended $D_4$ (rank $6$) --- is \emph{false}: over all
+admissible foldings of $D_4^{++}$, none equals $P$ or $P^{\mathsf T}$
+up to relabelling, and the $S_3$ folding of $D_4^{++}$ is the end-bond
+path with Coxeter characteristic polynomial
+$t^4-t^3-t^2-t+1\neq f$.  Likewise $A_2^{++}$ admits no admissible
+nontrivial folding in either direction (its only nontrivial diagram
+automorphism swaps two \emph{adjacent} nodes, violating orbit
+independence) \certref{II-WELD-3}.  The correct unfolding sits one
+diagram over, as the next proposition shows.
+\end{remark}
+
+\begin{proposition}[the folding lattice $T$]
+\label{prop:weld-T}
+Let $T$ be the rank-$8$ simply-laced tree obtained from $E_6^{(1)}$
+(affine $E_6$, seven nodes) by attaching one pendant node at the
+\emph{hub} --- equivalently, $D_4^{(1)}$ (the five-node star) with
+pendant tips attached to three of the four outer nodes.  Then:
+\begin{enumerate}
+\item[(a)] $T$ is its own symmetrization, with $\det T=-27$ and
+Lorentzian signature $(7,1)$;
+\item[(b)] $\Aut(T)$ contains $S_3$ with independent node orbits of
+sizes $(3,3,1,1)$, and the $S_3$ orbit-folding, by the rule
+\eqref{eq:weld-fold-rule}, equals exactly the Salem path $P$ up to
+relabelling; the Gram matrix of the orbit-sum vectors on the
+$S_3$-invariant sublattice equals
+$\operatorname{sym}(P)=\diag(3,3,1,1)\,P$, which explains
+$\det T=-27=9\cdot\det P$;
+\item[(c)] over all $40320=8!$ reflection orderings, the
+characteristic polynomial of \emph{every} Coxeter element of $T$ is
+$f(t)\,\Phi_3(t)^2$ exactly; the $S_3$-invariant Coxeter elements
+restrict to the invariant subspace with characteristic polynomial
+exactly $f$, with the anti-invariant factor $\Phi_3^2$;
+\item[(d)] the folding rule forces the orbit sizes up to one global
+scalar (the rule constrains only orbit-size ratios), the rank-$\le8$
+cap pins that scalar, and an exhaustive sweep over connected
+simply-laced diagrams of rank $\le 8$ with orbit partitions folding to
+$P$ (or $P^{\mathsf T}$) shows that $T$ is the \emph{unique}
+unfolding;
+\item[(e)] (negative control) $T$ is \emph{not} $E_6^{++}$ (the extra
+node attached at the affine node): the automorphism group, the
+foldings, and the Coxeter characteristic polynomials of $E_6^{++}$
+all differ.
+\end{enumerate}
+Moreover $T$ contains $E_6^{(1)}$ (drop the pendant) and $D_4^{(1)}$
+(drop the tips), whose $S_3$ foldings are exactly the two affine
+rank-$3$ subdiagrams of $P$.  All parts are finite verifications
+\certref{II-WELD-4}: adversarial re-implementation ($33$ checks), the
+$40320$-ordering scan exact, and an independent rebuild re-certifying
+$\det T=-27$, the signature by exact congruent diagonalisation, and
+the characteristic polynomial on the canonical and $200$ random
+orderings.
+\end{proposition}
+
+$D_4$ triality, the octonions, and the Fano plane form a classical
+mnemonic circle; Proposition~\ref{prop:weld-T} is the precise form
+that circle takes in this arithmetic --- located one diagram over from
+where it was first conjectured, as Remark~\ref{rem:weld-fold-refuted}
+records.  (The representation-theoretic reading of the anti-invariant
+cofactor $\Phi_3^2$ against the colour module was recorded as
+expected-but-unestablished at this point; the identification that
+\emph{is} established is leg $(\beta)$ of
+Theorem~\ref{thm:weld-decomp}.)
+
+\subsection{The canonical decomposition of the folding lattice}
+\label{sec:weld-decomp}
+
+Before decomposing $T$ we record a lemma about the free layer itself.
+For the whole family of Coxeter returns, no stable sublattice of index
+less than $9$ exists (Theorem~\ref{thm:deck-conductor}(v)); for a
+\emph{single} return the situation is finer.
+
+\begin{lemma}[regular unipotency mod $3$; the lattice $\Lambda_3$]
+\label{lem:weld-lambda3}
+Every one of the $36$ Coxeter returns $M$ is regular unipotent mod
+$3$: $\chi_M\equiv(t-1)^4\pmod 3$, with $(M-I)^3\neq0$ and
+$(M-I)^4=0$ over $\F_3$, and $M$ has exactly one invariant hyperplane
+among the $40$ hyperplanes of $\F_3^4$.  Consequently $\Lambda_3$, the
+unique $M$-stable index-$3$ sublattice of $\Z^4$, exists and is
+canonical.  Dually, for each of the $36$ incidences there is an
+explicit $U\in\GL_4(\Z)$ with
+$U^{\mathsf T}\bigl(3G_{\Lambda}^{-1}\bigr)U=C$ and
+$U^{-1}M_{\Lambda}^{\vee}U=M$, where $G_{\Lambda}$ is the Gram matrix
+of $C$ restricted to $\Lambda_3$ and $M_{\Lambda}^{\vee}$ the induced
+action on the rescaled dual.
+\end{lemma}
+
+\begin{proof}
+The characteristic polynomial congruence is one line:
+$f\equiv t^4-t^3-t+1=(t-1)(t^3-1)=(t-1)^2(t^2+t+1)
+\equiv(t-1)^4\pmod3$, as $t^2+t+1\equiv(t-1)^2\pmod3$.  That the
+Jordan type is a single block --- $(M-I)^3\neq0$ --- is a finite check
+per return, as are the hyperplane count and the dual identities,
+certified \certref{II-WELD-5}.  Index-$3$ sublattices containing
+$3\Z^4$ correspond to hyperplanes mod $3$, so the unique invariant
+hyperplane gives the unique stable $\Lambda_3$.  (One recorded
+observation travels with the lemma: across both certificate sweeps the
+intertwiner target was always $M$ itself, never $M^{-1}$; this
+orientation observation is unexamined and carries no claim.)
+\end{proof}
+
+In part (iii) of the theorem below, $G_f$ denotes the Gram matrix of
+the bilinear form of $T$ restricted to the kernel $K_f$ of part (ii)
+--- the analogue for $T$ of the matrix $G_\Lambda$ above.
+
+\begin{theorem}[canonical decomposition of $T$]
+\label{thm:weld-decomp}
+Let $(T,w)$ be the folding lattice of
+Proposition~\ref{prop:weld-T} with its $S_3$-symmetric canonical
+Coxeter element, and write $B$ for the bilinear form of $T$.  Then:
+\begin{enumerate}
+\item[(i)] $w$ is semisimple with squarefree minimal polynomial
+$f\,\Phi_3$; the $\Phi_3$-part is positive definite of signature
+$(4,0)$.
+\item[(ii)] The saturated Coxeter kernels
+$K_f=\ker f(w)$ --- rank $4$, even, $\det=-27$, discriminant group
+$(\Z/3)^3$, signature $(3,1)$, equal to $T^{S_3}$ for the
+$S_3$-invariant $w$ --- and
+$K_c=\ker \Phi_3(w)$ --- rank $4$, positive definite, $\det=81$,
+discriminant group $\Z/3\oplus\Z/3\oplus\Z/9$, \emph{rootless} with
+exactly $18$ minimal vectors of norm $4$, equal to
+$T_{\mathrm{std}}=\ker\sum_{g\in S_3}g$ --- are orthogonal, with glue
+index $[T:K_f\oplus K_c]=9$ and glue group $(\Z/3)^2$.
+\item[(iii)] \textup{(The free-layer leg.)}  The Kac rescale
+$3K_f^{\vee}$ --- the dual lattice with the form $3G_f^{-1}$, which is
+integral, even, of determinant $-3$, Smith normal form $(1,1,1,3)$,
+and signature $(3,1)$ --- carrying the contragredient $w$-action
+$w^{\vee}$ is $\GL_4(\Z)$-equivalent to the free layer: for
+\emph{every} one of the $36$ incidences $(C,M)$ there is an explicit
+$X\in\GL_4(\Z)$ with $X^{\mathsf T}\bigl(3G_f^{-1}\bigr)X=C$ and
+$X^{-1}w^{\vee}X=M$.
+\item[(iv)] \textup{(The colour leg.)}  $K_c$ carries the hermitian
+form
+\begin{equation}
+\label{eq:weld-hermitian}
+h(x,y)=\tfrac13\sum_{i=0}^{2}\zeta_3^{\,i}\,B(x,\sigma^i y),
+\qquad \sigma=w|_{K_c},\ \ \zeta_3\ \text{acting as}\ \sigma,
+\end{equation}
+with values in $\Z[\zeta_3]$ and $\Tr\circ h=B$; its hermitian Gram
+matrix is exactly the $A_2$ matrix
+$\bigl(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\bigr)$ in a
+unit-index $\Z[\zeta_3]$-basis, and an explicit $Y\in\GL_4(\Z)$
+identifies $(K_c,\sigma)$ with the colour tensor square
+$\St^{\Sigma}\otimes\St^{\Sigma}$ (the $A_2\otimes A_2$ product form,
+with $\sigma\mapsto\zeta_3\otimes1$).  By the constructive rank-$2$
+hermitian classification over $\Z[\zeta_3]$ at determinant $3$ ---
+exactly two classes, $\diag(1,3)$ of minimum $1$ and $A_2$ of minimum
+$2$ --- rootlessness pins the class.
+\item[(v)] The naive direct-sum identification
+$T\cong C\oplus A_2\oplus A_2$ is \emph{false}, by discriminant groups
+alone: $\Z/3\oplus\Z/9$ for $T$ against $(\Z/3)^3$ for the sum.
+\item[(vi)] No rational scale $k'$ gives
+$(K_f,w|_{K_f})\cong(\Z^4,k'C,M)$ directly: $k'^4=9$ is insoluble
+over $\Q$.
+\end{enumerate}
+Reading: $T$ is ``free layer $\oplus$ colour squared, glued at
+index~$9$.''
+\end{theorem}
+
+\begin{proof}
+(i)~By Proposition~\ref{prop:weld-T}(c) the characteristic polynomial
+of $w$ is $f\,\Phi_3^2$, so it suffices to show the action on
+$\ker\Phi_3(w)^2$ is semisimple.  The form $B$ has signature $(7,1)$,
+and the $f$-part already contains a hyperbolic plane: the Salem roots
+$\lambda$ and $\lambda^{-1}$ of $f$ are real, and the corresponding
+$w$-eigenplane carries the unique negative direction.  The
+complementary $\Phi_3$-primary part is therefore positive definite of
+signature $(4,0)$; an isometry of a positive-definite lattice
+generates a finite group, hence acts semisimply.  So the minimal
+polynomial of $w$ is the squarefree product $f\,\Phi_3$.  The
+argument uses only the signature count and applies verbatim to every
+reflection ordering.
+
+(ii)--(vi) are exact certified identities over the $36$ incidences,
+verified by the primary suite and a blind re-implementation including
+the exhaustive $40320$-ordering scan \certref{II-WELD-6}.  Three
+convention notes are part of the record: the Kac rescale in (iii) is
+the dual of the integralised form divided by $3$ (determinant $-3$;
+the literal $3\Lambda_3^{\vee}$ has determinant $-243$); in (iii) the
+matrix $M$ itself sufficed in all $36$ cases, with unit exponents
+$k\in\{1,2\}$ in the scalar matching of
+Theorem~\ref{thm:forced-gram}(iv)'s $\varepsilon^{\Z}$-ambiguity; and
+the identity $K_f=T^{S_3}$ holds for the $S_3$-invariant $w$ only
+(kernels of non-symmetric Coxeter elements are Weyl-conjugates of
+$K_f$).
+\end{proof}
+
+\begin{remark}[the honest framing: entailment]
+\label{rem:weld-entailment}
+The identification legs (iii) and (iv) are \emph{not} independent
+evidence about the free layer, and this section does not present them
+as such.  The classifying set for the target of leg (iii) --- pairs
+(ideal class, unit coset) over the Salem field --- has two elements,
+but the two are separated by the sign pair, equivalently by the
+\emph{signature}, a coarse invariant matched in advance; constrained
+by the pre-known signature the classifying set has one element, so
+both legs are consequences of the ideal-lattice theorem
+(Theorem~\ref{thm:ideal-lattice}) together with coarse invariants.
+The free-layer arithmetic and the lattice $T$ were already the same
+arithmetic: the folding adds a Lorentzian home, not new information.
+This entailment was checked against a criterion fixed in advance of
+the computation, and the section's framing follows it.
+\end{remark}
+
+\begin{remark}[the glue action; a recorded open lead]
+\label{rem:weld-glue}
+On the glue $\Gamma_{\!\mathrm{gl}}\cong(\Z/3)^2$ (written
+$\Gamma_{\!\mathrm{gl}}$ to avoid collision with the spin lift
+$\Gamma$) it is certified that the arm-$S_3$ acts trivially and that
+$w$ acts trivially on the discriminant group $A_T$, yet $w$ acts on
+the glue itself with order $3$: the inference ``trivial on $A_T$
+implies trivial on the glue'' is invalid, since gluing theory
+identifies $A_T$ with $H^{\perp}/H$, not with $H$ \cite{nikulin1979}
+--- here $H\subseteq A_{K_f}\oplus A_{K_c}$ is Nikulin's glue
+subgroup, a symbol local to this remark (unrelated to the $S$-unit
+subgroup $H$ of Theorem~\ref{thm:stark-identity} and to
+$H=\SL_2(\F_3)$ of \S\ref{sec:weld-mckay}).
+The observation carries no claim (an order-$3$ action on a $3$-group
+is cheap) and is recorded as an open lead only.
+\end{remark}
+
+\subsection{The weld: the glue is an anti-isometry}
+\label{sec:weld-anti}
+
+The structure of the index-$9$ glue itself is a theorem.  One
+notational overload is resolved locally: in
+Theorem~\ref{thm:weld-anti} and its proof, $\mathfrak p_3$ denotes
+the prime above $3$ of the respective coefficient ring ($\ringO L$ on
+the $f$-side, $\Z[\zeta_3]$ on the colour side), as the statement
+says --- not the ledgered inert prime $3\ringO K$ of $K$, which does
+not occur in this section (Appendix~\ref{app:notation}).  We first
+dispose of the linear-layer question by hand.
+
+\begin{lemma}[the $-\mathrm{id}$ obstruction]
+\label{lem:weld-minusI}
+$-\mathrm{id}$ is an automorphism of the entire weld datum, fixing the
+colour object and acting as $-1$ on every canonical one-dimensional
+subquotient of the glue $\Gamma_{\!\mathrm{gl}}$.  Hence any natural
+linear map defined on (or into) such a subquotient satisfies $m=-m$,
+i.e.\ $m=0$ in $\F_3$.
+\end{lemma}
+
+\begin{proof}
+$-\mathrm{id}$ is an isometry of $T$ commuting with $w$, so it
+preserves $K_f$, $K_c$, and $\Gamma_{\!\mathrm{gl}}$, and it acts
+trivially on the colour object (which is defined through the quadratic
+datum \eqref{eq:weld-hermitian}, invariant under $x\mapsto-x$).  On
+any one-dimensional $\F_3$-subquotient of $\Gamma_{\!\mathrm{gl}}$
+canonically attached to the datum it acts as $-1$.  A natural map $m$
+must intertwine the action, giving $m=-m=0$ over $\F_3$.
+\end{proof}
+
+\begin{theorem}[weld anti-isometry]
+\label{thm:weld-anti}
+The glue $\Gamma_{\!\mathrm{gl}}=T/(K_f\oplus K_c)\cong(\Z/3)^2$ is
+the graph of a $w$-equivariant \emph{anti}-isometry between the
+$\mathfrak p_3$-radicals of the two discriminant forms.  Precisely,
+with $A_f\cong\ringO{L}/\mathfrak p_3^{\,3}$ and
+$A_c\cong\Z[\zeta_3]/\mathfrak p_3\oplus\Z[\zeta_3]/\mathfrak p_3^{\,3}$
+(where $\mathfrak p_3$ denotes the prime above $3$ in the respective
+ring), the glue positions are $H_f=\mathfrak p_3A_f$ and
+$H_c=\mathfrak p_3A_c$.  The anti orientation is decisive: the
+isometry alternative provably fails, the discriminant-form value
+multisets being $\{0^3,(2/3)^6\}$ on $H_f$ against
+$\{0^3,(4/3)^6\}$ on $H_c$ (mod $2\Z$).  Moreover
+$\Gamma_{\!\mathrm{gl}}\cong\Z[\zeta_3]/(3)$ with $w$ acting as
+$\zeta_3$.
+\end{theorem}
+
+\begin{proof}
+Write $q_f$, $q_c$ for the discriminant quadratic forms on $A_f$,
+$A_c$.  Both kernels $K_f=\ker f(w)$ and $K_c=\ker\Phi_3(w)$ are
+saturated in $T$ (kernels of integer matrices; for $K_c$ the
+registered form is the saturated $\ker\Phi_3(w)^2$, equal to
+$\ker\Phi_3(w)$ by the semisimplicity of
+Theorem~\ref{thm:weld-decomp}(i), the equality itself certified
+\certref{II-WELD-6}), so the glue
+$\Gamma_{\!\mathrm{gl}}=T/(K_f\oplus K_c)$ embeds canonically in
+$A_f\oplus A_c$ by $x\mapsto(\bar x_f,\bar x_c)$, where $x=x_f+x_c$
+is the orthogonal rational decomposition (for $x\in T$ one has
+$x_f\in K_f^{*}$, $x_c\in K_c^{*}$).  An element of the image with
+trivial $A_c$-component comes from $x$ with $x_c\in K_c$, whence
+$x_f=x-x_c\in T\cap(K_f\otimes\Q)=K_f$ by saturation, and the class
+vanishes; symmetrically on the other side.  So
+$\Gamma_{\!\mathrm{gl}}$ is the graph of an isomorphism
+$\phi\colon H_f\to H_c$ between its two projections
+$H_f\subseteq A_f$ and $H_c\subseteq A_c$, each of order
+$|\Gamma_{\!\mathrm{gl}}|=9$.
+
+\emph{Positions.}  Two certified identities enter
+\certref{II-WELD-8}: $(w-1)T^{*}\subseteq T$ (equivalently, $w$ acts
+trivially on the full discriminant group $A_T$), and the canonical
+image of $T^{*}$ in $A_f\oplus A_c$ projects \emph{onto} $A_f$ and
+onto $A_c$.  Given $a\in A_f$, pick $x\in T^{*}$ mapping to $a$ on
+the $f$-side; then $(w-1)x\in T$, so its image lies in the graph
+$\Gamma_{\!\mathrm{gl}}$, and its $A_f$-component is $(w-1)a$: hence
+$(w-1)A_f\subseteq H_f$, and likewise $(w-1)A_c\subseteq H_c$.  On
+$A_f\cong\ringO{L}/\mathfrak p_3^{\,3}$ the isometry $w$ acts as
+multiplication by $\lambda$, and $\lambda-1$ generates
+$\mathfrak p_3$ (its norm is $\Nm_{L/\Q}(\lambda-1)=f(1)=-3$), so
+$(w-1)A_f=\mathfrak p_3A_f$, of order $9$; on $A_c$ the action is by
+$\zeta_3$, and $\zeta_3-1$ generates the prime above $3$ in
+$\Z[\zeta_3]$, so $(w-1)A_c=\mathfrak p_3A_c$, again of order $9$.
+The order count closes the positions:
+$\mathfrak p_3A_f\subseteq H_f$ with
+$|\mathfrak p_3A_f|=9=|H_f|$ forces $H_f=\mathfrak p_3A_f$, and
+identically $H_c=\mathfrak p_3A_c$.
+
+\emph{Anti-isometry.}  $T$ is even, so for $x\in T$ the orthogonal
+decomposition gives
+$q_f(\bar x_f)+q_c(\bar x_c)\equiv B(x,x)\equiv0\bmod2\Z$: the graph
+is isotropic in $A_f\oplus A_c$, i.e.\
+$q_c(\phi\,\bar x)=-q_f(\bar x)$, and $\phi$ is an anti-isometry.
+
+\emph{Equivariance.}  $w$ is an isometry of $T$ preserving $K_f$ and
+$K_c$, hence acts compatibly on $A_f$, $A_c$ and the graph, and
+$\phi$ intertwines the two actions.
+
+The module identifications of $A_f$ and $A_c$ displayed in the
+statement, the two discriminant-form value multisets refuting the
+isometry alternative, and
+$\Gamma_{\!\mathrm{gl}}\cong\Z[\zeta_3]/(3)$ with $w$ acting as
+$\zeta_3$ are exact certified identities \certref{II-WELD-8}; the
+gluing formalism is classical \cite{nikulin1979}, and the adversarial
+re-implementation ($216$ checks, blind, from a fresh rebuild)
+includes a cross-check in the style of A'Campo's computation of
+Coxeter spectra for trees \cite{acampo1976}.
+\end{proof}
+
+\begin{remark}[nothing more comes from the glue]
+\label{rem:weld-quadratic}
+Lemma~\ref{lem:weld-minusI} closes every natural \emph{linear}
+extraction from the glue.  The natural quadratic escalation was
+examined under criteria fixed in advance and fails as well: the
+lift-ambiguity torsor \emph{is} the target line, and $-\mathrm{id}$
+flips the residue, so the linear obstruction is conserved one level
+down (the admissible outcome space collapses to $\{0,+1\}$); all
+quadratic invariants $(\beta_f,\beta_c,q_f,q_c)=0$ are recorded as
+consistency data \certref{II-WELD-8}.  A subsequently proposed
+duality-bit route is the $-\mathrm{id}$ obstruction in a third
+disguise, with a two-branch impossibility recorded in the
+certificates.  Nothing more will be extracted at the weld, linearly
+or quadratically; the construction conventions (the
+$E_6^{(1)}$-plus-pendant node order and the fixed reflection
+ordering) are pinned in the certificates, on which every identity
+above is re-runnable.
+\end{remark}
+
+\subsection{The diagram from group data: a McKay construction}
+\label{sec:weld-mckay}
+
+The final result constructs the \emph{diagram} of $T$ from finite
+group data alone, stated as pure group theory (in the companion paper
+\cite{companionI} the same data arise as point-stabiliser structure,
+but nothing of that reading is used here).  This subsection is
+self-contained and, by its own scope guards
+(Remark~\ref{rem:weld-mckay-scope}(3)), deliberately disconnected
+from the free-layer arithmetic: nothing later depends on it, and a
+reader tracking only the main chain may skip to
+Section~\ref{sec:nomap}.  Let $2\cdot G=\SL(2,7)$,
+and let $N\cong 2.S_4^{-}$ be a binary octahedral subgroup of order
+$48$ \certref{S-WEAK-2}.  ($\SL(2,7)$ has two conjugacy classes of
+such subgroups, interchanged by its outer automorphism; every
+computation below was run for both classes with bitwise-identical
+outputs.)  Let $H=\SL_2(\F_3)\le N$ be its even half, of index $2$.
+The irreducible characters of $H$ are three linear characters
+$1,\chi,\bar\chi$, three two-dimensional representations $V_2$,
+$V_2'=V_2\otimes\chi$, $V_2''=V_2\otimes\bar\chi$, and one
+three-dimensional $\rho_3$; the Frobenius--Schur indicators in this
+node order are $(1,0,0,-1,0,0,1)$, so $V_2$ is the \emph{unique}
+symplectic ($\mathrm{FS}=-1$) faithful two-dimensional irreducible
+\certref{S-WEAK-3}.
+
+\begin{theorem}[$T$ from group data; McKay hub augmentation]
+\label{thm:weld-mckay}
+With $H=\SL_2(\F_3)\subset 2\cdot G=\SL(2,7)$ and $V_2$ as above:
+\begin{enumerate}
+\item[(a)] The McKay graph on $\Irr(H)$ with rule
+$a_{ij}=\langle\rho_i\otimes V_2,\rho_j\rangle$ is symmetric with
+entries in $\{0,1\}$ and is isomorphic to $E_6^{(1)}$
+\cite{mckay1980}, with hub the unique degree-$3$ node $\rho_3$ and
+GCM null-vector $(1,1,1,2,2,2,3)$ --- the dimension vector.
+\item[(b)] (Restriction dichotomy.)  Among the ten nontrivial
+irreducibles of $\SL(2,7)$, exactly the two colour triplets --- the
+pair $\mathbf 3,\bar{\mathbf 3}$ with character value $+3$ at $-I$ ---
+restrict \emph{irreducibly} to $H$, and both restrict to $\rho_3$ (as
+exact characters with values in $\Q(\zeta_{12})$).  $\SL(2,7)$ has no
+faithful three-dimensional irreducible, so the content of the
+dichotomy is exactly this one bit.
+\item[(c)] Adjoining one external node for the
+$\mathbf 3/\bar{\mathbf 3}$-orbit, with edge vector the indicator of
+the hub, yields an eight-node graph isomorphic to $T$, and
+\emph{every} isomorphism (all $6=|S_3|$ of them) carries pendant to
+pendant and hub to hub: the pendant-at-hub is explained --- the hub
+$\rho_3$ is the unique node carrying the ambient colour triplet.
+\item[(d)] Tensor twists by the linear characters give the two arm
+$3$-cycles of $\Aut(T)$ (fixing hub and pendant, via
+$\rho_3\otimes\chi=\rho_3$), and the Galois/class-power flip (the
+power maps $k=5$ and $k=11$ induce the same node involution
+$\chi\leftrightarrow\bar\chi$, $V_2'\leftrightarrow V_2''$) supplies a
+reflection: $\langle\text{twists},\ \text{flip}\rangle=\Aut(T)=S_3$,
+and the folding rule \eqref{eq:weld-fold-rule} applied to the
+twist-orbits gives exactly the Salem path GCM $P$.
+\item[(e)] (The outer half.)  $N/H=C_2$, and conjugation by every odd
+element of $N$ induces exactly the Galois flip, node by node.
+Writing $\bar N=N/\{\pm I\}\cong S_4$ with normal Klein four-group
+$V_4$, the $\bar N$-action on $V_4\setminus\{1\}$ has kernel exactly
+$V_4$, with $S_4/V_4$ acting as the full faithful $S_3$; each of the
+six pinned homomorphisms admits \emph{exactly one} equivariant
+bijection from $V_4\setminus\{1\}$ to the set of arms; and
+$\mathrm{flip}\circ\mathrm{tw}\circ\mathrm{flip}=\mathrm{tw}^{-1}$.
+\end{enumerate}
+These are finite character-theoretic verifications
+\certref{II-WELD-7}: character tables computed by Dixon's method
+modulo $13$ and $337$ and lifted to exact values in
+$\Z[\zeta_{168}]$, both subgroup classes bitwise identical through the
+entire pipeline, and the automorphism group of the eight-node graph
+of order exactly $6$ (blind re-implementation, $97$ checks).
+\end{theorem}
+
+\begin{remark}[corrections and scope guards]
+\label{rem:weld-mckay-scope}
+(1)~The natural guess that all three faithful doublets give the same
+McKay graph is \emph{false}: the twisted doublets
+$V_2\otimes\chi^{\pm1}$ ($\mathrm{FS}=0$, mutually dual) give a
+non-symmetric adjacency whose support is a directed $6$-cycle, not
+$E_6^{(1)}$ (indeed
+$a_{W,\mathrm{triv}}=\langle W,W^{*}\rangle=1$ iff $W$ is self-dual).
+Canonicity survives by the $\mathrm{FS}=-1$ uniqueness of $V_2$ --- a
+choice-free selection, recorded as a correction to the original
+statement, not a reading of it.
+(2)~One natural extension --- a derivation of the $S_4/V_4$-action on
+a three-element set attached to the conductor plane of
+Theorem~\ref{thm:deck-conductor}(vi) --- is blocked, with the missing
+ingredient named: the conductor plane carries no such $3$-set action;
+relatedly, the pointwise pairing
+$V_4\setminus\{1\}\leftrightarrow\text{arms}$ of part~(e) carries a
+residual base-point ambiguity by the twist-$C_3$.
+(3)~Scope guards: no claim on $\chi_T=f\,\Phi_3^2$ is made or used
+here --- $T$ is matched as a \emph{graph}; the free-layer arithmetic
+is not thereby connected to the group data; and the order-two and
+order-three objects attached to $\SL_2(\F_3)$ in the companion paper's
+weak sector are nowhere identified with the Singer-supported colour
+$\mu_3$ there \cite{companionI}.
+\end{remark}

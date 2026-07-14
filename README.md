@@ -1,5 +1,7 @@
 # fano-sm
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21351455.svg)](https://doi.org/10.5281/zenodo.21351455)
+
 Two research papers deriving structure of the Standard Model, and a related
 piece of number theory, from a single finite object — the Fano plane — together
 with the complete, independently re-runnable certificate suite that backs every
@@ -53,8 +55,22 @@ certs/        the certificate suite, organised by paper and topic; lib/ holds
 requirements.txt
 ```
 
+## How to cite
+
+An archived snapshot of this repository is deposited on Zenodo with a permanent
+DOI: [10.5281/zenodo.21351455](https://doi.org/10.5281/zenodo.21351455) (this
+concept DOI always resolves to the latest version). For example:
+
+> Shepperson, L. (2026). *Standard-Model structure from the Fano plane*.
+> Zenodo. https://doi.org/10.5281/zenodo.21351455
+
+A machine-readable `CITATION.cff` is included, so GitHub shows a
+"Cite this repository" button in the sidebar.
+
 ## Notes
 
 An acknowledgements section in each paper records that the work was carried out
-with extensive assistance from large language models; the author is responsible
-for the central ideas and for all claims. See `LICENSE` for reuse terms.
+with extensive assistance from large language models; the conceptual framework,
+mathematical questions, and research direction are the author's, and the author
+accepts full responsibility for the correctness of the results. See `LICENSE`
+for reuse terms.

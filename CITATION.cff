@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+title: "Standard-Model structure from the Fano plane"
+abstract: >-
+  Two research papers deriving structure of the Standard Model, and a related
+  piece of number theory, from a single finite object -- the Fano plane --
+  together with the complete, independently re-runnable certificate suite that
+  backs every finite computation.
+type: software
+authors:
+  - family-names: Shepperson
+    given-names: Leigh
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # add your ORCID here
+version: 1.0.0
+date-released: "2026-07-14"
+doi: 10.5281/zenodo.21351455
+url: "https://github.com/leighshepperson/fano-sm"
+repository-code: "https://github.com/leighshepperson/fano-sm"
+license: CC-BY-4.0
+keywords:
+  - Fano plane
+  - Standard Model
+  - gauge group
+  - anomaly cancellation
+  - Steinberg module
+  - ray class field
+  - Stark conjecture

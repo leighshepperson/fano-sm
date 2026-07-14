@@ -1,5 +1,6 @@
 # fano-sm
 
+[![verify](https://github.com/leighshepperson/fano-sm/actions/workflows/verify.yml/badge.svg)](https://github.com/leighshepperson/fano-sm/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21351455.svg)](https://doi.org/10.5281/zenodo.21351455)
 
 Two research papers deriving structure of the Standard Model, and a related

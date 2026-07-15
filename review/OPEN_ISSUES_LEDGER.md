@@ -215,6 +215,13 @@ changes.
   regenerate both claim indexes, and confirm the emitted II-RAYCLASS-6 grade.
 - **Closure rule:** Run the registry from a clean checkout and verify that
   its output is unchanged after a second run.
+- **Investigation note (2026-07-15):** Complete local copies exist at
+  sibling-workspace paths `../fano-papers/SPINE.md` and
+  `../fano-papers copy/SPINE.md`, but they are frozen 334 KB metadata files
+  whose `LAB-2.3` entry and index row still say `CLOSED: TORSOR`.  They are
+  evidence for recovery, not a safe drop-in repair: the restored source must
+  first incorporate the corrected two-orbit `G`-set verdict and the revised
+  no-map scope before it can become fano-sm's tracked generator input.
 
 ### WORD-004 — Paper II no-map opening retains internal-program rhetoric
 
@@ -266,3 +273,74 @@ changes.
   route passed 26/26, and the independent regulator-lattice route passed all
   27 checks.  The proposition, proof, and consuming theorem were reread in
   rendered pages 50--51 after a successful Paper II build.
+
+### WORD-005 — Paper I residue-layer definition repeats the mod-2 clause
+
+- **Status:** CLOSED — false alarm (2026-07-15).
+- **Scope:** `papers/paper1/sections/sec7.tex`, Definition
+  `def:gen-layers`.
+- **Finding:** The sentence introducing the Witten condition says “together
+  with the mod-2 condition of Theorem ... , together with the mod-2
+  condition,” immediately before the displayed formula.  The repetition is
+  syntactically broken and obscures that this is the one explicitly stated
+  Witten condition.
+- **Required repair:** State the mod-3 dictionary condition once, then state
+  the displayed mod-2 Witten condition once with its imported provenance.
+- **Closure rule:** Reread Definition `def:gen-layers`, the shadow lemma, and
+  the generation theorem; run the generation anomaly certificate and render
+  the affected Paper I page.
+- **Resolution evidence:** A line-numbered reread of the source shows one
+  mod-3 sentence followed by one displayed mod-2 Witten condition; no
+  manuscript duplication exists.  The apparent repetition came from an
+  overlapped terminal transcript during the broad audit.  No source change
+  was made for this item; the definition remains queued for the substantive
+  anomaly-layer review.
+
+### WORD-006 — Paper I generation section presents the anchor as if derived
+
+- **Status:** CLOSED (2026-07-15).
+- **Scope:** `papers/paper1/sections/sec7.tex`, the Section 7 opening and
+  Proposition `prop:gen-anchor` with its later use in
+  `prop:gen-exotic`.
+- **Finding:** The section says that the “frame itself demands completion”
+  after observing that `W` is anomalous.  Later, however, the paper correctly
+  declares the anchor at `W` and minimality to be hypotheses.  The former
+  phrase makes a modelling decision sound like a mathematical consequence.
+- **Required repair:** Say that `W` motivates the anchored completion
+  problem, while retaining the explicit statement that the anchor and
+  minimisation are stipulated assumptions.
+- **Closure rule:** Reread the completion definition, anomaly proposition,
+  generation theorem, and anchor-removal control; render the affected Paper I
+  pages and confirm that no assertion of derived physical necessity remains.
+- **Resolution evidence:** The Section 7 opening now makes the completion
+  conditional on the stated anchor and minimality hypotheses.  Definition 7.2,
+  Proposition 7.7, Theorem 7.8, and the anchor-removal control were reread;
+  each identifies the anchor as an imposed hypothesis rather than a derived
+  consequence.  The focused generation route passed 18/18 checks.  A
+  successful 70-page Paper I build was rendered and reread on pages 34 and 36;
+  the direct Section 6 bridge conflict was recorded as WORD-007 before this
+  item closed.
+
+### WORD-007 — Paper I bridge into the generation section contradicts the anchor scope
+
+- **Status:** CLOSED (2026-07-15), linked to WORD-006.
+- **Scope:** `papers/paper1/sections/sec6.tex`, final paragraph before
+  Section 7, read with the anchored-completion hypotheses in
+  `papers/paper1/sections/sec7.tex`.
+- **Finding:** The bridge says that the frame's “own consistency demand ---
+  not any further choice --- poses the completion problem.”  This contradicts
+  the Section 7 statement that anchoring at `W` and minimisation are declared
+  hypotheses, and it makes the modelling choice appear derived.
+- **Required repair:** State that the anomaly of the specified multiplet
+  motivates the Section 7 problem, and identify the anchor and minimality as
+  its explicit hypotheses.
+- **Closure rule:** Reread the Section 6--7 transition together with the
+  completion definition and generation theorem; rerun the focused generation
+  check and render the transition page after the repair.
+- **Resolution evidence:** The bridge now says that the anomaly of the
+  specified multiplet motivates the next section and that anchoring at `W`
+  and minimality are explicit hypotheses.  The focused generation route
+  passed 18/18 checks.  The repaired Section 6--7 transition, Definition 7.2,
+  and Theorem 7.8 were reread in the source and on rendered pages 32, 34, and
+  36 of a successful 70-page Paper I build; no further derived-necessity
+  wording was found in this dependency chain.

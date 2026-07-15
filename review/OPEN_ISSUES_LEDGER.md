@@ -126,7 +126,7 @@ changes.
 
 ### WORD-003 — Paper II gate scope remark uses workshop-style phrasing
 
-- **Status:** CLOSED (2026-07-15).
+- **Status:** ACTIVE (2026-07-15).
 - **Scope:** `papers/paper2/sections/sec_gate.tex`, Remark `rem:gate-scope`
   immediately before the Stark section.
 - **Finding:** The sentence assigning later assessment to “the business of
@@ -139,8 +139,3 @@ changes.
 - **Closure rule:** Build and render the gate-to-Stark transition; reread the
   revised scope remark and the first Stark paragraph to ensure that no
   flavour claim is strengthened.
-- **Resolution evidence:** The scope remark now states that the theorem
-  supplies no map to flavour observables and that later numerical
-  comparisons are not used in the result.  Paper II built successfully; the
-  rendered gate-to-Stark transition on page 33 was reread and preserves the
-  arithmetic statement, its limitations, and the subsequent Stark setup.

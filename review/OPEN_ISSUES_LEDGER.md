@@ -69,3 +69,73 @@ changes.
   construction.  The rendered theorem and its immediate consequence were
   reread on pages 12--13; the wording now preserves the same mathematical
   scope without rhetorical overstatement.
+
+### MATH-002 — Paper II regulator proof leaves the conjugate quartic L-factor equality implicit
+
+- **Status:** CLOSED (2026-07-15).
+- **Scope:** `papers/paper2/sections/sec_stark.tex`, proof of Theorem
+  `thm:regulator-ledger`, read with the ray-class character relation
+  `psi o sigma = psi^3`.
+- **Finding:** The proof writes
+  `L'(0,psi)=L'(0,psi^3)=log(lambda)` and attributes equality of the two
+  L-functions to “reindexing the ideal sum,” but it does not state the
+  character relation or the norm-preserving conjugation bijection that
+  justifies the reindexing.  The equality is a load-bearing factor in the
+  leading-term calculation and should be explicit in the hand proof.
+- **Required repair:** State the nontrivial automorphism of `K`, the
+  relation between `psi` and `psi^3`, the bijection on ideals coprime to
+  `(3)`, and the analytic-continuation step from the defining half-plane to
+  the derivative at zero.
+- **Closure rule:** Run the focused primary character and regulator routes,
+  read the independent L-value route, then build and render the repaired
+  Paper II page with its leading-term multiplication.  Record any linked
+  issue from that adjacent read.
+- **Resolution evidence:** The proof now names the nontrivial automorphism
+  of `K`, the relation `psi o sigma = psi^3`, and the norm-preserving
+  conjugation bijection on ideals coprime to `(3)`.  It derives the equality
+  for `Re(s)>1` and invokes analytic continuation before differentiating at
+  zero.  The primary character route passed 27/27, the regulator character
+  route passed 26/26, and the independent L-value route passed 18/18.  Paper
+  II built successfully; rendered page 39 was reread with the leading-term
+  multiplication and yielded no linked mathematical issue.
+
+### WORD-002 — Paper II Stark section uses promotional and transactional metaphors
+
+- **Status:** CLOSED (2026-07-15).
+- **Scope:** `papers/paper2/sections/sec_stark.tex`, especially the opening,
+  the dictionary transition and definition, and the regulator-ledger lead.
+- **Finding:** Terms such as “headline,” “Nothing conjectural enters,”
+  “minted dictionary,” “currency,” and “denominated” are not appropriate
+  for a publication-ready arithmetic paper.  They blur the distinction
+  between theorem statements, the status of analytic inputs, and the role of
+  the later no-map result.
+- **Required repair:** Replace the metaphors with precise scope language:
+  state the imported analytic hypotheses, describe the fixed inventory as a
+  dictionary of quantities, and state its later use without commercial or
+  promotional rhetoric.
+- **Closure rule:** Reread the revised opening, definition, and regulator
+  transition in the rendered Paper II pages; verify that all references and
+  the exact/imported distinction remain unchanged.
+- **Resolution evidence:** The opening now states the analytic inputs
+  directly; the inventory is a dictionary of canonically specified
+  quantities, and the regulator conclusion states its two logarithms
+  without promotional language.  Pages 33, 36, and 39 were rendered and
+  reread after a successful Paper II build.  References, convention-orbit
+  qualifications, and the distinction between exact work and imported
+  analytic results are unchanged.
+
+### WORD-003 — Paper II gate scope remark uses workshop-style phrasing
+
+- **Status:** ACTIVE (2026-07-15).
+- **Scope:** `papers/paper2/sections/sec_gate.tex`, Remark `rem:gate-scope`
+  immediately before the Stark section.
+- **Finding:** The sentence assigning later assessment to “the business of
+  Section 8 and Appendix A” reads as internal workshop language.  The same
+  scope limitation can be stated directly: the present theorem establishes
+  arithmetic structure and makes no statement about flavour.
+- **Required repair:** Replace the phrase with neutral publication prose,
+  preserving the explicit non-derivability limitation and the references to
+  the later assessment material.
+- **Closure rule:** Build and render the gate-to-Stark transition; reread the
+  revised scope remark and the first Stark paragraph to ensure that no
+  flavour claim is strengthened.

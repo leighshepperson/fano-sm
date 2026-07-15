@@ -3,16 +3,16 @@
 
 \section{The Stark identity and the regulator ledger}\label{sec:stark}
 
-This section turns to the transcendental layer.  The headline is that
-the logarithm of the Salem number is an $L$-function derivative:
+This section establishes the relation between the logarithm of the Salem
+number and an $L$-function derivative:
 \[
   L'(0,\psi)=\log\lambda .
 \]
 Around this identity we construct the Stark unit of $K_{(3)}/K$
 exactly, prove a descent identity expressing it in the Salem data by a
 Kummer argument, and compute every regulator of the tower in closed
-form, with every constant named.  Nothing conjectural enters: the only
-analytic inputs are Stark's rank-one theorem in its \emph{proven}
+form, with every constant named.  The analytic inputs are Stark's
+rank-one theorem in its \emph{proven}
 imaginary-quadratic case \cite{stark1980,tate1984} and the Dirichlet
 class number formula in its $S$-unit form \cite{tate1984}.
 
@@ -272,37 +272,34 @@ identity expressing $\lambda$ itself as a word in $\mu_6$, the
 $\varepsilon_S$-conjugates and the $(\lambda-1)$-conjugates.
 \end{proof}
 
-\begin{remark}[expected, and what is new]\label{rem:stark-expected}
-An affirmative outcome for \eqref{eq:stark-identity} was to be
-expected from CM theory, and was recorded as expected before the
-computation ran: the identity is not presented as an independent
-miracle.  The content that was not expected is exact: the minimal
+\begin{remark}[scope of the Stark identity]\label{rem:stark-expected}
+CM theory predicts an identity of the form \eqref{eq:stark-identity};
+the identity is not presented as an independent consequence of the
+construction.  The exact results established here are the minimal
 polynomial \eqref{eq:stark-minpoly}, the descent identity
 \eqref{eq:descent} with its Kummer argument, and the index-two
 position of the Stark unit group over the Salem unit group with
 $\lambda$ primitive (Theorem~\ref{thm:stark-identity}(i,ii)).
 \end{remark}
 
-\subsection{The dictionary of minted quantities}
+\subsection{The dictionary of quantities}
 \label{sec:stark-dictionary}
 
-The results so far mint a specific, choice-free inventory of numbers
-and tables --- the currency in which the no-map theorem of
-Section~\ref{sec:nomap} is denominated.  We fix the inventory and its
-stratification here; the force of Section~\ref{sec:nomap} depends on
-this inventory being complete, choice-free, and frozen.
+The preceding results provide a fixed inventory of quantities and tables
+used in the no-map theorem of Section~\ref{sec:nomap}.  We record the
+inventory and its stratification here; that theorem uses the inventory only
+with the stated convention orbits and completeness conditions.
 
-\begin{definition}[the minted dictionary and its stratification]
+\begin{definition}[the dictionary and its stratification]
 \label{def:dictionary}
-The \emph{minted dictionary} $\mathcal D$ is the inventory of
-quantities canonically produced, with no free choices beyond the
-documented convention orbits, by the tower of
+The \emph{dictionary} $\mathcal D$ consists of the quantities canonically
+specified, up to the documented convention orbits, by the tower of
 Section~\ref{sec:rayclass}, the gate of Section~\ref{sec:gate}, and
 Theorems~\ref{thm:stark-unit}--\ref{thm:stark-identity}; it is
 stratified as
 $\mathcal D=\mathcal D_{\mathrm{alg}}\oplus\mathcal D_{\mathrm{trans}}$,
 the algebraic entries against the transcendental ones (regulators,
-logarithms, $L$-values, periods).  The stratification is load-bearing:
+logarithms, $L$-values, periods).  The stratification is essential:
 the ramification fence (Theorem~\ref{thm:fence}) constrains
 $\mathcal D_{\mathrm{alg}}$ and only $\mathcal D_{\mathrm{alg}}$.  The
 entries, each exact or certified and each invariant under the residual
@@ -445,8 +442,8 @@ where $F_{V_4}=\Q(\sqrt{-3},\sqrt{-7})$ is the biquadratic quartic
 subfield of $M_L$ (written $F_{V_4}$: the letter $F$ is the free
 layer).
 \end{enumerate}
-The entire continuous side of the construction is thereby denominated
-in two logarithms: $\log\lambda\ (=L'(0,\psi))$ and
+All continuous quantities used here are thereby expressed through two
+logarithms: $\log\lambda\ (=L'(0,\psi))$ and
 $\log\varepsilon$.
 \end{theorem}
 
@@ -476,9 +473,19 @@ factorisation
 $\zeta_{M_L}=\zeta_K\,L(\psi)L(\psi^2)L(\psi^3)$ (the $S$-free
 version of \eqref{eq:brauer}) has, at $s=0$:
 $\zeta_K(0)=-h_K/w_K=-\tfrac12$;
-$L'(0,\psi)=L'(0,\psi^3)=\log\lambda$ (the Stark identity, applied to
-$\psi$ and $\bar\psi=\psi^3$, whose $L$-functions agree by
-reindexing the ideal sum); and, since
+$L'(0,\psi)=L'(0,\psi^3)=\log\lambda$.  Indeed, let $\sigma$ be the
+nontrivial automorphism of $K$.  The ray-class relation
+$\psi\circ\sigma=\psi^3$ and the norm-preserving bijection
+$\mathfrak a\mapsto\sigma\mathfrak a$ on ideals coprime to $(3)$ give,
+for $\Re(s)>1$,
+\[
+  L(s,\psi^3)=\sum_{(\mathfrak a,(3))=1}
+  \frac{\psi(\sigma\mathfrak a)}{\Nm(\mathfrak a)^s}
+  =L(s,\psi).
+\]
+Analytic continuation gives equality at the derivatives at $s=0$;
+the Stark identity already proved above supplies
+$L'(0,\psi)=\log\lambda$.  Finally, since
 $\psi^2=\chi_{-3}\circ\Nm_{K/\Q}$ (Section~\ref{sec:rayclass}) gives
 $L_K(s,\psi^2)=L(s,\chi_{-3})\,L(s,\chi_{-3}\chi_{-7})
 =L(s,\chi_{-3})L(s,\chi_{21})$,
@@ -605,7 +612,7 @@ the error, now pinned by the certificate
 \end{remark}
 
 \begin{remark}[what the ledger does not do]\label{rem:ledger-cap}
-The ledger mints no flavour-facing quantity: $\Reg(M_L)$ and its
+The ledger defines no flavour-facing quantity: $\Reg(M_L)$ and its
 companions are transcendental-stratum entries of the dictionary, and
 every algebraic number in this section lies inside the fence of
 Theorem~\ref{thm:fence}.  Any post-hoc numerical coincidence

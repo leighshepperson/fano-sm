@@ -387,20 +387,22 @@ def main():
     ck.check("x_cup_betax_invariant_under_x_to_minus_x_on_the_nose",
              all((u3[key] - u3m[key]) % 3 == 0 for key in u3))
 
-    # ---- Phi-chain bookkeeping ----
-    # reduction pi: M -> M/(F-1)M = F_3; equivariance and duality weight
+    # ---- anomaly-map bookkeeping ----
+    # canonical reduction pi: M -> M/(F-1)M = F_3; after a fixed primitive
+    # character vartheta, the full map is Phi_vartheta.
     ck.check("reduction_equivariant_zeta_cong_1",
              all(residue([F[0][k], F[1][k]])
                  == residue([1 if i == k else 0 for i in range(2)])
                  for k in range(2)))
     wt = residue_sign(U2)
-    ck.check("PARITY_c_FINDING_Phi_transforms_with_weight_minus1",
+    ck.check("PARITY_c_FINDING_Phi_vartheta_transforms_with_weight_minus1",
              wt == {2})
-    print("Phi bookkeeping: the realized duality multiplies the residue"
+    print("Anomaly-map bookkeeping: the realized duality multiplies the residue"
           " line by -1; with the target H^3(BGal;U(1)) carrying the"
-          " TRIVIAL realized action (Gal is fixed pointwise), the map Phi"
-          " is duality-ODD (Phi <-> -Phi), and the composed SPT class is"
-          " fixed only because the two -1s cancel.  'The anomaly map Phi"
+          " TRIVIAL realized action (Gal is fixed pointwise), the fixed-character"
+          " map Phi_vartheta is duality-ODD (Phi_vartheta <-> -Phi_vartheta),"
+          " and the composed SPT class is fixed only because the two -1s cancel."
+          " 'The anomaly map Phi_vartheta"
           " is duality-even' (registered) is REFUTED for the realized"
           " duality; it holds only in the chi/chibar convention grammar.")
 

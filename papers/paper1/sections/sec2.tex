@@ -119,9 +119,11 @@ are each other's reciprocals.  Centraliser orders (the unit groups of
 $\F_2[x]/(\chi_g)$ in the cyclic cases, and the centraliser of a
 transvection in the unipotent case) give the class sizes listed.
 Perfectness follows from generation by elementary transvections and
-the commutator identity $[E_{12}(1),E_{23}(1)]=E_{13}(1)$; simplicity
-follows because no subset of the class sizes containing $1$ sums to a
-proper divisor of $168$.  The character table is then forced by
+the commutator identity $[E_{12}(1),E_{23}(1)]=E_{13}(1)$.  A normal
+subgroup is a union of the displayed conjugacy classes, so its order is
+a class-size sum containing the identity and divides $168$; the only
+such sums that divide $168$ are $1$ and $168$.  Thus there is no
+nontrivial proper normal subgroup, and $G$ is simple.  The character table is then forced by
 orthogonality from the two permutation characters (on the seven
 points, which is $2$-transitive, and on the eight Sylow
 $7$-subgroups) together with the degree equation $d^2+e^2+f^2=82$ for
@@ -206,15 +208,22 @@ table~\eqref{eq:object-chartable}.
 \end{proposition}
 
 \begin{proof}
-The genus, the Hurwitz action, and the attainment of the bound are
-classical \cite{hurwitz1893,elkies1999}, and the Chevalley--Weil
-formula \cite{chevalleyweil1934,breuer2000} reduces the multiplicities
-to finite bookkeeping over the rotation data at the three branch
-points: direct computation, verified by \certref{S-GAUGE-3}, which
-recomputes the character table from scratch and sums the formula.
-The classical geometry consumed --- the Hurwitz action and the
-Chevalley--Weil formula --- is cited, not recomputed; only the finite
-character bookkeeping is certified.
+The indicated Hurwitz action on the classical plane quartic, its
+$(0;2,3,7)$ quotient signature, and the sharpness of the Hurwitz bound
+are geometric input \cite{hurwitz1893,elkies1999}.  From that signature,
+Riemann--Hurwitz gives $g=3$.  For this action, the
+Chevalley--Weil formula \cite[pp.~358--361]{chevalleyweil1934} expresses
+the multiplicity of each irreducible in $H^0(X,\Omega^1)$ through the
+eigenvalue multiplicities of the three branch generators; see also the
+surface-character formulation in \cite[Sec.~XXII, Cor.~22.5]{breuer2000}.
+The finite part of that calculation is recomputed by \certref{S-GAUGE-3}:
+it reconstructs the concrete group data and evaluates the three
+eigenvalue sums, obtaining the displayed vector.  Its independent twin
+checks both order-$7$ classes and both action conventions.  Thus the
+geometric action and the general formula are cited inputs, whereas the
+specialised character bookkeeping is certified.  Reversing the action
+convention, equivalently complex-conjugating the curve, exchanges the two
+degree-three rows and no other conclusion.
 \end{proof}
 
 \subsection{Pointed symmetry}
@@ -230,14 +239,14 @@ stabiliser $G_p$ has order $24$ and acts faithfully on the four lines
 avoiding $p$, realising $G_p\cong S_4$; internally
 $G_p=T_p\rtimes S_3\cong V_4\rtimes\Aut(V_4)$, the holomorph of $V_4$.
 Its unique index-two subgroup is $A_p\cong A_4$, characteristic in
-$G_p$.  Line stabilisers form a second conjugacy class of
-$S_4$-subgroups, exchanged with the first by projective duality; the
-two classes are not conjugate.  Finally $S_4\cong\PGL_2(\F_3)$: the
+$G_p$.  Line stabilisers form a conjugacy class of $S_4$-subgroups
+distinct from that of the point stabilisers, and projective duality
+exchanges the two displayed families.  Finally $S_4\cong\PGL_2(\F_3)$: the
 four off-lines carry the symmetry of a four-point projective line.
 \end{proposition}
 
 \begin{proof}
-Transitivity is clear ($G$ acts transitively on nonzero vectors), so
+Since $G=\GL_3(\F_2)$ acts transitively on nonzero vectors, we have
 $|G_p|=168/7=24$.  A point $q\neq p$ is recovered as the intersection
 of the two off-lines through it, so the $G_p$-action on the four
 off-lines is faithful, and a faithful action of a group of order $24$
@@ -248,9 +257,19 @@ $G_p=T_p\rtimes S_3$.  In $S_4$ the alternating group is the unique
 subgroup of index two (a subgroup of index two contains all squares,
 and the squares of $3$-cycles generate $A_4$), hence characteristic:
 $A_p\cong A_4$.  The polarity $\iota(g)=(g^{\mathsf T})^{-1}$ carries
-point stabilisers to line stabilisers; a line stabiliser fixes no
-point (flag-transitivity), so the two classes of $S_4$-subgroups are
-not conjugate.  Finally $\PGL_2(\F_3)$ acts faithfully on the four
+point stabilisers to line stabilisers.  To distinguish their
+$G$-conjugacy classes directly, take
+$L=\langle e_1,e_2\rangle$.  Its stabiliser consists of the block
+matrices
+\[
+ \begin{pmatrix}A&v\\0&1\end{pmatrix},\qquad
+ A\in\GL_2(\F_2),\quad v\in\F_2^2.
+\]
+The $\GL_2(\F_2)$ factor is transitive on the three points of $L$, and
+the translations $v$ act simply transitively on the four points outside
+$L$ in the affine chart.  Thus $G_L$ fixes no point.  Every conjugate of
+a point stabiliser fixes a point, so no $G$-conjugate of $G_p$ equals a
+line stabiliser.  Finally $\PGL_2(\F_3)$ acts faithfully on the four
 points of $\PP^1(\F_3)$ and has order $24$, whence
 $S_4\cong\PGL_2(\F_3)$.  The internal profiles are recomputed from
 scratch by \certref{S-WEAK-1}.
@@ -273,12 +292,13 @@ $\det A=-1$ and $A\notin\SL(2,q)$.\qed
 
 \begin{theorem}[canonical cover]\label{thm:object-cover}
 $\SL(2,7)$ is perfect, with centre $\{\pm I\}$ and $-I$ its unique
-involution: a stem double cover of $\PSL(2,7)\cong G$.  Granted
-$H_2(\PSL(2,7);\Z)\cong\Z/2$ (Schur \cite{schur1907,karpilovsky1987};
-a named classical import --- one of the classical group-cohomological
-inputs on the primary path, itemised where they occur,
-\S\ref{sec:related-work}), $\SL(2,7)$ is the universal central
-extension $2\cdot G$.  The preimage $\Gamma_p$ of $A_p$ in $2\cdot G$ is
+involution: a stem double cover of $\PSL(2,7)\cong G$.  The standard
+multiplier calculation $H_2(\PSL(2,7);\Z)\cong\Z/2$, recorded for
+$L_2(7)=L_3(2)$ in the \textnormal{ATLAS} \cite[p.~3]{atlas1985},
+$\SL(2,7)$ is therefore the universal central extension $2\cdot G$.
+This is a named classical import --- one of the group-cohomological inputs on
+the primary path, itemised where they occur,
+\S\ref{sec:related-work}.  The preimage $\Gamma_p$ of $A_p$ in $2\cdot G$ is
 $\SL_2(\F_3)\cong2\cdot A_4$, with element-order profile
 $1{:}1,\ 2{:}1,\ 3{:}8,\ 4{:}6,\ 6{:}8$; the preimage $\tGamma_p$ of
 $G_p$ is the binary octahedral group $2.S_4^-$.
@@ -304,18 +324,25 @@ $a^2\neq1$, and
 =\left(\begin{smallmatrix}1&u(a^2-1)\\0&1\end{smallmatrix}\right),
 \]
 so every transvection is a commutator and transvections generate.  Hence
-$\SL(2,7)\to G$ is a stem extension by $\Z/2$; granted
-$H_2(\PSL(2,7);\Z)\cong\Z/2$, a stem extension of a perfect group by
-its full Schur multiplier, with perfect total group, is the universal
-central extension \cite{karpilovsky1987}.  The preimages $\Gamma_p$
+$\SL(2,7)\to G$ is a stem extension by $\Z/2$; the cited multiplier
+calculation shows that this kernel is the full Schur multiplier.  For the
+identification with the universal cover, let
+$u:\widetilde G\twoheadrightarrow G$ be the universal central extension.
+Its kernel is $H_2(G;\Z)\cong\Z/2$ \cite[Thm.~2.10.3]{karpilovsky1987},
+so universality gives a map $f:\widetilde G\to\SL(2,7)$ over $G$.
+Its image maps onto $G$.  If it did not contain $-I$, then, since the
+kernel of $\SL(2,7)\to G$ is $\{\pm I\}$, one would have
+$\SL(2,7)\cong\{\pm I\}\times f(\widetilde G)$, contradicting
+perfectness.  Thus $f$ is onto; both its source and target have order
+$2|G|$, so $f$ is an isomorphism.  Hence this displayed stem cover is
+the universal central extension.  The preimages $\Gamma_p$
 and $\tGamma_p$ have orders $24$ and $48$ and unique involution $-I$
 (Lemma~\ref{lem:object-unique-involution} again); in particular
-$\Gamma_p\to A_p$ does not split, and every subgroup of even order
-contains $-I$, which is what makes the whole
-binary octahedral profile follow from the unique-involution lemma.
-The explicit identifications --- $\Gamma_p\cong\SL_2(\F_3)$ by a
-conflict-free word correspondence on generators, the stated order
-profile, and the binary octahedral structure of $\tGamma_p$ --- are
+$\Gamma_p\to A_p$ does not split and every subgroup of even order
+contains $-I$.  The explicit identifications ---
+$\Gamma_p\cong\SL_2(\F_3)$ by a generator-preserving word
+correspondence, the stated order profile, and the binary octahedral
+structure of $\tGamma_p$ --- are
 finite checks: direct computation, verified by \certref{S-WEAK-2}.
 That certificate row carries no independent re-implementation (one of
 the three sites disclosed in \S\ref{sec:intro-verification}); the
@@ -327,8 +354,10 @@ argument.
 covers]\label{rem:object-cover-classical}
 $\Gamma_p$ is a nonsplit central extension of $A_4$ by $\Z/2$ with
 unique involution; central extensions of $A_4$ by $\Z/2$ are
-classified by $H^2(A_4;\Z/2)\cong\Z/2$ granted the classical
-$H_2(A_4;\Z)\cong\Z/2$ \cite{schur1911,karpilovsky1987}, so there is
+classified by $H^2(A_4;\Z/2)\cong\Z/2$: the classical
+$H_2(A_4;\Z)\cong\Z/2$ calculation \cite{schur1911,karpilovsky1987}
+and $A_4^{\mathrm{ab}}\cong\Z/3$ give this by the universal-coefficient
+sequence.  Thus there is
 exactly one nonsplit extension, and $\SL_2(\F_3)$ is one:
 $\Gamma_p\cong\SL_2(\F_3)$.  Either doublet of $\tGamma_p$
 (Theorem~\ref{thm:weak-doublet}) embeds $\tGamma_p$ into $\SU(2)$

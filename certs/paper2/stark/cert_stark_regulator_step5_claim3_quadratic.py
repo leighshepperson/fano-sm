@@ -132,10 +132,22 @@ for nm, u in ulist:
         row.append(h)
     table[nm] = row
     print(f"   ({nm:6s}, delta)_v over [P2a P2b P3 P7a P7b] = {row}")
+
+# The rational norms give an exact finite-support audit.  Since a field
+# automorphism preserves rational norm, the representative checks cover every
+# lambda- and pi-orbit member.  Outside {2,3,7}, both Hilbert arguments are
+# units at an odd finite place, so its symbol is +1.
+finite_support_ok = (
+    pari.polsturm(g8) == 0
+    and pari.nfeltnorm(MLb, zeta6) == 1
+    and all(pari.nfeltnorm(MLb, u) == 1 for u in lam_orbit)
+    and all(abs(pari.nfeltnorm(MLb, u)) == 9 for u in pi_orbit)
+    and abs(pari.nfeltnorm(MLb, eps_S)) == 3**6
+    and pari.nfeltnorm(MLb, delta) == pari("7^12/3^6"))
 check("complex places contribute +1 automatically (M_L totally imaginary: "
       "every real-place symbol is trivial); table restricted to the finite "
       "places over {2,3,7} is complete: all other odd places have "
-      "v(u) = v(delta) = 0 => symbol +1", True)
+      "v(u) = v(delta) = 0 => symbol +1", finite_support_ok)
 import math
 check("PRODUCT FORMULA per row: prod of symbols = +1 for every u "
       "(consistency certificate for the table)",
@@ -145,9 +157,9 @@ G0_names = [nm for nm, _ in ulist if nm != "eps_S"]
 triv_G0 = all(all(h == 1 for h in table[nm]) for nm in G0_names)
 eps_nontriv = any(h == -1 for h in table["eps_S"])
 detected = triv_G0 and eps_nontriv
-check("DECISION COMPLETED (both outcomes registered results): character "
-      f"trivial on G0: {triv_G0}; -1 on eps_S: {eps_nontriv}; DETECTED = "
-      f"{detected}", True)
+check("DECISION b = NO: the norm character is nontrivial on G0 and on eps_S, "
+      "so K(E[3]) does not detect H/G0",
+      not triv_G0 and eps_nontriv and not detected)
 
 # Hasse cross-check via rnfisnorm (u is a global norm from M_L(sqrt(delta))
 # iff all local symbols are +1).  Instrument note: pari's rnfisnorm errors on

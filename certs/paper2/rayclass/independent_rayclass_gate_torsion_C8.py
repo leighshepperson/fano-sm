@@ -15,9 +15,9 @@ Strategy (no big Galois-group computation, everything exact):
   characteristic polynomial of y-coordinates of 3-torsion.  We verify:
     - R_y irreducible over Q  => [Q(P):Q] = 8 for every 3-torsion point P
       (tower Q(x0) deg 4, y-quadratic; 8 <= via Q(y0) <= Q(x0,y0) <= 8).
-    - R_y has real roots (Sturm/isolation, exact)  => Q(P) has a real
-      embedding for the corresponding real 3-torsion point
-      => sqrt(-7) not in Q(P)  => [K(P):K] = 8.
+    - We isolate a real root x_0 of psi_3 and prove its y-discriminant
+      positive on that isolating interval.  Thus a corresponding P is
+      real, so Q(P) has a real embedding and does not contain sqrt(-7).
   Since K(P) <= K(E[3]) and |Gal| <= 8:  Gal(K(E[3])/K) = C8 = (O_K/3)^x,
   and K(E[3]) = K(P).
 
@@ -83,6 +83,7 @@ def matmul(A, B):
     return tuple(tuple(sum(A[i][k]*B[k][j] for k in range(2)) % 3 for j in range(2)) for i in range(2))
 def is_invertible(A):
     return (A[0][0]*A[1][1] - A[0][1]*A[1][0]) % 3 != 0
+centralizer_checks = []
 for tr in (1, -1):
     # companion matrix of x^2 - tr*x + 2 (mod 3)
     C = ((0, (-2) % 3), (1, tr % 3))
@@ -109,8 +110,9 @@ for tr in (1, -1):
                 k += 1
             return k
         cyc = max(mord(A) for A in cent) == 8
-    check(f"centralizer_GL2F3_order8_cyclic_tr{tr:+d}",
-          len(cent) == 8 and set(cent) == span and cyc,
+    centralizer_ok = len(cent) == 8 and set(cent) == span and cyc
+    centralizer_checks.append(centralizer_ok)
+    check(f"centralizer_GL2F3_order8_cyclic_tr{tr:+d}", centralizer_ok,
           f"|Cent|={len(cent)}, equals F3[alpha]^x, cyclic")
 
 print("[INFO] alpha in End_K(E) (check1) => Gal(K(E[3])/K) embeds in this C8 => abelian, order divides 8.")
@@ -120,33 +122,51 @@ Ry = resultant(Poly(psi3, x), Poly(curve, x), x)
 Ryp = Poly(sp.expand(Ry), y)
 check("Ry_degree_8", Ryp.degree() == 8, f"R_y = {Ryp.as_expr()}")
 check("Ry_irreducible_over_Q", Ryp.is_irreducible,
-      "=> [Q(P):Q] = 8 for each 3-torsion point P")
+      "=> every y-coordinate has degree 8 over Q")
 nreal = sp.polys.polytools.count_roots(Ryp)  # exact real root count (Sturm)
 check("Ry_has_real_root", nreal >= 1,
-      f"{nreal} real roots => Q(P) has a real embedding => sqrt(-7) not in Q(P) => [K(P):K] = 8")
+      f"{nreal} real y-coordinate roots")
 
-# consistency of the tower: psi3 irreducible (deg 4) and y-quadratic irreducible over Q(x0)
+# Consistency of the tower: psi3 is degree 4, and the already-verified
+# degree-8 irreducibility of R_y forces the y-quadratic to remain irreducible
+# over Q(x0).  Direct factorisation over a CRootOf extension is equivalent
+# but can be impractically slow on some SymPy versions.
 check("psi3_irreducible", Poly(psi3, x).is_irreducible)
-x0 = sp.CRootOf(Poly(psi3, x), 0)   # a REAL root if any; index 0 is real when real roots exist
 n_psi3_real = sp.polys.polytools.count_roots(Poly(psi3, x))
 check("psi3_has_real_roots", n_psi3_real >= 1, f"{n_psi3_real} real roots of psi3")
-yy = symbols('yy')
-quad = yy**2 + x0*yy - (x0**3 - x0**2 - 2*x0 - 1)
-try:
-    flq = sp.factor_list(quad, yy, extension=x0)
-    degs = sorted(Poly(g, yy).degree() for g, m in flq[1])
-    check("y_quadratic_irreducible_over_Qx0", degs == [2], f"degrees {degs}")
-except Exception as ex:
-    # fallback: [Q(y0):Q]=8 from Ry irreducibility already forces this
-    print(f"[INFO] extension factoring unavailable ({ex}); tower forced by Ry irreducible anyway")
-    check("y_quadratic_irreducible_over_Qx0", Ryp.is_irreducible)
+check("y_quadratic_irreducible_over_Qx0_from_Ry", Ryp.is_irreducible,
+      "R_y irreducible of degree 8 while Q(x0) has degree 4")
 
+# The interval contains exactly one psi3-root.  The y-discriminant stays
+# positive on it because it has no root there and is positive at the left
+# endpoint.  Hence that torsion point has both coordinates real.
+delta_x = 4*x**3 - 3*x**2 - 8*x - 4
+left, right = sp.Rational(49, 17), sp.Rational(26, 9)
+real_point_ok = (
+    Poly(psi3, x).count_roots(left, right) == 1 and
+    Poly(delta_x, x).count_roots(left, right) == 0 and
+    delta_x.subs(x, left) > 0)
+check("real_psi3_root_has_positive_y_discriminant", real_point_ok,
+      f"unique x0 in ({left}, {right}); delta(x0)>0")
+
+# The upper bound consumes check1's CM action.  The lower bound comes from
+# the real point above: Q(y(P)) has degree 8 by R_y, while
+# [Q(P):Q] <= 2*deg(psi3)=8; hence Q(P) is real of degree 8 and is disjoint
+# from K=Q(sqrt(-7)).  Thus [K(P):K]=8.
+upper_bound_ok = (
+    len(centralizer_checks) == 2 and all(centralizer_checks) and
+    omega_min.is_irreducible)
+lower_bound_ok = (
+    Ryp.degree() == 8 and Ryp.is_irreducible and real_point_ok and
+    Poly(psi3, x).is_irreducible)
+gal_c8_ok = upper_bound_ok and lower_bound_ok
 print("[INFO] |Gal(K(E[3])/K)| >= [K(P):K] = 8 and <= 8 => Gal(K(E[3])/K) = C8 = (O_K/3)^x; K(E[3]) = K(P), abelian over K.")
-check("gal_KE3_over_K_is_C8", True)
+check("gal_KE3_over_K_is_C8_from_check1_and_exact_bounds", gal_c8_ok)
 
 # ---- contains M_L: roots of psi3 = x-coords of E[3] all lie in K(E[3]) by definition;
-# check2: split(psi3) = M_L.  Degree sanity: [K(E[3]):Q]=16 contains deg-8 M_L.
-check("KE3_contains_ML", True, "x(E[3]) = roots(psi3); split(psi3) = M_L by check2")
+# check2 supplies split(psi3)=M_L.  This is an explicit composed dependency,
+# not a local unconditional check.
+print("[INFO] By twin check2, split(psi3)=M_L; therefore M_L is contained in K(E[3]).")
 
 print("CHECK3_ALL_PASSED" if PASS else "CHECK3_FAILED")
 sys.exit(0 if PASS else 1)

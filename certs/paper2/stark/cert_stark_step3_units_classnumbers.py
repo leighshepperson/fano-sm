@@ -54,8 +54,10 @@ check("Minkowski bound of L < 4.35 (= %s)" % mp.nstr(MB_L, 8), MB_L < mp.mpf('4.
 # 2 inert: f irreducible mod 2
 from sympy import GF
 f2 = Poly(fexpr, t, domain=GF(2))
+two_inert_in_L = (len(f2.factor_list()[1]) == 1 and
+                  f2.factor_list()[1][0][0].degree() == 4)
 check("f irreducible mod 2 => 2 inert in L (no primes of norm 2 or 4)",
-      len(f2.factor_list()[1]) == 1 and f2.factor_list()[1][0][0].degree() == 4)
+      two_inert_in_L)
 # norm-3 prime: unique (f = (t-1)^4 mod 3) and principal: N(lambda-1) = -3
 f3fac = Poly(fexpr, t, domain=GF(3)).factor_list()[1]
 check("f = (t-1)^4 mod 3 (unique prime above 3 in L)",
@@ -115,7 +117,7 @@ MB_ML = mp.mpf(math.factorial(8))/mp.mpf(8**8) * (4/mp.pi)**4 * mp.mpf(1323)
 check("Minkowski bound of M_L < 9 (= %s)" % mp.nstr(MB_ML, 8), MB_ML < 9)
 # norms 2,4,8: residue degree over 2 in L is 4 (f irred mod 2), L < M_L => f >= 4
 check("primes above 2 in M_L have norm >= 2^4 (2 inert in L, L < M_L): "
-      "kills norms 2, 4, 8", True)
+      "kills norms 2, 4, 8", two_inert_in_L)
 # norm 3: f(P|3) >= f(3 in K) = 2 since K < M_L and 3 inert in K (x^2-x+2 irred mod 3)
 k3 = Poly(x**2 - x + 2, x, domain=GF(3))
 check("x^2 - x + 2 irreducible mod 3 => 3 inert in K => primes above 3 in M_L "
@@ -131,12 +133,21 @@ check("f = (t^2+3t+1)^2 mod 7 with irreducible base => norm-7 primes of M_L "
       "excluded (f >= 2 over L)",
       len(f7fac) == 1 and f7fac[0][1] == 2 and f7fac[0][0].degree() == 2
       and len(Poly(f7fac[0][0].as_expr(), t, domain=GF(7)).ground_roots()) == 0)
+small_norm_census = (MB_ML < 9 and two_inert_in_L and
+                     len(k3.factor_list()[1]) == 1 and
+                     pow(-3 % 5, 2, 5) != 1 and
+                     all(pow(a, 2, 5) != (-3) % 5 for a in range(1, 5)) and
+                     len(f7fac) == 1 and f7fac[0][1] == 2 and
+                     f7fac[0][0].degree() == 2 and
+                     len(Poly(f7fac[0][0].as_expr(), t, domain=GF(7)).ground_roots()) == 0)
 check("=> ONLY ideal of norm <= MB is O itself => h(M_L) = 1 independent of pari",
-      True)
+      small_norm_census)
 # mu_6 independent: roots of unity zeta_n need phi(n) | 8 and ram(Q(zeta_n)) in {3,7}:
 # phi(n) in {1,2,4,8}: n in {1..} with ram outside {3,7} excluded: n=4,8,16 (ram 2),
-# n=5 (5), n=12 (2)... only n | 6 survive.  Recorded as hand argument; cert = pari.
-check("mu(M_L) = mu_6: hand ramification argument + pari agree", True)
+# n=5 (5), n=12 (2)... only n | 6 survive.  This is a hand argument;
+# the executable torsion result is the preceding PARI computation.
+print("[INFO] The ramification exclusion of all roots of unity beyond mu_6 "
+      "is a hand argument; |mu(M_L)|=6 is certified above by PARI.")
 
 # locate lambda, sqrt(-3), w inside M_L via polcompositum(..., 1) which returns
 # [R, a, b, k]: a = root of f, b = root of x^2+3 inside Q[x]/(R)

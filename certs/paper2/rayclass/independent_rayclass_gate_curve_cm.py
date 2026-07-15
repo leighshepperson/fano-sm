@@ -104,12 +104,45 @@ def j_of(a4p, a6p):
     return sp.radsimp(sp.simplify(C4**3/D)), C4, C6, D
 
 def verify_isogeny(xA, a4p, a6p, X, Y):
-    """Check (X,Y) lands on E' identically modulo the equation of E."""
-    F = Y**2 + a1*X*Y + a3*Y - X**3 - a2*X**2 - a4p*X - a6p
-    G = expand(F*(x - xA)**4)
-    G = reduce_y(G)
-    G = sp.expand(sp.radsimp(G))
-    return sp.simplify(G) == 0
+    """Check the Vélu identity in Q(sqrt(-7))(x)[y]/(E), exactly.
+
+    Represent u+v*y by the pair (u,v).  Pair multiplication reduces y^2
+    immediately using E, preventing the radical-expression expansion that
+    made the previous generic two-variable calculation impractical.
+    """
+    cubic = x**3 + a2*x**2 + a4*x + a6
+    linear = a1*x + a3
+
+    def rat(expr):
+        return sp.cancel(sp.together(expr))
+
+    def add(U, V):
+        return rat(U[0] + V[0]), rat(U[1] + V[1])
+
+    def scale(c, U):
+        return rat(c*U[0]), rat(c*U[1])
+
+    def mul(U, V):
+        # y^2 = cubic - linear*y on E.
+        return (rat(U[0]*V[0] + U[1]*V[1]*cubic),
+                rat(U[0]*V[1] + U[1]*V[0] - U[1]*V[1]*linear))
+
+    d = x - xA
+    t = 3*xA**2 + 2*a2*xA + a4 - a1*(-(a1*xA + a3)/2)
+    Xpair = (rat(x + t/d), 0)
+    Ypair = (rat(-t*(a1*d + (a1*xA + a3)/2)/d**2),
+             rat(1 - t/d**2))
+    X2, X3 = mul(Xpair, Xpair), None
+    X3 = mul(X2, Xpair)
+    Y2 = mul(Ypair, Ypair)
+
+    Fpair = add(Y2, scale(a1*Xpair[0], Ypair))
+    Fpair = add(Fpair, scale(a3, Ypair))
+    Fpair = add(Fpair, scale(-1, X3))
+    Fpair = add(Fpair, scale(-a2, X2))
+    Fpair = add(Fpair, scale(-a4p, Xpair))
+    Fpair = add(Fpair, (-a6p, 0))
+    return Fpair == (0, 0)
 
 # (a) rational kernel x=2 : descending isogeny (informational)
 a4r, a6r, Xr, Yr, _ = velu_two_isogeny(sp.Integer(2))

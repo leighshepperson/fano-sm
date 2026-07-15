@@ -114,8 +114,13 @@ patt_ok = (abs(lv_lam[0] - A) < TOL and abs(lv_lam[1] + A) < TOL and abs(lv_lam[
            abs(lv_eps[0] - B) < TOL and abs(lv_eps[1] - B) < TOL and abs(lv_eps[2] + 2*B) < TOL)
 check("L_log_patterns_exact", patt_ok,
       "lambda: (A, -A, 0); eps_L: (B, B, -2B) -- exact: |lambda|_cpx = 1 (reciprocity), both real places restrict to the same Q(sqrt21) place")
-check("RegL_exact_lattice", True,
-      "det[[A,-A],[B,B]] = 2AB exactly; index 2 => Reg(L) = AB = log(lambda)log(eps) EXACTLY")
+import sympy as sp
+A_L, B_L = sp.symbols("A_L B_L", positive=True)
+detL_symbolic = sp.Matrix([[A_L, -A_L], [B_L, B_L]]).det()
+lattice_det_L_exact = sp.simplify(detL_symbolic - 2*A_L*B_L) == 0
+check("RegL_exact_lattice", idxL == 2 and patt_ok and lattice_det_L_exact,
+      "the certified index is 2; the classified log matrix has symbolic determinant "
+      "2AB exactly, so Reg(L) = 2AB/2 = AB = log(lambda)log(eps)")
 
 # ---------------- (3b) M_L ----------------
 fx = pari("x^4 - x^3 - 3*x^2 - x + 1")
@@ -167,7 +172,6 @@ check("ML_log_pattern_shape", ok_shape,
 # symbolic determinant of the 3x3 minor (drop a place where all patterns known):
 # with places ordered so p1 = (+2A,-2A,0,0), p2 = (0,0,+-2A,-+2A), p3 = (2B,2B,-2B,-2B):
 # det over places {1,2,3} = |16 A^2 B| -- verify with sympy symbolically from the classified pattern
-import sympy as sp
 Asym, Bsym = sp.symbols("A B", positive=True)
 val = {"0": 0, "+2A": 2*Asym, "-2A": -2*Asym, "+2B": 2*Bsym, "-2B": -2*Bsym}
 best = None

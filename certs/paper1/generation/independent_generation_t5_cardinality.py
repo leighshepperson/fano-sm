@@ -1,12 +1,18 @@
-"""t5: C8 cardinality-primary view. Claim: min |X| = 3 with the same unique winner.
+"""t5: C8 cardinality-primary view.
+
+It proves the all-dimension statement min |X| = 3.  Together with the
+complete D <= 10 decision, this gives the same unique minimizer when
+cardinality is primary and D is the secondary order.
 
 |X|=1: PROVEN impossible analytically: grav^2-U(1) forces w*y = 0 with w>0 so
        y=0, but then [SU(2)]^2-U(1) contribution is 0 != 3/2 required.
 |X|=2: PROVEN finite: with c := w1*y1 = -w2*y2 (grav layer), the U(1)^3 layer
        collapses to c*(y1^2 - y2^2) = 30, so c is a nonzero divisor of 30 and
        w_i <= |c| <= 30. Complete enumeration over all slots with w <= 30.
-|X|=3: exact lattice+cubic decision for EVERY 3-slot shape with D(X) <= 30
-       (band-complete; the beyond-band caveat is recorded in NOTES.md).
+|X|=3: an exact lattice+cubic decision through D(X) <= 30 independently
+       corroborates the D-secondary comparison (the all-dimension
+       cardinality claim needs only the |X|=1,2 exclusions plus the
+       known three-member winner).
 """
 import os
 import sys

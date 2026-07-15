@@ -17,9 +17,14 @@
      agreement replaces round_two. (cypari2 nfdisc: optional, unavailable.)
 All arithmetic exact.
 """
+import subprocess
+import sys
+from pathlib import Path
+
 import sympy as sp
 from sympy import Poly, Symbol, Integer, GF, gcd
 from sympy.combinatorics import Permutation, PermutationGroup
+from sympy.polys.numberfields.galoisgroups import galois_group
 
 t = Symbol('t')
 checks = {}
@@ -27,6 +32,14 @@ checks = {}
 f = Poly(t**4 - t**3 - 3*t**2 - t + 1, t, domain='ZZ')
 D = f.discriminant()
 checks["only_possible_index_primes_3_7"] = (sp.factorint(abs(D)) == {3: 3, 7: 2})
+
+
+def prerequisite_passes(name):
+    """Require a preceding primary stage to pass with its fail-closed contract."""
+    script = Path(__file__).resolve().with_name(name)
+    result = subprocess.run([sys.executable, str(script)], capture_output=True, text=True)
+    output = result.stdout + result.stderr
+    return result.returncode == 0 and "ALL_CHECKS_PASSED" in output and "[FAIL]" not in output
 
 # ---- (1) Dedekind criterion -------------------------------------------------
 def dedekind_p_not_divides_index(fZ, p):
@@ -86,10 +99,17 @@ checks["unique_C4_in_D4"] = all(C4.contains(p) for p in order4) and len(order4) 
 checks["D4_order_coprime_to_3_and_7"] = (sp.gcd(8, 3) == 1 and sp.gcd(8, 7) == 1)
 
 # ---- (2) M_L = L * Q(sqrt(-3)), ramification set ----------------------------
-# step 2 certified: L has a UNIQUE quadratic subfield F0 = Q(sqrt 21) (real),
-# so sqrt(-3) not in L; [L(sqrt(-3)):Q] = 8 = [M_L:Q]; L(sqrt(-3)) <= M_L
-# since Q(sqrt(disc f)) = Q(sqrt(-3)) <= M_L. Hence equality.
-checks["sqrt_m3_generates_ML_over_L"] = True  # consequence of step-2 PASSes (recorded)
+# The discriminant square root puts sqrt(-3) in the splitting field.  The
+# real root in (2,3) gives a real embedding of L, so it cannot contain this
+# imaginary element.  The degree comparison then gives the equality.
+checks["f_irreducible_degree4"] = f.is_irreducible
+checks["f_has_real_root_between_2_and_3"] = f.eval(2) < 0 and f.eval(3) > 0
+Gperm, _ = galois_group(f)
+checks["galois_closure_degree8"] = Gperm.order() == 8 and Gperm.is_transitive()
+checks["sqrt_m3_is_discriminant_quadratic"] = D == -3 * 21**2
+checks["sqrt_m3_generates_ML_over_L"] = (
+    checks["f_irreducible_degree4"] and checks["f_has_real_root_between_2_and_3"] and
+    checks["galois_closure_degree8"] and checks["sqrt_m3_is_discriminant_quadratic"])
 # ram(M_L) subset ram(L) u ram(Q(sqrt(-3))) = {3,7} u {3}
 checks["ram_ML_subset_3_7"] = (sp.factorint(abs(-1323)) == {3: 3, 7: 2}) and \
                               (sp.factorint(abs(-3)) == {3: 1})
@@ -110,18 +130,28 @@ checks["e7_in_ML_is_2"] = checks["e7_in_L_is_2"] and checks["unique_C4_in_D4"] a
 
 # ---- (5) M_L/K unramified outside p_3, tame, cond(psi) = (3) exactly --------
 # at 7: e(M_L/Q) = 2 = e(K/Q) => e(M_L/K) = 1 (multiplicativity in towers)
-checks["ML_over_K_unram_at_7"] = checks["e7_in_ML_is_2"]  # 2/2 = 1
+K_minpoly = Poly(t**2 + 7, t, domain='QQ')
+checks["K_is_quadratic"] = K_minpoly.is_irreducible
+checks["ML_over_K_unram_at_7"] = checks["e7_in_ML_is_2"] and checks["K_is_quadratic"]
 # at 3: 3 inert in K (step 3), e(M_L/K at (3)) = 4/1 = 4, residue char 3, tame
-checks["ML_over_K_e4_tame_at_3"] = checks["I3_is_C4"]
+checks["ML_over_K_is_C4"] = checks["sqrt_m3_generates_ML_over_L"] and checks["I3_is_C4"]
+checks["ML_over_K_e4_tame_at_3"] = checks["I3_is_C4"] and checks["K_is_quadratic"]
 # psi faithful quartic character of Gal(M_L/K) = C4 = I_3(M_L/K):
 # psi ramified (else M_L <= Hilbert class field = K since h = 1: degree 4 > 1
 # contradiction); tame => conductor exponent 1 => cond(psi) = p_3 = (3) exactly
-checks["cond_psi_exactly_3"] = checks["ML_over_K_e4_tame_at_3"] and checks["ML_over_K_unram_at_7"]
+checks["cond_psi_exactly_3"] = (checks["ML_over_K_is_C4"] and
+                                 checks["ML_over_K_e4_tame_at_3"] and
+                                 checks["ML_over_K_unram_at_7"])
 
 # ---- (6) M_L = K_(3) by degree ----------------------------------------------
 # M_L/K abelian (C4), conductor | (3) => M_L <= K_(3); [K_(3):K] = |Cl_(3)| = 4
 # (step 3) = [M_L:K]  =>  equality.
-checks["ML_equals_ray_class_field_K3"] = checks["cond_psi_exactly_3"] and True and (8 // 2 == 4)
+checks["primary_step3_rayclass_C4"] = prerequisite_passes("cert_rayclass_tower_step3_rayclass.py")
+checks["ML_over_K_degree4"] = checks["galois_closure_degree8"] and checks["K_is_quadratic"]
+checks["ML_equals_ray_class_field_K3"] = (checks["cond_psi_exactly_3"] and
+                                           checks["primary_step3_rayclass_C4"] and
+                                           checks["ML_over_K_degree4"] and
+                                           checks["ML_over_K_is_C4"])
 
 # ---- (7) d_{M_L} two independent ways ---------------------------------------
 # (a) conductor-discriminant formula over Irr(D4):
@@ -147,3 +177,4 @@ for name, val in checks.items():
     print(f"[{'PASS' if val else 'FAIL'}] {name}")
     ok = ok and bool(val)
 print("ALL_CHECKS_PASSED" if ok else "SOME_CHECKS_FAILED")
+raise SystemExit(0 if ok else 1)

@@ -11,8 +11,12 @@ linear algebra on bnfisunit exponent vectors; membership/indices via HNF
   lambda-1.  (lambda-1 generates the prime of L over 3: N(lambda-1) =
   f(1) = -3, gate-minted currency.)  The claim holds under reading E.
 """
+import sys
+from functools import reduce
+from math import gcd
+
 import cypari2
-from sympy import Matrix, Rational, gcd
+from sympy import Matrix, Rational, factorint
 from sympy.matrices.normalforms import hermite_normal_form as hnf
 
 pari = cypari2.Pari()
@@ -21,6 +25,7 @@ pari.default("realprecision", 60)
 
 PASS, FAIL = [], []
 def check(name, ok, detail=""):
+    ok = bool(ok)
     tag = "[PASS]" if ok else "[FAIL]"
     (PASS if ok else FAIL).append(name)
     print(f"{tag} {name}" + (f"  -- {detail}" if detail else ""))
@@ -119,15 +124,25 @@ G1 = G0 + [eps_v]
 H1 = lat(G1)
 check("G1_full_rank", H1.is_square and H1.cols == 4, f"[U_S : G1] = {abs(H1.det())}")
 # the distinguished Salem root at w is lams[2] (script 3 classification); all four tested
+def vector_content(v):
+    return reduce(gcd, (abs(x) for x in v), 0)
+
 for i in range(4):
     lv = lam_v[i]
-    # m_prim: largest m with lam in mu6 * G1^m  <=> free(lam) in m*L1
+    # If lv lies in p*G1 for a prime p, then p divides every free coordinate
+    # of lv because G1 is a sublattice of Z^4.  Thus factor(content(lv)) is
+    # an exhaustive candidate list for a nontrivial mu6-twisted power.
+    content = vector_content(lv)
+    candidate_primes = sorted(int(p) for p in factorint(content)) if content else []
+    check(f"lam{i+1}_power_prime_candidates_exhaustive",
+          content == 2 and candidate_primes == [2],
+          f"free-coordinate content={content}, candidates={candidate_primes}")
     prim = True
-    for p in (2, 3, 5, 7):
+    for p in candidate_primes:
         if memb([[x * p for x in row] for row in G1], lv):
             prim = False
             print(f"   lam{i+1} IS a mu-twisted {p}-th power in G1")
-    check(f"lam{i+1}_primitive_in_G1_m_prim_1", prim)
+    check(f"lam{i+1}_primitive_in_G1_m_prim_1", content > 0 and prim)
 
 # honest caveat: in the FULL unit group O_{M_L}^x, lambda IS mu6 x (square):
 sq_id = None
@@ -143,3 +158,5 @@ check("caveat_lambda_is_mu_square_in_full_unit_group", sq_id is not None,
 print()
 print(f"checks: {len(PASS)} passed, {len(FAIL)} failed")
 print("ALL_CHECKS_PASSED" if not FAIL else "FAILURES: " + ", ".join(FAIL))
+if FAIL:
+    raise SystemExit(1)

@@ -110,7 +110,7 @@ PROVEN family results; escalate, do not paper over.
 
 - **F1 — flavour-side infrastructure.** VERDICT DECLARED AT REGISTRATION: no
   honest forced flavour map exists yet; F1 is that refusal made precise —
-  three-pronged no-map theorem ((i) E³ torsor kills generation-labelled
+  three-pronged no-map theorem ((i) E³ has no canonical factor choice, killing generation-labelled
   observables; (ii) NEW Lemma D0: End_{PSL(2,7)}(H⁰(X(7),Ω¹))⊗ℚ = K acting
   by scalars — closes the sorted-spectrum/Koide loophole; (iii) discreteness
   kills continuous parameters), plus five deliverables: D1 the choice-free
@@ -138,7 +138,7 @@ PROVEN family results; escalate, do not paper over.
 ### Wave-2 round-1 adjudication (iteration 4, 2026-07-11)
 
 - **F1 COMPUTED-SUPPORTED 273/273 (twin pending).** The no-map theorem is
-  precise (torsor pin; NEW Lemma D0 hand+cert — commutant = K by scalars,
+  precise (noncanonical-choice pin; NEW Lemma D0 hand+cert — commutant = K by scalars,
   Koide loophole closed; discreteness). **The Stark ledger landed:
   L′(0,ψ) = log λ EXACTLY — the Salem number is an L-function derivative.**
   Stark unit ε_S constructed (minpoly x⁸+36x⁶+270x⁴+4131x²+729, generates

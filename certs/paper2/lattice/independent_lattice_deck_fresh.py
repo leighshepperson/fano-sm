@@ -345,7 +345,7 @@ def build_returns():
             M = eye(4)
             for k in order:
                 M = matmul(M, refs[k])
-            returns.append((C, M))
+            returns.append((i, C, M))
     return carts, returns
 
 
@@ -354,17 +354,37 @@ def claim2(carts, returns):
           all(det_bareiss(C) == -3 for C in carts),
           f"dets={[det_bareiss(C) for C in carts]}")
     check("c2_72_products", len(returns) == 72)
-    ok_form = all(matmul(transpose(M), matmul(C, M)) == C for C, M in returns)
+    ok_form = all(matmul(transpose(M), matmul(C, M)) == C
+                  for _, C, M in returns)
     check("c2_all_preserve_their_cartan", ok_form)
-    polys = {tuple(charpoly4(M)) for _, M in returns}
+    polys = {tuple(charpoly4(M)) for _, _, M in returns}
     check("c2_all_charpoly_salem", polys == {(1, -1, -3, -1, 1)},
           f"charpolys={sorted(polys)}")
     snfs = set()
-    for _, M in returns:
+    for _, _, M in returns:
         D = mat_sub(M, eye(4))
         _, S, _ = smith_with_transforms(D)
         snfs.add(tuple(abs(S[i][i]) for i in range(4)))
     check("c2_all_SNF_MminusI_1113", snfs == {(1, 1, 1, 3)}, f"snfs={sorted(snfs)}")
+    attachment_sets = [
+        {tuple(map(tuple, M)) for j, _, M in returns if j == i}
+        for i in range(3)
+    ]
+    check("c2_12_distinct_returns_per_attachment",
+          all(len(S) == 12 for S in attachment_sets),
+          f"counts={[len(S) for S in attachment_sets]}")
+    check("c2_no_return_shared_between_attachments",
+          all(attachment_sets[i].isdisjoint(attachment_sets[j])
+              for i in range(3) for j in range(i + 1, 3)))
+    multiplicities = {}
+    for _, _, M in returns:
+        key = tuple(map(tuple, M))
+        multiplicities[key] = multiplicities.get(key, 0) + 1
+    profile = {}
+    for n in multiplicities.values():
+        profile[n] = profile.get(n, 0) + 1
+    check("c2_global_multiplicity_profile_12x1_12x2_12x3",
+          profile == {1: 12, 2: 12, 3: 12}, f"profile={profile}")
 
 
 # ------------------------ pipeline for a given q -----------------------------
@@ -430,14 +450,14 @@ def pipeline(tag, q, GZ, returns, target_plane):
     out["snf_F"] = sf
 
     adjF = adj4(F)
-    Ns = [matmul(F, matmul(M, adjF)) for _, M in returns]  # A_i = N_i / dF
+    Ns = [matmul(F, matmul(M, adjF)) for _, _, M in returns]  # A_i = N_i / dF
 
     dens = set()
     for N in Ns:
         for row in N:
             for x in row:
                 dens.add(abs(dF) // gcd(x, abs(dF)))
-    check(f"{tag}_denominators_subset_1_3", dens <= {1, 3}, f"dens={sorted(dens)}")
+    check(f"{tag}_denominator_set_1_3", dens == {1, 3}, f"dens={sorted(dens)}")
     out["dens"] = tuple(sorted(dens))
 
     # --- exhaustive sublattice hunt, indices 1..9, upper convention ---
@@ -595,7 +615,7 @@ def main():
 
     # distinct return matrices (informational)
     print(f"  (info) distinct return matrices among 72: "
-          f"{len({tuple(map(tuple, M)) for _, M in returns})}")
+          f"{len({tuple(map(tuple, M)) for _, _, M in returns})}")
 
     # --- our own Smith decomposition #1 of G ---
     U1, S1, V1 = smith_with_transforms(GZ)

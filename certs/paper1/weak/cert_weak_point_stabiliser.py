@@ -18,10 +18,12 @@ from __future__ import annotations
 import os
 import sys
 
+import sympy as sp
+
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "lib", "core"))
 
 from group import (G, ID, INV, POINTS, LINES, apply, matmul,  # noqa: E402
-                   line_image, subgroup_closure)
+                   dixon_character_table, line_image, subgroup_closure)
 
 
 def parity(perm):
@@ -60,6 +62,27 @@ def run():
     checks["action_on_offlines_faithful"] = (
         [g for g in Gp if perms[g] == (0, 1, 2, 3)] == [ID])
     checks["image_is_full_S4"] = len(set(perms.values())) == 24
+
+    # The unique two-dimensional irrep of S4 is the pullback of the standard
+    # two-dimensional irrep of S3 = S4/V4, so it cannot be the faithful weak
+    # doublet.  Compute its degree and kernel in this concrete point
+    # stabiliser rather than relying on that character-table shorthand.
+    reps, _sizes, _classes, ecl, table = dixon_character_table(Gp, matmul, ID)
+    idc = ecl[ID]
+    degrees = sorted(int(sp.re(row[idc])) for row in table)
+    checks["S4_irrep_degrees_1_1_2_3_3"] = degrees == [1, 1, 2, 3, 3]
+    doublets = [row for row in table if sp.simplify(row[idc] - 2) == 0]
+    checks["S4_has_unique_2dim_irrep"] = len(doublets) == 1
+    if len(doublets) == 1:
+        kernel = [g for g in Gp if sp.simplify(doublets[0][ecl[g]] - 2) == 0]
+        kernel_perms = [perms[g] for g in kernel]
+        checks["S4_2dim_irrep_kernel_is_V4"] = (
+            len(kernel) == 4
+            and all(perm == (0, 1, 2, 3) or
+                    sum(perm[i] == i for i in range(4)) == 0
+                    for perm in kernel_perms))
+    else:
+        checks["S4_2dim_irrep_kernel_is_V4"] = False
 
     A4G = [g for g in Gp if parity(perms[g]) == 1]
     checks["even_part_A4_order_12"] = len(A4G) == 12

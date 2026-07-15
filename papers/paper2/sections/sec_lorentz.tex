@@ -30,11 +30,14 @@ $A$ is indefinite of Lorentzian signature $(r-1,1)$ and every proper
 connected subdiagram is of finite or affine type.  Simple reflections
 act by $s_i(\alpha_j)=\alpha_j-a_{ij}\alpha_i$; a \emph{Coxeter
 element} is the product of all simple reflections in some order, and
-its characteristic polynomial is ordering-dependent in general (on a
-tree all Coxeter elements are conjugate
-\cite[\S3.16]{humphreys1990}, \cite{shi1997}, so ordering-dependence
-is live only for diagrams with cycles; the enumerations below
-nevertheless run over \emph{all} orderings).  \emph{Folding rule}: for
+its characteristic polynomial is ordering-dependent in general.  For a
+tree, source-to-sink moves connect all acyclic orientations, and
+conjugating by an initial simple reflection effects the corresponding
+move; hence all its Coxeter elements are conjugate.  Shi's
+orientation correspondence records this framework
+\cite[Thm.~1.5]{shi1997}.  No analogous reduction is invoked for
+diagrams with cycles, and the enumerations below run over \emph{all}
+orderings.  \emph{Folding rule}: for
 a subgroup of diagram automorphisms of $A$ whose node orbits are
 \emph{independent} (no intra-orbit edges), the folded GCM is
 \begin{equation}
@@ -43,10 +46,9 @@ a^{\mathrm{fold}}_{IJ}\;=\;\sum_{j\in J} a_{ij}
 \qquad\text{for any representative } i\in I,
 \end{equation}
 well-definedness over the choice of representative being checked, not
-assumed (cf.\ \cite{feingoldnicolai2004}).  The folding rule was fixed
-before any of the computations reported in this section were run; the
-certificates for this section are fresh code, sharing only the
-reflection convention with the certificate of
+assumed.  This is the orbit-sum convention used for the finite
+enumerations below; no general folding theorem is invoked.  Those
+enumerations use the reflection convention of
 Proposition~\ref{prop:salem} \certref{II-WELD-1}.
 \end{convention}
 
@@ -75,8 +77,8 @@ P=\begin{pmatrix}
 $a_{12}=-1$, $a_{21}=-3$).  $P$ is symmetrizable with primitive
 symmetrizer $d=(3,3,1,1)$; $\det P=-3$; $P$ is Lorentzian, with every
 proper connected subdiagram of finite or affine type --- a rank-$4$
-hyperbolic GCM, identified as $H_{38}^{(4)}$ in the standard rank-$4$
-hyperbolic enumeration \cite{carbone2010}.  Its two rank-$3$ affine
+hyperbolic GCM.  Its label in the rank-$4$ hyperbolic enumeration of
+Carbone et al. is $H_{38}^{(4)}$ \cite{carbone2010}.  Its two rank-$3$ affine
 subdiagrams containing the triple bond are $G_2^{(1)}$ (marks
 $(1,2,3)$, comarks $(1,2,1)$) and $D_4^{(3)}$ (marks $(1,2,1)$,
 comarks $(1,2,3)$) \cite{kac1990} --- a Kac dual pair glued along
@@ -183,10 +185,7 @@ Jordan type is a single block --- $(M-I)^3\neq0$ --- is a finite check
 per return, as are the hyperplane count and the dual identities,
 certified \certref{II-WELD-5}.  Index-$3$ sublattices containing
 $3\Z^4$ correspond to hyperplanes mod $3$, so the unique invariant
-hyperplane gives the unique stable $\Lambda_3$.  (One recorded
-observation travels with the lemma: across both certificate sweeps the
-intertwiner target was always $M$ itself, never $M^{-1}$; this
-orientation observation is unexamined and carries no claim.)
+hyperplane gives the unique stable $\Lambda_3$.
 \end{proof}
 
 In part (iii) of the theorem below, $G_f$ denotes the Gram matrix of
@@ -196,8 +195,9 @@ the bilinear form of $T$ restricted to the kernel $K_f$ of part (ii)
 \begin{theorem}[canonical decomposition of $T$]
 \label{thm:weld-decomp}
 Let $(T,w)$ be the folding lattice of
-Proposition~\ref{prop:weld-T} with its $S_3$-symmetric canonical
-Coxeter element, and write $B$ for the bilinear form of $T$.  Then:
+Proposition~\textup{\ref{prop:weld-T}}, where $w$ is its
+$S_3$-symmetric canonical Coxeter element, and write $B$ for the
+bilinear form of $T$.  Then:
 \begin{enumerate}
 \item[(i)] $w$ is semisimple with squarefree minimal polynomial
 $f\,\Phi_3$; the $\Phi_3$-part is positive definite of signature
@@ -249,47 +249,61 @@ index~$9$.''
 
 \begin{proof}
 (i)~By Proposition~\ref{prop:weld-T}(c) the characteristic polynomial
-of $w$ is $f\,\Phi_3^2$, so it suffices to show the action on
-$\ker\Phi_3(w)^2$ is semisimple.  The form $B$ has signature $(7,1)$,
-and the $f$-part already contains a hyperbolic plane: the Salem roots
-$\lambda$ and $\lambda^{-1}$ of $f$ are real, and the corresponding
-$w$-eigenplane carries the unique negative direction.  The
-complementary $\Phi_3$-primary part is therefore positive definite of
-signature $(4,0)$; an isometry of a positive-definite lattice
-generates a finite group, hence acts semisimply.  So the minimal
-polynomial of $w$ is the squarefree product $f\,\Phi_3$.  The
-argument uses only the signature count and applies verbatim to every
-reflection ordering.
+of $w$ is $f\,\Phi_3^2$.  The $f$-primary part is already semisimple,
+because $f$ is squarefree and occurs with multiplicity one.  Over
+$\C$, if $wv_\alpha=\alpha v_\alpha$ and
+$wv_\beta=\beta v_\beta$, then
+\[
+ B(v_\alpha,v_\beta)
+ =B(wv_\alpha,wv_\beta)
+ =\alpha\beta B(v_\alpha,v_\beta);
+\]
+thus the pairing vanishes unless $\alpha\beta=1$.  The root sets of
+$f$ and $\Phi_3$ are disjoint and each is closed under inversion.
+More generally invariance gives
+$B(p(w)x,y)=B(x,p(w^{-1})y)$ for every polynomial $p$.
+Since $f(w^{-1})$ is invertible on the $\Phi_3$-primary part, the two
+primary parts are orthogonal and, by coprimality, sum to
+$T\otimes\C$; the $f$-part is nondegenerate, since a vector in its
+radical would then be orthogonal to all of $T\otimes\C$.  In
+particular the $\lambda$- and
+$\lambda^{-1}$-eigenlines pair nondegenerately, so their real span is
+a hyperbolic plane.  It already supplies one negative direction of
+$B$, whose signature is $(7,1)$.  The orthogonal
+$\Phi_3$-primary part is the full complement of the nondegenerate
+$f$-part, hence is nondegenerate and has no negative direction, so it
+is positive definite of signature $(4,0)$.  An isometry of a
+positive-definite lattice generates a finite group, hence acts
+semisimply.  Thus the minimal polynomial of $w$ is the squarefree
+product $f\,\Phi_3$.  The argument uses only the signature count and
+applies verbatim to every reflection ordering.
 
-(ii)--(vi) are exact certified identities over the $36$ incidences,
-verified by the primary suite and a blind re-implementation including
-the exhaustive $40320$-ordering scan \certref{II-WELD-6}.  Three
-convention notes are part of the record: the Kac rescale in (iii) is
-the dual of the integralised form divided by $3$ (determinant $-3$;
-the literal $3\Lambda_3^{\vee}$ has determinant $-243$); in (iii) the
-matrix $M$ itself sufficed in all $36$ cases, with unit exponents
-$k\in\{1,2\}$ in the scalar matching of
+(ii)--(vi) are exact certified identities over the $36$ incidences;
+the independent reconstruction agrees, and the Coxeter characteristic
+polynomial has been checked across all $40320$ reflection orderings
+\certref{II-WELD-6}.  Three qualifications are essential: the Kac
+rescale in (iii) is the dual of the integralised form divided by $3$
+(determinant $-3$; the literal $3\Lambda_3^{\vee}$ has determinant
+$-243$); in (iii) the matrix $M$ itself sufficed in all $36$ cases,
+with unit exponents $k\in\{1,2\}$ in the scalar matching of
 Theorem~\ref{thm:forced-gram}(iv)'s $\varepsilon^{\Z}$-ambiguity; and
 the identity $K_f=T^{S_3}$ holds for the $S_3$-invariant $w$ only
 (kernels of non-symmetric Coxeter elements are Weyl-conjugates of
 $K_f$).
 \end{proof}
 
-\begin{remark}[the honest framing: entailment]
+\begin{remark}[entailment]
 \label{rem:weld-entailment}
 The identification legs (iii) and (iv) are \emph{not} independent
 evidence about the free layer, and this section does not present them
 as such.  The classifying set for the target of leg (iii) --- pairs
 (ideal class, unit coset) over the Salem field --- has two elements,
-but the two are separated by the sign pair, equivalently by the
-\emph{signature}, a coarse invariant matched in advance; constrained
-by the pre-known signature the classifying set has one element, so
-both legs are consequences of the ideal-lattice theorem
-(Theorem~\ref{thm:ideal-lattice}) together with coarse invariants.
-The free-layer arithmetic and the lattice $T$ were already the same
-arithmetic: the folding adds a Lorentzian home, not new information.
-This entailment was checked against a criterion fixed in advance of
-the computation, and the section's framing follows it.
+separated by the sign pair, equivalently by the \emph{signature}.
+The signature determined by Theorem~\ref{thm:ideal-lattice} leaves
+one class, so both legs are consequences of that theorem together with
+these coarse invariants.  The free-layer arithmetic and the lattice
+$T$ therefore encode the same arithmetic: the folding supplies a
+Lorentzian realisation, not new information.
 \end{remark}
 
 \begin{remark}[the glue action; a recorded open lead]
@@ -300,44 +314,51 @@ $\Gamma$) it is certified that the arm-$S_3$ acts trivially and that
 $w$ acts trivially on the discriminant group $A_T$, yet $w$ acts on
 the glue itself with order $3$: the inference ``trivial on $A_T$
 implies trivial on the glue'' is invalid, since gluing theory
-identifies $A_T$ with $H^{\perp}/H$, not with $H$ \cite{nikulin1979}
+identifies $A_T$ with $H^{\perp}/H$, not with $H$
+\cite[Prop.~1.4.1]{nikulin1979}
 --- here $H\subseteq A_{K_f}\oplus A_{K_c}$ is Nikulin's glue
 subgroup, a symbol local to this remark (unrelated to the $S$-unit
 subgroup $H$ of Theorem~\ref{thm:stark-identity} and to
 $H=\SL_2(\F_3)$ of \S\ref{sec:weld-mckay}).
-The observation carries no claim (an order-$3$ action on a $3$-group
-is cheap) and is recorded as an open lead only.
+The observation carries no claim: an order-$3$ action on a $3$-group
+alone does not identify a preferred glue.  It is recorded as an open lead
+only.
 \end{remark}
 
 \subsection{The weld: the glue is an anti-isometry}
 \label{sec:weld-anti}
 
-The structure of the index-$9$ glue itself is a theorem.  One
-notational overload is resolved locally: in
-Theorem~\ref{thm:weld-anti} and its proof, $\mathfrak p_3$ denotes
-the prime above $3$ of the respective coefficient ring ($\ringO L$ on
-the $f$-side, $\Z[\zeta_3]$ on the colour side), as the statement
-says --- not the ledgered inert prime $3\ringO K$ of $K$, which does
-not occur in this section (Appendix~\ref{app:notation}).  We first
-dispose of the linear-layer question by hand.
+The structure of the index-$9$ glue itself is a theorem.  To avoid a
+clash of notation, $\mathfrak p_3$ in
+Theorem~\textup{\ref{thm:weld-anti}}\ and its proof denotes the prime
+above $3$ of the respective coefficient ring ($\ringO L$ on the
+$f$-side, $\Z[\zeta_3]$ on the colour side).  It is not the inert
+prime $3\ringO K$ of $K$, which does not occur in this section
+(Appendix~\ref{app:notation}).  We first dispose of the linear-layer
+question by hand.
 
 \begin{lemma}[the $-\mathrm{id}$ obstruction]
 \label{lem:weld-minusI}
-$-\mathrm{id}$ is an automorphism of the entire weld datum, fixing the
-colour object and acting as $-1$ on every canonical one-dimensional
-subquotient of the glue $\Gamma_{\!\mathrm{gl}}$.  Hence any natural
-linear map defined on (or into) such a subquotient satisfies $m=-m$,
-i.e.\ $m=0$ in $\F_3$.
+Put $R=\St^\Sigma/\mathfrak p_3\St^\Sigma$, equivalently the
+$H^1(C_3;\St^\Sigma)$ residue used in the colour comparison, and put
+$\Gamma_{\!\mathrm{gl}}^w=\ker(w-1)$.  Every $\F_3$-linear map
+\[
+ R\longrightarrow Q,\qquad
+ Q\in\left\{\Gamma_{\!\mathrm{gl}}^w,
+       \Gamma_{\!\mathrm{gl}}/\Gamma_{\!\mathrm{gl}}^w\right\},
+\]
+that is natural in the pair consisting of the weld datum and the
+colour-residue line $R$ is zero.
 \end{lemma}
 
 \begin{proof}
-$-\mathrm{id}$ is an isometry of $T$ commuting with $w$, so it
-preserves $K_f$, $K_c$, and $\Gamma_{\!\mathrm{gl}}$, and it acts
-trivially on the colour object (which is defined through the quadratic
-datum \eqref{eq:weld-hermitian}, invariant under $x\mapsto-x$).  On
-any one-dimensional $\F_3$-subquotient of $\Gamma_{\!\mathrm{gl}}$
-canonically attached to the datum it acts as $-1$.  A natural map $m$
-must intertwine the action, giving $m=-m=0$ over $\F_3$.
+$-\mathrm{id}_T$ is an isometry of $T$ commuting with $w$, so it
+preserves $K_f$, $K_c$, and $\Gamma_{\!\mathrm{gl}}$.  Coupled with
+$\mathrm{id}_R$, it is therefore an automorphism of the displayed
+source--target datum.  It acts as $-1$ on each of the two indicated
+glue lines and as the identity on $R$.  A natural map $m$ consequently
+satisfies $m=(-1)_Q\circ m=-m$.  Since $2$ is invertible in $\F_3$,
+$m=0$.
 \end{proof}
 
 \begin{theorem}[weld anti-isometry]
@@ -410,30 +431,21 @@ The module identifications of $A_f$ and $A_c$ displayed in the
 statement, the two discriminant-form value multisets refuting the
 isometry alternative, and
 $\Gamma_{\!\mathrm{gl}}\cong\Z[\zeta_3]/(3)$ with $w$ acting as
-$\zeta_3$ are exact certified identities \certref{II-WELD-8}; the
-gluing formalism is classical \cite{nikulin1979}, and the adversarial
-re-implementation ($216$ checks, blind, from a fresh rebuild)
-includes a cross-check in the style of A'Campo's computation of
-Coxeter spectra for trees \cite{acampo1976}.
+$\zeta_3$ are exact certified identities \certref{II-WELD-8}.  An
+independent reconstruction yields the same discriminant groups, glue
+graph, and quotient discriminant form.
 \end{proof}
 
-\begin{remark}[nothing more comes from the glue]
+\begin{remark}[scope of the glue obstruction]
 \label{rem:weld-quadratic}
-Lemma~\ref{lem:weld-minusI} closes every natural \emph{linear}
-extraction from the glue.  The natural quadratic escalation was
-examined under criteria fixed in advance and fails as well: the
-lift-ambiguity torsor \emph{is} the target line, and $-\mathrm{id}$
-flips the residue, so the linear obstruction is conserved one level
-down (the admissible outcome space collapses to $\{0,+1\}$); all
-quadratic invariants $(\beta_f,\beta_c,q_f,q_c)=0$ are recorded as
-consistency data \certref{II-WELD-8}.  A subsequently proposed
-duality-bit route is the $-\mathrm{id}$ obstruction in a third
-disguise, with a two-branch impossibility recorded in the
-certificates.  Nothing more will be extracted at the weld, linearly
-or quadratically; the construction conventions (the
-$E_6^{(1)}$-plus-pendant node order and the fixed reflection
-ordering) are pinned in the certificates, on which every identity
-above is re-runnable.
+Lemma~\ref{lem:weld-minusI} concerns only natural linear maps from the
+specified colour-residue line $R$ to the two canonical glue lines.  It
+does not rule out arbitrary endomorphisms of those lines, nor does it
+assert a general no-go theorem for invariants of the glue.  The
+particular quadratic continuation examined for this comparison fails
+to define its proposed scalar; it is not used by the anti-isometry
+theorem or any later result.  The $E_6^{(1)}$-plus-pendant node order
+and the reflection ordering are fixed in the certificate data.
 \end{remark}
 
 \subsection{The diagram from group data: a McKay construction}
@@ -442,17 +454,16 @@ above is re-runnable.
 The final result constructs the \emph{diagram} of $T$ from finite
 group data alone, stated as pure group theory (in the companion paper
 \cite{companionI} the same data arise as point-stabiliser structure,
-but nothing of that reading is used here).  This subsection is
-self-contained and, by its own scope guards
-(Remark~\ref{rem:weld-mckay-scope}(3)), deliberately disconnected
-from the free-layer arithmetic: nothing later depends on it, and a
-reader tracking only the main chain may skip to
+but nothing of that reading is used here).  No later argument uses this
+subsection, and it makes no identification with the free-layer
+arithmetic (Remark~\ref{rem:weld-mckay-scope}(3)); a reader tracking
+only the main chain may therefore skip to
 Section~\ref{sec:nomap}.  Let $2\cdot G=\SL(2,7)$,
 and let $N\cong 2.S_4^{-}$ be a binary octahedral subgroup of order
 $48$ \certref{S-WEAK-2}.  ($\SL(2,7)$ has two conjugacy classes of
-such subgroups, interchanged by its outer automorphism; every
-computation below was run for both classes with bitwise-identical
-outputs.)  Let $H=\SL_2(\F_3)\le N$ be its even half, of index $2$.
+such subgroups, interchanged by its outer automorphism; they yield the
+same character-theoretic data used below.)  Let $H=\SL_2(\F_3)\le N$
+be its even half, of index $2$.
 The irreducible characters of $H$ are three linear characters
 $1,\chi,\bar\chi$, three two-dimensional representations $V_2$,
 $V_2'=V_2\otimes\chi$, $V_2''=V_2\otimes\bar\chi$, and one
@@ -468,8 +479,10 @@ With $H=\SL_2(\F_3)\subset 2\cdot G=\SL(2,7)$ and $V_2$ as above:
 \item[(a)] The McKay graph on $\Irr(H)$ with rule
 $a_{ij}=\langle\rho_i\otimes V_2,\rho_j\rangle$ is symmetric with
 entries in $\{0,1\}$ and is isomorphic to $E_6^{(1)}$
-\cite{mckay1980}, with hub the unique degree-$3$ node $\rho_3$ and
-GCM null-vector $(1,1,1,2,2,2,3)$ --- the dimension vector.
+--- the binary-tetrahedral case of McKay's correspondence
+\cite{mckay1980}.  The displayed adjacency, its hub, and GCM
+null-vector $(1,1,1,2,2,2,3)$ are computed directly from the character
+table; the latter is the dimension vector.
 \item[(b)] (Restriction dichotomy.)  Among the ten nontrivial
 irreducibles of $\SL(2,7)$, exactly the two colour triplets --- the
 pair $\mathbf 3,\bar{\mathbf 3}$ with character value $+3$ at $-I$ ---
@@ -500,12 +513,37 @@ six pinned homomorphisms admits \emph{exactly one} equivariant
 bijection from $V_4\setminus\{1\}$ to the set of arms; and
 $\mathrm{flip}\circ\mathrm{tw}\circ\mathrm{flip}=\mathrm{tw}^{-1}$.
 \end{enumerate}
-These are finite character-theoretic verifications
-\certref{II-WELD-7}: character tables computed by Dixon's method
-modulo $13$ and $337$ and lifted to exact values in
-$\Z[\zeta_{168}]$, both subgroup classes bitwise identical through the
-entire pipeline, and the automorphism group of the eight-node graph
-of order exactly $6$ (blind re-implementation, $97$ checks).
+\begin{proof}
+For (a), the McKay multiplicities are character inner products.  Since
+$V_2\cong V_2^*$, the adjacency is symmetric; the exact character table
+gives its $0$--$1$ entries, the affine-$E_6$ graph, and the null-vector
+equal to the character-degree vector.  The same table identifies its
+degree-three hub with $\rho_3$.
+
+For (b), a restriction is irreducible exactly when its character has
+norm one on $H$.  Evaluating these norms for the nontrivial irreducibles
+of $\SL(2,7)$ leaves precisely the two degree-three characters, and
+their restricted rows are both the row of $\rho_3$.  Their value $+3$
+at $-I$ also shows that neither is faithful; as these are the only
+degree-three irreducibles in the exact degree list, no faithful
+three-dimensional irreducible remains.
+
+For (c), the decomposition vector of either restricted triplet is the
+indicator of $\rho_3$.  Thus adjoining its common external node gives a
+pendant at the hub; direct graph comparison gives $T$ and the six
+isomorphisms.  In (d), simultaneous tensor twist by a linear character
+preserves the inner products defining the McKay graph.  The two
+nontrivial twists give inverse arm $3$-cycles, while the displayed
+class-power maps give their reflection; the resulting group is the full
+automorphism group and its orbit folding is $P$.  Finally, (e) is the
+corresponding quotient-action calculation for $\bar N\cong S_4$: its
+kernel on the three nonidentity elements of $V_4$ is $V_4$, and the
+induced faithful quotient is $S_3$.
+
+All finite character, restriction, graph, and quotient-action
+identities used here are exact certified computations, independently
+reconstructed for both subgroup classes \certref{II-WELD-7}.
+\end{proof}
 \end{theorem}
 
 \begin{remark}[corrections and scope guards]
@@ -516,9 +554,8 @@ $V_2\otimes\chi^{\pm1}$ ($\mathrm{FS}=0$, mutually dual) give a
 non-symmetric adjacency whose support is a directed $6$-cycle, not
 $E_6^{(1)}$ (indeed
 $a_{W,\mathrm{triv}}=\langle W,W^{*}\rangle=1$ iff $W$ is self-dual).
-Canonicity survives by the $\mathrm{FS}=-1$ uniqueness of $V_2$ --- a
-choice-free selection, recorded as a correction to the original
-statement, not a reading of it.
+The $\mathrm{FS}=-1$ uniqueness of $V_2$ supplies the required
+canonical selection; the twisted doublets do not.
 (2)~One natural extension --- a derivation of the $S_4/V_4$-action on
 a three-element set attached to the conductor plane of
 Theorem~\ref{thm:deck-conductor}(vi) --- is blocked, with the missing

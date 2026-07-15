@@ -219,7 +219,22 @@ check("X*E matches the F1-certified 29-digit Reg(L) "
       f"(diff = {mp.nstr(diffF1, 3)} < 1e-28)", diffF1 < mp.mpf(10)**(-28))
 
 # ---------- Reg_S(M_L): the S-unit lattice over S = {P_3, v_1..v_4} ----------
-# pi = lambda - 1 generates P_3 (step 1); N(P_3) = 9 => log||pi||_P3 = -2*L3.
+# Compute the local datum in this route rather than inheriting the coefficient
+# from the tower narrative: pi = lambda - 1 generates the unique P_3 above 3.
+P3s = pari.idealprimedec(MLb, 3)
+P3 = P3s[0] if len(P3s) == 1 else None
+pi_elt = lam - 1
+if P3 is None:
+    eP3 = fP3 = nP3 = vP3pi = None
+else:
+    eP3, fP3 = int(P3[2]), int(P3[3])
+    nP3 = int(pari.idealnorm(MLb, P3))
+    vP3pi = int(pari.idealval(MLb, pi_elt, P3))
+local_P3_data = (len(P3s) == 1 and eP3 == 4 and fP3 == 2 and
+                 nP3 == 3**fP3 and vP3pi == 1)
+check("P3 local data computed: unique prime, e=4, f=2, N(P3)=9, v_P3(lambda-1)=1",
+      local_P3_data)
+# Thus log||pi||_P3 = -v_P3(pi) log N(P3) = -f(P3|3) log 3.
 # u-rows: derived EXACTLY from the words:  (rows of lam,w,opl) = Mwords * (u-rows)
 Minv = Mwords.inv()
 Urows = Minv * Mk          # 3 x 4 exact u_i log-vectors in X, E
@@ -233,25 +248,25 @@ for i in range(3):
     Sfull[i, 4] = 0                     # units: v_P3 = 0
 for j in range(4):
     Sfull[3, j] = pi_inf[j]
-Sfull[3, 4] = -2*L3                     # log||pi||_P3 = -v*log N(P_3) = -2 log3
+Sfull[3, 4] = -fP3*L3                    # local computation above gives f(P_3|3)=2
 detsS = []
 for drop in range(5):
     cols = [c for c in range(5) if c != drop]
     detsS.append(expand(Sfull[:, cols].det()))
-target = 2*L3*X**2*E
+target = fP3*L3*X**2*E
 check("REG_S(M_L) SYMBOLIC: all five 4x4 minors = +- 2*log3*X^2*E "
       "IDENTICALLY in the free symbols p1,p2,p3 (the pi-row infinite logs "
       "drop out; only v_P3(pi)*log N(P3) = 2 log 3 survives)",
-      all(simplify(d - target) == 0 or simplify(d + target) == 0
-          for d in detsS))
+      local_P3_data and target == 2*L3*X**2*E and
+      all(simplify(d - target) == 0 or simplify(d + target) == 0 for d in detsS))
 check("c = 2 PINNED BY THE LATTICE-INDEX CHAIN: Reg_S/Reg = log N(P3) "
       "= f(P3|3)*log3 with f = 2 (residue degree; N(P3) = 9). "
       "INTERPRETATION CLAUSE: c's only prime factor 2 = f(P3|3), a named "
       "classical source; NOT [H:G0] = 2 (no lattice-index chain connects "
-      "them; integer equality alone inadmissible)", True)
+      "them; integer equality alone inadmissible)",
+      local_P3_data and vP3pi * fP3 == 2 and nP3 == 3**fP3)
 # numeric confirmation of the pi row and the full 4x4 (drop P_3 column):
 with mp.workdps(120):
-    pi_elt = lam - 1
     pls = pls100
     pirow = [2*mp.log(abs(ev(pi_elt, r, 100))) for r in pls]
     s_pi = sum(pirow)

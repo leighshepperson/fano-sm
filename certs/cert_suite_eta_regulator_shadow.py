@@ -28,8 +28,9 @@ lambda^2 (one root of f; sign orbit absorbed by mu_6); Reg(L) =
 log(lambda)log(eps); Reg(M_L) = (log lambda)^2 log(eps); Reg_S(M_L) =
 2 log3 (log lambda)^2 log(eps) with the constant 2 = f(P_3|3) pinned as
 local Galois data and proven independent of the S-unit index (the
-amputated same-number unit stays dead on independent grounds); Brauer
-factorization Euler-exact at all p < 200; bonus exact identity
+amputated same-number unit stays dead on independent grounds); the global
+Brauer factorization follows from the ray-class identity and Artin
+formalism, with concrete Euler factors exact at all p < 200; bonus exact identity
 N_{M_L/F}(eps_S)^2 = 27 eps.
 
 [the flavour-shadow suite — NUMEROLOGICAL, terminal]

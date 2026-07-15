@@ -9,12 +9,14 @@ Thm 3.3, Frobenius acting as a primitive cube root F, F^2 + F + I = 0), and
 p_3 = (1 - zeta_3) the UNIQUE prime of Z[zeta_3] above 3 (the ramified
 prime; no choice is made).  The composite
 
-  Phi : H^3(C; St_Z)
+  Phi_vartheta : H^3(C; St_Z)
         --(1)--> H^3(Singer block) = H^3(C_3; M)          [summand projection]
-        --(2)--> H^3(C_3; M/p_3 M)                         [reduction mod p_3]
-        --(3)--> H^3(C_3; U(1))  ~=  H^4(C_3; Z)           [3-torsion inclusion
-                                                            Z/3=(1/3)Z/Z c Q/Z,
-                                                            computed as the
+        --(2)--> H^3(C_3; L),  L = M/p_3 M                 [canonical quotient]
+        --(3)--> H^3(C_3; U(1))  ~=  H^4(C_3; Z)           [after choosing a
+                                                            primitive character
+                                                            vartheta: L -> mu_3
+                                                            subset U(1),
+                                                            computed by the
                                                             integral Bockstein]
 
 lands in H^3(B Gal; U(1)) ~= Z/3, the standard group-cohomology
@@ -22,7 +24,7 @@ classification of (2+1)d bosonic SPT phases for a Z/3 symmetry,
 equivalently of 't Hooft anomalies of a (1+1)d Z/3 symmetry
 (Chen-Gu-Liu-Wen group-cohomology classification).
 
-NATURALITY of each arrow — no hand-picked isomorphism of abstract Z/3's:
+NATURALITY of the first two arrows, and the one declared orientation:
   (1) is projection onto a direct summand of the cochain complex; the
       splitting is a THEOREM (Thm 3.3, isolation of the Singer object) and
       cert_anomaly_localisation verifies d^2, d^3 are block diagonal and that the
@@ -31,10 +33,14 @@ NATURALITY of each arrow — no hand-picked isomorphism of abstract Z/3's:
       prime above 3).  It is a map of C_3-modules BECAUSE zeta_3 = 1 mod p_3:
       the Galois action becomes trivial on the residue line.  The commuting
       square (coefficient functoriality) is verified as an exact matrix
-      identity on the bar cochain complexes in every relevant degree.
-  (3) is induced by the inclusion of the 3-torsion subgroup
-      Z/3 = (1/3)Z/Z c Q/Z c U(1) (again unique — THE 3-torsion subgroup).
-      Injectivity on H^3 follows from the long exact sequence of
+      identity on the bar cochain complexes in every relevant degree.  The
+      coordinate row used below represents this quotient map; it is not an
+      additional generator choice.
+  (3) uses either primitive character vartheta: L -> mu_3 subset U(1).
+      Its two choices differ by complex conjugation, hence by the sole
+      inversion in Phi_vartheta.  After that specified character identifies
+      mu_3 with an additive Z/3 coordinate, injectivity on H^3 follows from
+      the long exact sequence of
       0 -> Z/3 -> Q/Z -3-> Q/Z -> 0 because H^2(C_3;Q/Z) ~= H^3(C_3;Z) = 0
       (computed below); concretely the U(1) class is computed integrally as
       the Bockstein beta: H^3(C_3;Z/3) -> H^4(C_3;Z) of
@@ -42,17 +48,19 @@ NATURALITY of each arrow — no hand-picked isomorphism of abstract Z/3's:
       H^3(-;U(1)) ~= H^4(-;Z) (R coefficients are cohomologically trivial
       for a finite group).
 
-RESULT: Phi is an isomorphism onto H^3(BGal;U(1)) ~= Z/3 — the generator of
-the paper's H^3(C;St_Z) = Z/3 maps to a GENERATOR (verified: nonzero
-Bockstein image hitting the order-3 invariant factor of the H^4(C_3;Z)
-presentation).  Verified ambiguity accounting:
-  * the only non-canonical ingredient is a generator of the residue LINE
-    M/p_3M (equivalently a Z[zeta_3]-generator of M up to units); units map
-    onto F_3^x = {+-1}, so Phi is canonical UP TO INVERSION — exactly the
-    inversion the paper already declares for the colour identification
-    (Cor 5.5 "canonical up to the inversion exchanged by duality";
-    Prop 3.5: duality acts as -1 on the colour Z/3).  Nontriviality (and
-    the subgroup generated) is canonical outright.
+RESULT: for either primitive character, Phi_vartheta is an isomorphism onto
+H^3(BGal;U(1)) ~= Z/3 — the generator of the paper's H^3(C;St_Z) = Z/3
+maps to a GENERATOR (verified: nonzero Bockstein image hitting the order-3
+invariant factor of the H^4(C_3;Z) presentation).  Verified ambiguity
+accounting:
+  * arrows (1) and (2) are canonical.  In particular, the reduction is the
+    quotient at the unique ramified prime p_3; choosing coordinates for its
+    one-dimensional residue space does not alter the quotient map.
+  * the only non-canonical ingredient is the primitive character
+    vartheta: L -> mu_3 subset U(1).  Its two choices differ by complex
+    conjugation and act by -1 on H^3, so Phi_vartheta is canonical up to
+    exactly one inversion.
+    Nontriviality (and the subgroup generated) is canonical outright.
   * transporting the target from B Gal to B mu_3 along the tautological
     character Gal -> mu_3(Z[zeta_3]), Frob |-> zeta_3 (vs the conjugate
     embedding Frob |-> zeta_3^2) changes the identification by the group
@@ -60,7 +68,7 @@ presentation).  Verified ambiguity accounting:
     on H^3(BZ/3;U(1)) ~= H^4(BZ/3;Z) (u |-> -u so u^2 |-> u^2) — verified
     computationally below.  So the induced map into the mu_3 = Z(SU(3))
     anomaly group does not depend on which of the two canonical embeddings
-    is used; the mu_3 reading inherits ONLY the +-1 ambiguity above.
+    is used; the mu_3 reading has no ambiguity beyond the chosen vartheta.
 
 RECORDED NEGATIVE (candidate (iii) of the registration): the restriction
 H^4(BSU(3);Z) -> H^4(B mu_3;Z) along the central inclusion is the ZERO map:
@@ -221,7 +229,7 @@ def run():
     # ---- arrow (2): reduction mod p_3 = (1 - zeta_3) ----
     Uq, Sq, _Vq = snf_with_transforms(F - sp.eye(2))
     checks["SNF_F_minus_I_1_3"] = ([int(Sq[i, i]) for i in range(2)] == [1, 3])
-    qvec = Uq[1, :]  # Z^2 ->> Z/3 = M/p_3M (basis of the residue line)
+    qvec = Uq[1, :]  # coordinates for the canonical quotient M -> M/p_3M
     checks["q_kills_image"] = all(
         int(x) % 3 == 0 for x in qvec * (F - sp.eye(2)))
     checks["q_equivariant_action_trivial_mod_p3"] = all(

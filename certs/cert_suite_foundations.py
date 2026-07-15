@@ -2,7 +2,7 @@
 """Run the certificate suite, print a summary, and (on full runs) regenerate
 the paper's claim-index table.
 
-Vendored copy (fano-sm/certs/converged/): all outputs stay inside this
+Vendored copy (fano-papers/certs/converged/): all outputs stay inside this
 directory — paper/generated/claim_index.tex and data/verify_results*.json are
 written under certs/converged/.
 

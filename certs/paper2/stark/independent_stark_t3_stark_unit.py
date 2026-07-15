@@ -16,6 +16,7 @@ Claims under test (all treated as suspect):
 """
 import cypari2
 import mpmath as mp
+import sys
 from sympy import Matrix, ZZ
 from sympy.matrices.normalforms import hermite_normal_form
 
@@ -25,8 +26,10 @@ PREC = 130
 pari.default("realprecision", PREC)
 mp.mp.dps = PREC
 
-PASS, FAIL = [], []
+PASS, FAIL, RESULTS = [], [], {}
 def check(name, ok, detail=""):
+    ok = bool(ok)
+    RESULTS[name] = ok
     tag = "[PASS]" if ok else "[FAIL]"
     (PASS if ok else FAIL).append(name)
     print(f"{tag} {name}" + (f"  -- {detail}" if detail else ""))
@@ -35,6 +38,8 @@ def check(name, ok, detail=""):
 pari('g = y^8 + 36*y^6 + 270*y^4 + 4131*y^2 + 729')
 pari('M = bnfinit(g, 1)')
 check("bnfcertify_M", int(pari('bnfcertify(M)')) == 1)
+check("eps_minpoly_monic_irreducible_degree_8",
+      int(pari('polisirreducible(g)')) == 1 and int(pari('poldegree(g)')) == 8)
 check("h(M_L)=1", str(pari('M.cyc')) == "[]")
 check("mu(M_L)=6", int(pari('M.tu[1]')) == 6)
 pari('eps = Mod(y, g)')
@@ -42,15 +47,19 @@ pari('P3 = idealprimedec(M, 3)[1]')
 check("(eps)=P3^3", int(pari('nfeltval(M, eps, P3)')) == 3 and int(pari('nfeltnorm(M, eps)')) == 729,
       f"v_P3(eps)={pari('nfeltval(M, eps, P3)')}, N(eps)={pari('nfeltnorm(M, eps)')} = 3^6")
 # norm 3^6 = N(the glue suite)^3 and v=3 => ideal is exactly the glue suite^3 (no room for other primes)
-check("eps_generates_K3_over_K", True,
-      "[Q(eps):Q]=8 (g irreducible, script 1) => K(eps) = M_L")
 
 # ---------------------------------------------------------------- Galois C4
 pari('s7 = nfroots(M, x^2 + 7)[1]')
 pari('gc = nfgaloisconj(M)')
+check("s7_is_sqrt_minus7_in_M", str(pari('s7^2 + 7 == 0')) == '1')
 fixers = [i for i in range(1, 9)
           if str(pari(f'nfgaloisapply(M, gc[{i}], s7) == s7')) == '1']
 check("Gal(M/K)_has_order_4", len(fixers) == 4, f"fixers of sqrt(-7): {fixers}")
+check("eps_generates_K3_over_K",
+      RESULTS["eps_minpoly_monic_irreducible_degree_8"]
+      and RESULTS["s7_is_sqrt_minus7_in_M"]
+      and RESULTS["Gal(M/K)_has_order_4"],
+      "[Q(eps):Q]=8, K=Q(sqrt(-7)) is contained in M_L, hence K(eps)=M_L")
 # orders; pick a generator sigma (order 4)
 sig = None
 for i in fixers:
@@ -72,7 +81,7 @@ check("sigma_order_4", str(pari('nfgaloisapply(M, sg, e3) == e0')) == '1')
 # exact relative norm
 pari('Nrel = e0 * e1 * e2 * e3')
 nrel = pari('lift(Nrel)')
-check("N_{M/K}(eps)=+-27_exact", str(nrel) in ("27", "-27"), f"N_rel = {nrel}")
+check("N_{M/K}(eps)=-27_exact", str(nrel) == "-27", f"N_rel = {nrel}")
 
 # ---------------------------------------------------------------- roots of f in M
 pari('lams = nfroots(M, x^4 - x^3 - 3*x^2 - x + 1)')
@@ -116,6 +125,9 @@ if part is not None:
           f"q = zeta6^k * prod lam_i^{part}")
     ztor = [k for k in range(6) if str(pari(f'qq == M.tu[2]^{k}')) == '1']
     print("   q = zeta6^%s * prod lam_i^%s  (exact)" % (ztor, part))
+else:
+    check("q_word_exact_up_to_mu6", False,
+          "no integral expression of q in the lambda-orbit lattice was found")
 
 # ---------------------------------------------------------------- embeddings
 # distinguished place w := first complex root of g
@@ -258,9 +270,24 @@ check("pinning_bound_beats_gap", pin_bound < gap / 100,
 
 # ---------------------------------------------------------------- the exact conclusion
 # L'(0,psi) = (1/2)[L'(0,psi)+L'(0,psibar)] = -(1/6)(t1 - t_sig2) = log lambda EXACTLY.
-check("EXACT_IDENTITY_CHAIN_COMPLETE", True,
+chain_prereqs = (
+    "bnfcertify_M", "eps_minpoly_monic_irreducible_degree_8",
+    "s7_is_sqrt_minus7_in_M", "Gal(M/K)_has_order_4",
+    "eps_generates_K3_over_K", "(eps)=P3^3",
+    "N_{M/K}(eps)=-27_exact", "sigma_order_4",
+    "q_word_exact_up_to_mu6", "lambda_orbit_abs_classification",
+    "q_abs_is_lambda^3", "sigma_q_abs_is_1",
+    "stark_relation_all_4_chars_>=40_digits", "chi_chibar_forks_both_work",
+    "t1_minus_tsig2_=_-6loglam_numeric", "tsig_eq_tsig3_numeric",
+    "sum_t_=_6log3_numeric", "unit_lattice_gap",
+    "pinning_bound_beats_gap",
+)
+check("EXACT_IDENTITY_CHAIN_COMPLETE",
+      all(RESULTS.get(name, False) for name in chain_prereqs),
       "Stark theorem (im. quad., proven) + pinning + exact words: L'(0,psi) = log lambda")
 
 print()
 print(f"checks: {len(PASS)} passed, {len(FAIL)} failed")
 print("ALL_CHECKS_PASSED" if not FAIL else "FAILURES: " + ", ".join(FAIL))
+if FAIL:
+    raise SystemExit(1)

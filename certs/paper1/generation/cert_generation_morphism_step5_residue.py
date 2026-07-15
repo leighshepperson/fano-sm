@@ -34,8 +34,10 @@ def main():
     h = Harness("cert_generation_morphism_step5_residue")
 
     # ---- (1) L0' trivial / no Witten leg -----------------------------------
-    h.check("L0'_trivial_and_no_mod2_leg_(pi4(SU(5))=0;_only_[SU(5)]^3)",
-            True)  # structural record; citation pin NOTES 0.3
+    print("  [INFO] Ambient SU(5) has no descent-congruence layer, and "
+          "pi_4(SU(5))=0 is the cited classical reason there is no Witten "
+          "leg.  These structural inputs are not proved by this finite "
+          "residue calculation.")
 
     # ---- (2) mod-5 shadow does not factor through anomalies ----------------
     h.check("5-ality(10)=2_and_5-ality(15)=2_equal",
@@ -94,7 +96,9 @@ def main():
     h.check("residue_minimal_completion_min_D_=_5", min(sols) == 5)
     h.check("residue_minimal_completion_unique_=_mirror_5bar",
             sols[min(sols)] == [(ANTIFUND,)])
-    h.check("matches_P1_division_of_labour_(C-R_mirror_at_D=5)", True)
+    print("  [INFO] The computed unique mod-3 completion is the mirror "
+          "5bar at D=5.  Its agreement with Paper I's C-R control is a "
+          "cross-certificate comparison, not an additional local check.")
 
     # FIXED WORDING record (verbatim, registered):
     print("  [record] 'in the ambient frame the program's proven residue "

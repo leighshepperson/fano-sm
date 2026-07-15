@@ -92,14 +92,16 @@ Mp = pari(Mstr)
 bp = pari("[" + ",".join(str(t) for t in tgt) + "]~")
 sol = pari.matinverseimage(Mp, bp)
 subfield_same = (len(sol) == 4)
-check("STRUCTURAL FINDING (recorded either way): eps_S^2 lies in the embedded "
-      f"Q(lambda) inside M_L: {'YES' if subfield_same else 'NO'} — decided by "
-      "exact linear solve", True)
-if subfield_same:
-    c = [pari(sol[i]) for i in range(4)]
-    e2_in_lam = sum(c[i]*lam**i for i in range(4))
-    check("exact: eps_S^2 = c0 + c1*lam + c2*lam^2 + c3*lam^3 with rational c_i "
-          f"(c = {[str(x) for x in c]})", e2_in_lam == e2)
+check("STRUCTURAL INPUT: eps_S^2 lies in the embedded Q(lambda) inside M_L "
+      "(required for the canonical Kummer descent; exact linear solve)",
+      subfield_same)
+if not subfield_same:
+    print("CHECKS_FAILED: the canonical Kummer descent requires eps_S^2 in Q(lambda)")
+    sys.exit(1)
+c = [pari(sol[i]) for i in range(4)]
+e2_in_lam = sum(c[i]*lam**i for i in range(4))
+check("exact: eps_S^2 = c0 + c1*lam + c2*lam^2 + c3*lam^3 with rational c_i "
+      f"(c = {[str(x) for x in c]})", e2_in_lam == e2)
 
 # ---------------- (1.2) the exact Kummer test in L ----------------
 # canonical element: eps_S^2 itself, written in the abstract L via the exact
@@ -148,9 +150,9 @@ print(f"   ==> DESCENT IDENTITY: eps_S^2 = -3 * beta^2 with beta = "
 
 # lift the identity into M_L and pin the sign: eps_S = s3 * beta_M (or its -1)
 beta_M = pari.Mod(pari.subst(pari.lift(beta), 'x', lam), g8) \
-    if subfield_same or True else None
-# NOTE: beta as element of L transports into M_L along lam only if the
-# embedded Q(lambda) is where eps_S^2 lives; otherwise use the raw quotient.
+    if subfield_same else None
+# The subfield check above is a fail-closed prerequisite: beta as an element
+# of L transports into M_L along lam precisely through the embedded Q(lambda).
 beta_raw = eps_S / s3          # the canonical square root in M_L
 check("in M_L: (eps_S/s3)^2 = -eps_S^2/3 (trivially) and minpoly(eps_S/s3) "
       "has degree 4: beta_raw generates a QUARTIC subfield",

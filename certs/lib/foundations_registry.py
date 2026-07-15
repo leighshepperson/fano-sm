@@ -108,7 +108,7 @@ CLAIMS = [
          fast=True,
          adversarial=("independent_lattice_deck_fresh",)),
     dict(claim="Cor. 5.5", slug="arithmetic-identity",
-         title="Arithmetic identity (Theorem A); Catalan pair (F8, F9)",
+         title="Arithmetic identity (Theorem A)",
          module="cert_dichotomy_arithmetic_identity", status="hand", fast=True,
          adversarial=("independent_gauge_galois_fresh",)),
     dict(claim="Lem. 6.1", slug="dark-branch",

@@ -9,13 +9,13 @@
 
 \subsubsection*{The global form and charge quantisation}
 
-Nothing about the \emph{destination} of
-\S\S\ref{sec:object}--\ref{sec:dichotomy} is new, and the paper does
-not present it as new: the group $\SUU$, its $\mu_6$ kernel, and the
-$(2,-3)$ charge-quantisation forcing are classical
+The \emph{destination} of
+\S\S\ref{sec:object}--\ref{sec:dichotomy} --- the group $\SUU$, its
+$\mu_6$ kernel, and the $(2,-3)$ charge-quantisation forcing --- is
+classical
 \cite{hucks1991,oraifeartaigh1986,baezhuerta2010,tong2017}, and
-Remark~\ref{rem:global-form-classical} records that the paper's
-content is the provenance, not the destination.  The question
+the contribution of this paper is the provenance of that form rather
+than the form itself (Remark~\ref{rem:global-form-classical}).  The question
 \emph{which} global form of the Standard-Model gauge group is realised
 in nature was posed sharply by Tong~\cite{tong2017}, who showed that
 the four quotients of $\SU(3)\times\SU(2)\times\UU(1)$ by subgroups of
@@ -26,7 +26,7 @@ operators is the general lesson of Aharony, Seiberg and
 Tachikawa~\cite{aharonyseibergtachikawa2013}; the modern language for
 such distinctions is that of one-form global
 symmetries~\cite{gaiottokapustinseibergwillett2015,hsinlamseiberg2019}.
-The in-principle discrete prediction of \S\ref{sec:predictions} is
+The conditional discrete consequence of \S\ref{sec:predictions} is
 exactly this classical observable, applied to the $\mu_6$ form the
 present construction selects; the paper adds no detection mechanism,
 only the provenance of the form to be detected.
@@ -88,12 +88,14 @@ both stated as hypotheses.
 
 \subsubsection*{Anomaly completeness and discrete anomaly matching}
 
-The forcing engine of the generation theorem is the imported classical
+The decisive constraint in the generation theorem is the imported classical
 integer anomaly layer --- the perturbative anomalies with Witten's
 $\SU(2)$ anomaly~\cite{witten1982} --- whose completeness for the
 $\mu_6$ global form on plain Spin structure is the bordism computation
 of Davighi, Gripaios and
-Lohitsiri~\cite{davighigripaioslohitsiri2020}, consumed as a citation.
+Lohitsiri~\cite[\S\,4.5, Eq.~(4.45)]{davighigripaioslohitsiri2020},
+with the source match and the local invariant-polynomial count made
+explicit in Proposition~\ref{prop:gen-integer-layer}.
 The twisted reading of \S\ref{sec:sixteenth} rests on the same stream
 \cite{wanwang2020,garciaetxebarriamontero2019}; the mod-$16$ forcing
 of the sixteenth slot is published material
@@ -136,14 +138,10 @@ problem~\ref{op:h3-4d}).
 
 \subsubsection*{The arithmetic identity}
 
-Theorem~A identifies the two central factors as Galois cohomology of
-the pair $(\F_8,\F_9)$ --- the unique pair of consecutive perfect
-powers by Mihailescu's theorem~\cite{mihailescu2004}, a uniqueness
-recorded beside the theorem (Remark~\ref{rem:arithmetic-usage})
-because nothing downstream consumes it.  We repeat the
-qualification: this is a structural identity, and no causal claim is
-made for the Catalan property.  The arithmetic that grows out of the
-free layer of the same cohomology --- an ideal lattice over a Salem
+Theorem~A identifies the two central factors as Galois cohomology
+attached to the pair $(\F_8,\F_9)$, with the colour and weak
+identifications stated at their respective strengths.  The arithmetic
+that grows out of the free layer of the same cohomology --- an ideal lattice over a Salem
 field, a ray class identity, and a Stark-unit identity --- is
 developed in the companion paper~\cite{companionII}, which is
 self-contained and carries its own related-work discussion.
@@ -217,29 +215,45 @@ place branch~B in the language of the hidden-sector literature.
 
 \begin{remark}[branch B in the language of hidden sectors]
 \label{rem:branchb-context}
-Branch~B maps onto known physics.  Condensation of a doublet scalar
-leaves trivial stabiliser, so all three weak bosons become massive ---
+Branch~B has a familiar conditional interpretation in hidden-sector
+model building; it does not itself supply a hidden-sector field
+content, dynamics, cosmology, or phenomenological prediction.  If a
+separately supplied colour-singlet scalar in $(\mathbf{1},\mathbf{2})$
+acquires a nonzero expectation value $v=(z_1,z_2)^{\mathsf T}$, then its
+stabiliser in $\SU(2)$ is trivial: for $r=\lVert v\rVert$, the matrix
+\[
+ r^{-1}\begin{pmatrix}\bar z_1&\bar z_2\\-z_2&z_1\end{pmatrix}\in\SU(2)
+ \quad\text{sends $v$ to}\quad (r,0)^{\mathsf T},
+\]
+and a matrix $\bigl(\begin{smallmatrix}a&b\\-\bar b&\bar a\end{smallmatrix}\bigr)$
+fixing $(r,0)^{\mathsf T}$ has $a=1$ and $b=0$.  Under the standard scalar kinetic term,
+the weak-boson mass form
+$(X,Y)\mapsto\operatorname{Re}\langle Xv,Yv\rangle$ on
+$\mathfrak{su}(2)$ has as kernel the Lie algebra of this stabiliser and
+is therefore nondegenerate, so all three weak bosons become massive ---
 in branch~A the hypercharge phase relaxes the constraint, leaving the
-electromagnetic $\UU(1)$.  Absent condensation, both factors confine,
-giving dark glueballs and dark hadrons
+electromagnetic $\UU(1)$.  In a separately specified asymptotically
+confining realisation without such a condensate, the non-Abelian
+factors can instead yield dark glueball and dark-hadron spectra
 \cite{strasslerzurek2007,boddyfengkaplinghattait2014,forestellmorrisseysigurdson2017}.
 The two scenarios are alternatives, continuously connectable in the
 Fradkin--Shenker sense for fundamental scalars
-\cite{fradkinshenker1979}.  Structurally the sector is identical to a
-twin-Higgs sector with the twin hypercharge ungauged --- the fraternal
+\cite{fradkinshenker1979}.  At the level of gauge factors the sector
+resembles a twin-Higgs model with the twin hypercharge ungauged --- the fraternal
 twin Higgs \cite{chackogohharnik2006,craigkatzstrasslersundrum2015,
 freytsisknapenrobinsontsai2016}, and the twin-quark scenario now
 called \emph{hadrosymmetric} (the name postdates the model)
 \cite{hadrosymmetric2025} --- with one difference of provenance: in
 those models the absence of the twin $\UU(1)$ is an input, whereas
 here it is one of the two readings of Theorem~B.  The standard
-cosmological handles apply: $\Delta N_{\mathrm{eff}}$ bounds on dark
-radiation \cite{planck2018params}, and self-interaction and
+cosmological handles would apply to a separately specified model:
+$\Delta N_{\mathrm{eff}}$ bounds on dark radiation
+\cite{planck2018params}, and self-interaction and
 structure-formation constraints on relics
 \cite{boddyfengkaplinghattait2014,forestellmorrisseysigurdson2017}.
-Both branches are internally consistent; the visible sector realises
-branch~A; this paper asserts nothing about the existence of a
-branch-B sector.
+Both branches are internally consistent; branch~A is the paper's
+Standard-Model-form reading, but this paper claims neither that nature
+selects it nor that a branch-B sector exists.
 \end{remark}
 
 \subsection{Open problems}
@@ -273,11 +287,15 @@ itself from the object.
 \item \textbf{The generation count.}
 \label{op:count}
 The generation theorem is silent, provably, on the number of
-generations (Remark~\ref{rem:gen-caps}(1)).  Any internal mechanism
-that counts generations would be new input; the companion paper's
-no-map theorem fixes the specification that any future flavour claim
-(continuous parameters included) must
-exhibit~\cite{companionII}.
+generations (Remark~\ref{rem:gen-caps}(1)).  A count requires an
+additional construction beyond the present generation theorem.
+Paper~II's no-map theorem identifies the missing target-independent
+multiplicity/index functor and excludes the known candidate; it does
+not purport to exhaust every discrete route~\cite{companionII}.
+Exploratory Paper~III~\cite{companionIII}
+preserves the frozen specification that any future flavour claim
+(continuous parameters included) must exhibit the requisite
+target-independent construction.
 
 \item \textbf{Four-dimensional matter forcing from the categorical
 anomaly.}
@@ -314,7 +332,7 @@ form at rank $1024$, which would extend the group-level computation of
 \S\ref{sec:colour} to the $\GL(5,2)$ ambient
 (Remark~\ref{rem:colour-mirror-history}); (iii)~a Mersenne-prime
 Singer isolation lemma for $C_{127}$, which would promote the
-$\PP^6(\F_2)$ mint row of \S\ref{sec:family} from computation to
+$\PP^6(\F_2)$ cohomology row of \S\ref{sec:family} from computation to
 proof (Remark~\ref{rem:family-pg62}).
 
 \item \textbf{Independent verification of the sixteenth slot.}
@@ -330,8 +348,9 @@ not derivation.
 
 \end{enumerate}
 
-Beyond these mathematical targets, the paper's contact with experiment
-is confined to the two handles recorded in \S\ref{sec:predictions}.
+Beyond these mathematical targets, the paper's conditional contact
+with experiment is confined to the two handles recorded in
+\S\ref{sec:predictions}.
 Everything else in this paper is mathematics: statements about one
 finite object, with their hypotheses stated and their verification
 recorded.

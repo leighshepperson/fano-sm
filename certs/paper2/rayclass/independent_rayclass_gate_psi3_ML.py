@@ -21,8 +21,10 @@ import sympy as sp
 from sympy import symbols, Poly, Rational, expand, resultant
 
 PASS = True
+CHECKS = {}
 def check(name, ok, extra=""):
     global PASS
+    CHECKS[name] = bool(ok)
     tag = "[PASS]" if ok else "[FAIL]"
     print(f"{tag} {name} {extra}")
     if not ok:
@@ -130,7 +132,16 @@ check("disc_same_square_class", sp.sqrt(sp.Rational(df, dp)).is_rational or sp.s
       f"disc(f)*disc(psi3) square? {sp.sqrt(df*dp).is_rational}")
 
 print("[INFO] split(psi3) = Q(x_1..x_4) = Q(h(l_1)..h(l_4)) = split(f) = M_L (exact, both containments from the two identities).")
-check("splitting_fields_equal", True)
+check("splitting_fields_equal", all(
+    CHECKS.get(name, False) for name in (
+        "psi3_irreducible",
+        "f_irreducible",
+        "resultant_degree_4",
+        "lambda_identity_forward",
+        "inverse_solvable",
+        "lambda_identity_inverse",
+        "ML_degree_8_D4",
+    )))
 
 print("CHECK2_ALL_PASSED" if PASS else "CHECK2_FAILED")
 sys.exit(0 if PASS else 1)

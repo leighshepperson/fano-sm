@@ -71,7 +71,13 @@ check("|z-| < 2 (unit-circle branch), z+ > 2 (real branch)",
 prod = expand((t**2 - z_plus*t + 1)*(t**2 - z_minus*t + 1))
 check("f = (t^2 - z+ t + 1)(t^2 - z- t + 1) over F0", simplify(prod - f.as_expr()) == 0)
 # hence w*wbar = 1 and w + wbar = z- = 1 - z+  (z = lam + 1/lam = z+)
-check("w*wbar = 1 and w+wbar = 1-z exact (coefficients of the z- factor)", True)
+unit_circle_factor = Poly(t**2 - z_minus*t + 1, t, extension=sqrt(21))
+wc = unit_circle_factor.all_coeffs()
+unit_circle_vieta = (
+    simplify(wc[2] / wc[0] - 1) == 0 and
+    simplify(-wc[1] / wc[0] - (1 - z_plus)) == 0)
+check("w*wbar = 1 and w+wbar = 1-z exact (Vieta for the z- factor)",
+      unit_circle_vieta)
 # |1+w|^2 = (1+w)(1+wbar) = 1 + (1-z) + 1 = 3 - z
 val_3mz = 3 - z_plus
 check("|1+w|^2 = 3 - z = (5-sqrt(21))/2 > 0",
@@ -228,8 +234,12 @@ check("x^2 - delta irreducible over M_L (delta not a square) => [K(E[3]):Q] = 16
 
 # Salem check: lambda's three "conjugate types" for the status board:
 # real pair (lambda, 1/lambda), unit-circle pair -- certified above via z-branches.
+salem_certificate = (
+    f.is_irreducible and coeffs == coeffs[::-1] and
+    0 < float(r0) < 1 < float(r1) and not r2.is_real and
+    unit_circle_vieta and float(z_minus**2 - 4) < 0)
 check("Salem certificate: reciprocal quartic, one root >1, one in (0,1), unit-circle pair",
-      True)
+      salem_certificate)
 
 n_pass = sum(1 for _, ok in CHECKS if ok)
 print(f"\n{n_pass}/{len(CHECKS)} checks passed")

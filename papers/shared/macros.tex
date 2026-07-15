@@ -1,11 +1,11 @@
 %% papers/shared/macros.tex
-%% Shared infrastructure for Papers I and II: theorem environments,
+%% Shared infrastructure for Papers I--III: theorem environments,
 %% graded-result environments, certificate references, sober headers.
 %% Input this file in the PREAMBLE of each paper's main.tex, before
 %% papers/shared/notation.tex.  Article-class compatible; requires only
 %% the standard AMS packages loaded below.
 %%
-%% Label conventions (both papers): \label keys are prefixed by kind and
+%% Label conventions (all papers): \label keys are prefixed by kind and
 %% paper-section slug — sec:, thm:, prop:, lem:, cor:, def:, eq:, rem:,
 %% tab:, fig:, app: (e.g. \label{thm:colour-mirror}, \label{eq:forcing}).
 %% The claim-index appendix of each paper must carry
@@ -14,6 +14,7 @@
 \RequirePackage{amsmath}
 \RequirePackage{amssymb}
 \RequirePackage{amsthm}
+\RequirePackage{array}
 
 %% ------------------------------------------------------------------
 %% Numbering: everything shares one counter, numbered within sections.
@@ -32,6 +33,7 @@
 \newtheorem{convention}[theorem]{Convention}
 \newtheorem{construction}[theorem]{Construction}
 \newtheorem{record}[theorem]{Record}
+\newtheorem{observation}[theorem]{Observation}
 
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -111,16 +113,16 @@
 }{\par\smallskip}
 
 %% ------------------------------------------------------------------
-%% Certificate references.  \certref{<published label>} cites a row of
-%% the machine-checked claim index (the appendix labelled
-%% app:claim-index), e.g. \certref{I-GAUGE-5}, \certref{II-STARK-3}.
+%% Certificate references.  \certref{<published label>} points directly to
+%% its row in the machine-checked claim index, e.g. \certref{I-GAUGE-5},
+%% \certref{II-STARK-3}.  Row destinations are emitted by certs/registry.py.
 %% Hyperlinked when hyperref is loaded; degrades gracefully otherwise.
 %% ------------------------------------------------------------------
 \makeatletter
-\newcommand{\certref}[1]{{\normalfont
+\DeclareRobustCommand{\certref}[1]{{\normalfont
   \@ifundefined{hyperref}%
     {[\texttt{#1}]}%
-    {[\hyperref[app:claim-index]{\texttt{#1}}]}}}
+    {[\hyperlink{claim:#1}{\texttt{#1}}]}}}
 \makeatother
 
 %% ------------------------------------------------------------------

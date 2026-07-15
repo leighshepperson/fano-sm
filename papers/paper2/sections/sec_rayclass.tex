@@ -4,7 +4,7 @@
 \section{The ray class identity}\label{sec:rayclass}
 
 This section identifies the Galois closure $M_L$ of the Salem field as
-a canonical object of class field theory.  The headline is
+a canonical object of class field theory.  The main assertion is
 Theorem~\ref{thm:rayclass}(iii):
 \[
   M_L \;=\; K_{(3)},
@@ -14,8 +14,9 @@ field $K=\Q(\sqrt{-7})$ --- the CM field of the Klein quartic $X(7)$,
 the genus-$3$ curve whose automorphism group $\PSL(2,7)$ attains the
 Hurwitz bound \cite{klein1879,elkies1999} --- where $3$ is the prime
 distinguished inside the free layer itself, as the discriminant prime
-of the Clifford centre (Theorem~\ref{thm:clifford}).  The identity is
-canonical: no choice enters its statement, and none enters its proof.
+of the Clifford centre (Theorem~\ref{thm:clifford}).  The identification
+is intrinsic to the field data: $K$ is the fixed field of the cyclic
+$C_4$, and its conductor is determined by ramification.
 The section also proves the Frobenius--Hecke identity, identifies the
 theta series of the ray class character as a weight-one newform, and
 proves the ramification fence used by every later section.  From here
@@ -49,26 +50,30 @@ counts --- re-verified from scratch in the certificate suite.
   $(1\mathrm A,2\mathrm A,3\mathrm A,4\mathrm A,7\mathrm A,7\mathrm B)$
   \cite{atlas1985,elkies1999}; the character field is $\Q(\alpha)=K$.
   Thus $K$ is the CM field of the Klein quartic.
-\item[(d)] $E=X_0(49)$ is the elliptic curve \texttt{49a1},
+\item[(d)] $E=X_0(49)$ is the elliptic curve with Cremona label
+  \texttt{49a1} (LMFDB label \texttt{49.a4}),
   \[
     y^2+xy=x^3-x^2-2x-1,
   \]
   of conductor $49$, with CM by the maximal order $\ringO K$ and
   $j(E)=-3375=(-15)^3$ \cite{lmfdb}.  We write
-  $a_p(E)=p+1-\#E(\F_p)$ for the curve trace; by Deuring's theorem
-  \cite{deuring1953},
-  $a_p(E)=\varphi(\mathfrak p)+\bar\varphi(\mathfrak p)$ at split
-  $p$, where $\varphi$ is the Gr\"o\ss encharakter of $E$.  The
+  $a_p(E)=p+1-\#E(\F_p)$ for the curve trace.  The CM trace formula
+  \cite[Ch.~II, \S\S9--10, esp.~Prop.~10.4 and Thm.~10.5]{silverman1994}
+  gives $a_p(E)=\varphi(\mathfrak p)+\bar\varphi(\mathfrak p)$ at
+  split good $p$, where $\varphi$ is the Gr\"o\ss encharakter of $E$.
+  Deuring's zeta-function work \cite{deuring1953} is the historical
+  provenance of this CM description.  The
   Gr\"o\ss encharakter of $E$ has conductor $(\sqrt{-7})$ --- it is
   distinct from the ray class character $\psi$ of conductor $(3)$
   introduced in Theorem~\ref{thm:rayclass} below, and the two must
   not be conflated.
-\item[(e)] The $S_4$-symmetric $\Q$-model of the Klein quartic is the
-  curve $C_7^0$ of Fit\'e--Lorenzo~Garc\'ia--Sutherland
+\item[(e)] The $\Q$-model of the Klein quartic used by
+  Fit\'e--Lorenzo~Garc\'ia--Sutherland is the curve $C_7^0$
   \cite{fitelorenzosutherland2018}, obtained from equation (1.22) of
   \cite{elkies1999}, with associated elliptic curve
-  $E_7^0:\ y^2=x^3-1715x+33614$, Cremona label \texttt{49a3} (the
-  label a named database import \cite{lmfdb}; same $a_p$, CM by
+  $E_7^0:\ y^2=x^3-1715x+33614$, Cremona label \texttt{49a3} (LMFDB
+  label \texttt{49.a2}; the labels are named database imports
+  \cite{lmfdb}; same $a_p$, CM by
   $\ringO K$).
 \item[(f)] $\Jac(X(7))$ is isogenous to $E^3$: over $\bar\Q$ for the
   standard model, and over $\Q$ for the model $C_7^0$
@@ -97,15 +102,14 @@ certificate suite, including a V\'elu-quotient certification of the CM
 \cite{elkies1999}, \S2.3, carries no field of definition; the clean
 over-$\Q$ statement is Prop.~3.1 of \cite{fitelorenzosutherland2018},
 for the model $C_7^0$ only.
-(b)~\emph{Erratum, recorded during verification.}
-$\Aut_\Q(C_7^0)=S_3$ (order $6$), not $S_4$: the $S_4$ of
-\cite{fitelorenzosutherland2018} exists only over $\Q(\sqrt{-7})$.
-(c)~A misprint in \cite{elkies1999}, eq.~(2.11) (``$x^2-x+7$''), was
-found and recorded; it is immaterial here (the displayed equation is
-not used).
+(b)~\emph{Automorphism field of definition.}
+$\Aut_\Q(C_7^0)=S_3$ (order $6$); the $S_4$ considered in
+\cite{fitelorenzosutherland2018} is defined over $\Q(\sqrt{-7})$.
+(c)~The typographical form of \cite{elkies1999}, eq.~(2.11), has no
+role here: that displayed equation is not used.
 (d)~The decomposition $\Jac X(7)\sim E^3$ enters as a named import and
-is not re-proved in this paper; the torsor analysis that consumes it
-is Proposition~\ref{prop:nomap-torsor}.
+is not re-proved in this paper; the noncanonical-splitting analysis
+that consumes it is Proposition~\ref{prop:nomap-torsor}.
 \end{remark}
 
 \subsection{The ray class identity}\label{sec:rayclass-theorem}
@@ -191,8 +195,8 @@ Klein-quartic CM field of Definition~\ref{def:klein-data}
     M_L \;=\; K_{(3)},
   \]
   \emph{the} ray class field of the Klein-quartic CM field
-  $\Q(\sqrt{-7})$ with conductor at the colour prime $(3)$ --- a
-  canonical identification.
+  $\Q(\sqrt{-7})$ with conductor at the distinguished prime $(3)$ --- an
+  intrinsic identification.
 \item[\textup{(iv)}] \textbf{Frobenius--Hecke identity.}  Let $\psi$
   be the conductor-$(3)$ quartic ray class character of $K$.  Then
   for all primes $p\nmid21$,
@@ -215,10 +219,12 @@ Klein-quartic CM field of Definition~\ref{def:klein-data}
   $\psi(\mathfrak a)=0$ when $\mathfrak a$ is not prime to $(3)$) is
   a weight-one CM \emph{newform} of level
   $63=3^2\cdot7=|d_K|\cdot\Nm(\cond\psi)$ with nebentypus
-  $\chi_{-7}$ at modulus $63$ ($=\det\rho$ for
+  $\chi_{-63}$, the modulus-$63$ character induced from the primitive
+  quadratic character $\chi_{-7}$ (so, for $p\nmid63$,
+  $\chi_{-63}(p)=\det\rho(\operatorname{Frob}_p)=\chi_{-7}(p)$ for
   $\rho=\mathrm{Ind}_K^\Q\psi$); its $q$-expansion, computed exactly
-  to $n=200$, matches the unique weight-one newform of level $63$ in
-  the LMFDB, label \texttt{63.1.d.a} \cite{lmfdb} --- a form with CM
+  to $n=200$, matches the LMFDB newform labeled
+  \texttt{63.1.d.a} \cite{lmfdb} --- a form with CM
   by $\Q(\sqrt{-3})$ \emph{and} $\Q(\sqrt{-7})$ and RM by
   $\Q(\sqrt{21})$: exactly the subfield triple of \textup{(i)}.
 \end{enumerate}
@@ -243,10 +249,12 @@ $(1+\sqrt{-3})/2$, of minimal polynomial $x^2-x+1$ and discriminant
 $-3$: the relative discriminant $\mathfrak d_{M_L/L}$ divides $(3)$,
 so $M_L$ is unramified outside $\{3,7\}$.
 
-Ramification exponents in $M_L$.  At $3$: $e$ is a multiple of
-$e(3,L/\Q)=4$; the inertia subgroup is cyclic (tame), and $D_4$ has
-no cyclic subgroup of order $8$, so $e=4$ and $I_3$ is the unique
-cyclic subgroup of order $4$, namely $C_4=\Gal(M_L/K)$.  Its fixed
+Ramification exponents in $M_L$.  Since
+$[M_L:\Q]=8$ is prime to both $3$ and $7$, the wild inertia image is
+trivial at either prime; the inertia subgroup is therefore cyclic.
+At $3$: $e$ is a multiple of $e(3,L/\Q)=4$, and $D_4$ has no cyclic
+subgroup of order $8$, so $e=4$ and $I_3$ is the unique cyclic subgroup
+of order $4$, namely $C_4=\Gal(M_L/K)$.  Its fixed
 field $K$ is then the maximal subextension unramified at $3$; since
 $-7$ is a non-residue mod $3$, the prime $3$ is inert in $K$, so
 $f(3)=2$, $g=1$, and the tame formula gives
@@ -255,7 +263,7 @@ $K/\Q$ ($d_K=-7$), and $7$ is unramified in $M_L/L$ (shown above)
 with $e(7,L/\Q)=2$, so $e(7,M_L/\Q)=2$ and
 $v_7(d_{M_L})=(2-1)\cdot4=4$.  Hence $d_{M_L}=3^6\cdot7^4=1750329$ by
 the tame local route.  The conductor--discriminant formula
-\cite{neukirch1999} gives the same value a second way: the four
+\cite[Chap.~VII, Thm.~11.9]{neukirch1999} gives the same value a second way: the four
 linear characters of $D_4$ have conductors $1,3,21,7$ (the trivial
 character and the quadratic characters of the three subfields of
 (i)), and the two-dimensional character $\rho=\mathrm{Ind}_K^\Q\psi$
@@ -272,15 +280,16 @@ $3$: the inertia group $I_3=C_4$ is all of $\Gal(M_L/K)$, so $M_L/K$
 is totally and tamely ramified at the unique (inert) prime $(3)$ of
 $K$; for a tamely ramified abelian extension the conductor exponent
 at a ramified prime is exactly $1$, so $\cond(M_L/K)=(3)$ exactly.
-By class field theory \cite{neukirch1999,cox2013}, with $h(K)=1$ and
+By the ray-class exact sequence (there is no real component here)
+\cite[Ch.~V, Thm.~1.5]{milne2020}, with $h(K)=1$ and
 $\ringO K^\times=\{\pm1\}$,
 $\Cl_{(3)}(K)\cong\bigl(\ringO K/3\bigr)^\times/\{\pm1\}
 \cong\F_9^\times/\{\pm1\}\cong C_4$.  Now $M_L/K$ is abelian with
 conductor dividing $(3)$, so $M_L\subseteq K_{(3)}$; and
 $[K_{(3)}:K]=|\Cl_{(3)}(K)|=4=[M_L:K]$, whence $M_L=K_{(3)}$.  The
-identification is canonical: $K$ is minted from $f$ as the fixed
-field of the $C_4$ (part (i)), the conductor is forced by tame
-ramification, and no auxiliary choice enters.
+identification is intrinsic: $K$ is recovered from $f$ as the fixed
+field of the $C_4$ (part (i)), and the conductor is fixed by tame
+ramification.
 
 \emph{(iv)}  Let
 $\pi_{\mathrm{perm}}=\mathrm{Ind}_{\langle s\rangle}^{D_4}\mathbf 1$
@@ -305,24 +314,22 @@ formalism;
 the certificate additionally verifies it numerically at all $1227$
 primes $p<10^4$, $p\neq3,7$ \certref{II-RAYCLASS-2}.
 
-\emph{(v)}  By Hecke's theorem \cite{hecke1926} (see also
-\cite{serre1977}; the general correspondence between weight-one
-newforms and odd two-dimensional Artin representations is
-Deligne--Serre \cite{deligneserre1974}), the theta series
-\eqref{eq:theta} of a ray class character $\psi$ of the imaginary
-quadratic field $K$ with conductor $\mathfrak f$ is a weight-one
-modular form of level $|d_K|\cdot\Nm\mathfrak f=7\cdot9=63$ and
-nebentypus $\chi_{-7}$ at modulus $63$, which is $\det\rho$.
-Cuspidality: with $\sigma$ the nontrivial automorphism of $K$,
-$\psi\circ\sigma=\psi^3=\bar\psi\neq\psi$ (as $\psi$ has order $4$),
-so $\rho$ is irreducible and $\theta_\psi$ is a cusp form; since
-$\psi$ is primitive of conductor $(3)$, the Artin conductor of $\rho$
-is exactly $63$ and $\theta_\psi$ is a newform of that level.  The
+\emph{(v)}  The dihedral theta theorem for finite ray-class characters
+\cite[Thm.~4.8.2]{miyake2006} applies to $\psi$: it gives the theta
+series \eqref{eq:theta} as a weight-one cuspidal newform of level
+$|d_K|\cdot\Nm\mathfrak f=7\cdot9=63$ and nebentypus
+$\chi_{-63}$, the modulus-$63$ extension of $\chi_{-7}$.  At primes
+$p\nmid63$ this agrees with $\det\rho(\operatorname{Frob}_p)$.  Its cuspidality
+hypothesis is transparent here: with $\sigma$ the nontrivial
+automorphism of $K$, $\psi\circ\sigma=\psi^3=\bar\psi\neq\psi$
+(as $\psi$ has order $4$), so $\rho$ is irreducible.  The
+form-to-representation direction and the conductor statement are
+also those of Deligne--Serre \cite[Thms.~4.1 and~4.6]{deligneserre1974};
+since $\psi$ is primitive of conductor $(3)$, the Artin conductor of
+$\rho$ is exactly $63$.  The
 certificate computes the $q$-expansion exactly to $n=200$ from the
 ideal count of $K$ and matches it coefficient-for-coefficient to the
-unique weight-one newform of level $63$ in the LMFDB, label
-\texttt{63.1.d.a} \cite{lmfdb} (uniqueness of the weight-one newform
-at that level is a named database import, not re-derived here); that
+LMFDB newform labeled \texttt{63.1.d.a} \cite{lmfdb}; that
 form's self-twists are CM by $\Q(\sqrt{-3})$ and $\Q(\sqrt{-7})$ and
 RM by $\Q(\sqrt{21})$, matching the quadratic triple of (i).
 \end{proof}
@@ -332,36 +339,27 @@ Section~\ref{sec:lattice} and on the named classical imports
 (Dedekind's criterion, the conductor--discriminant formula, class
 field theory, Hecke's dihedral theorem).  Its computational
 constituents are re-runnable \certref{II-RAYCLASS-2}: the primary
-suite ($102$ checks), and an independent adversarial
-re-implementation run blind ($104$ checks) --- a second,
-Eisenstein-polynomial model of $L$, a resolvent-free computation of
+suite and an independently implemented adversarial check provide a
+second Eisenstein-polynomial model of $L$, a resolvent-free computation of
 the Galois group, the fixed field of the $C_4$ by two routes,
 $d_{M_L}$ by three routes, and the confirmation
 $\psi^2=\chi_{-3}\circ\Nm_{K/\Q}$ (stated at the level of ideal
 characters of $K$: $\chi_{-3}$ itself is a Dirichlet character of
 $\Q$ and enters composed with the norm).
 
-\begin{remark}[organized, not explained]\label{rem:organized}
-Three clauses cap what Theorem~\ref{thm:rayclass} may be taken to
-assert.  (a)~The discriminant $\disc f=-3^3\cdot7^2$ is
-\emph{organized}, not \emph{explained}, by the pair
-$(\cond\psi=(3),\,d_K=-7)$: reading the identity as an explanation of
-the discriminant would be circular, and no such reading is asserted;
-the mechanism-level account of the pair $\{3,7\}$ is the Clifford
-construction (Theorem~\ref{thm:clifford}).  (b)~Beyond the theorem,
-no further identification is asserted.  Two strengthenings were
-recorded, when the theorem was proved, as the natural follow-ups: a
-comparison of $\theta_\psi$ at level $63$ with the level-$49$ CM form
-attached to $E$, and the location of $K_{(3)}$ inside the mod-$3$
-division structure of $\Jac X(7)$.  The second is carried out in
-Section~\ref{sec:gate}; the first remains open, and nothing in this
-paper relies on it.  (c)~Two recording errors were found and fixed
-during verification: the newform's character-orbit label was first
-mis-recorded as \texttt{63.1.b.a} (correct: \texttt{63.1.d.a}; the
-database label is an optional anchor), and a display slip in one
-working statement (a $\zeta_{M_L}$-versus-$\zeta_L$ factorisation)
-affected no proof.  Both corrections are recorded in the certificate
-suite.
+\begin{remark}[scope and logical direction]\label{rem:organized}
+Three qualifications delimit the interpretation of
+Theorem~\ref{thm:rayclass}.  (a)~The identity relating
+$\disc f=-3^3\cdot7^2$ to the pair $(\cond\psi=(3),\,d_K=-7)$ is a
+structural organization of the arithmetic data, not a derivation of
+the discriminant.  The proof uses no converse implication.  The
+mechanism-level account of the pair $\{3,7\}$ is instead supplied by
+the Clifford construction (Theorem~\ref{thm:clifford}).
+(b)~No identification beyond the theorem is used.  Two natural
+comparisons remain: that of $\theta_\psi$ at level $63$ with the
+level-$49$ CM form attached to $E$, and that of $K_{(3)}$ with the
+mod-$3$ division structure of $\Jac X(7)$.  The latter is established
+in Section~\ref{sec:gate}; the former is not needed here.
 \end{remark}
 
 \subsection{The canonical tower}\label{sec:rayclass-tower}
@@ -380,26 +378,25 @@ canonical tower is
   \;\subset\;M_L=K_{(3)},
 \]
 with $[M_L:\Q]=8$ and $\Gal(M_L/\Q)\cong D_4$; $M_L$ contains
-$\Q(\sqrt{-3})$ and $K$, which are certified \emph{not} to be
-subfields of $L$.  Further, $K(E[3])=M_L(\sqrt\delta)$ with
-$\delta=\psi_2^2(x_0)$, where $\psi_2$ denotes the $2$-division
-polynomial of the conductor-$49$ CM curve $E$ of
-Definition~\ref{def:klein-data} and $\psi_2^2$, its square, is the
-standard division-polynomial notation for the cubic in $x$ alone
-printed in Section~\ref{sec:gate} --- not a perfect square of a
-polynomial in $x$ (this $\delta$ supersedes, from here on, the local
-Clifford-centre generator of Section~\ref{sec:clifford}); this row,
-and the identities
+$\Q(\sqrt{-3})$ and $K$, neither of which is a subfield of $L$.
+The full $3$-division field is
+$K(E[3])=M_L(\sqrt\delta)$, where
+$\delta=\psi_2^2(x_0)$.  Here $\psi_2^2$ denotes the conventional
+$x$-coordinate $2$-division polynomial of the conductor-$49$ CM curve
+$E$ of Definition~\ref{def:klein-data}, not the square of a
+polynomial; in the remainder of the paper, $\delta$ has this meaning.
+The identities
 \begin{equation}\label{eq:lambda-x0}
   \lambda=\frac{4+12x_0+6x_0^2-3x_0^3}{7},
   \qquad
   x_0=\frac{-\lambda^3+3\lambda^2+3\lambda-2}{3}
 \end{equation}
-defining the $3$-torsion coordinate $x_0$, are established in
-Section~\ref{sec:gate} and recorded here as tower inventory only.
-Discriminants: $d_L=-1323=-3^3\cdot7^2$, $d_{M_L}=3^6\cdot7^4$; class
-numbers $h(L)=h(M_L)=1$; the roots of unity of $M_L$ are
-$\mu(M_L)=\mu_6$; and $\ringO{M_L}^\times$ has unit rank $3$.
+define the $3$-torsion coordinate $x_0$.  The field identity and these
+formulas are established in Section~\ref{sec:gate} and are listed here
+only as tower inventory.  The remaining arithmetic invariants are
+$d_L=-1323=-3^3\cdot7^2$, $d_{M_L}=3^6\cdot7^4$,
+$h(L)=h(M_L)=1$, $\mu(M_L)=\mu_6$, and
+$\ringO{M_L}^\times$ has unit rank $3$.
 
 Characters.  Write $g$ for the image of $\omega$ in
 $\F_9=\ringO K/(3)$, a generator of $\F_9^\times$ (order $8$, with
@@ -431,17 +428,18 @@ newform of level $63$ attached to $\psi$
 (Theorem~\ref{thm:rayclass}(v); coefficients matched to the certified
 eigenvalue table of the suite).
 
-The numerical rows of this record are certified, with an independent
-re-implementation ($167$ checks) \certref{II-STARK-1}; the identity
-$M_L=K_{(3)}$ itself is Theorem~\ref{thm:rayclass}(iii).
+The finite computations underlying this inventory, including an
+independent re-implementation, are recorded in \certref{II-STARK-1};
+the identity $M_L=K_{(3)}$ is established in
+Theorem~\ref{thm:rayclass}(iii).
 \end{definition}
 
-\begin{remark}\label{rem:tower-corrected}
-The tower as first written down during the investigation asserted a
-provably false chain of containments; the chain was corrected when
-the certificates were cross-checked, and the tower printed above is the
-corrected, certified one.  The correction is on record in the
-certificate suite.
+\begin{remark}[containment convention]\label{rem:tower-corrected}
+The displayed sequence is a tower of subfields.  The other two quadratic
+subfields $\Q(\sqrt{-3})$ and $K$ occur in $M_L$, but not in $L$; the
+full $3$-division-field identity is established in
+Section~\ref{sec:gate}.  These distinctions are used throughout the
+subsequent tower arguments.
 \end{remark}
 
 \subsection{The ramification fence and the quadratic-subfield census}
@@ -455,7 +453,7 @@ the admissibility standard for any future identification claim.
 
 \begin{theorem}[the ramification fence and the quadratic census]
 \label{thm:fence}
-Every algebraic number canonically minted by the tower constructions
+Every algebraic number canonically produced by the tower constructions
 of this paper --- with no free choices beyond the documented
 convention orbits; the inventory is the algebraic stratum of the
 dictionary assembled in Definition~\ref{def:dictionary}, and this
@@ -469,8 +467,9 @@ index prime is not a leak).  Constituents:
   conductor--discriminant formula, two ways
   (Theorem~\ref{thm:rayclass}(ii));
 \item[\textup{(b)}] $K(E[3])/\Q$ is unramified outside $\{3,7\}$ by
-  the N\'eron--Ogg--Shafarevich criterion \cite{serretate1968}
-  ($N_E=49$, torsion prime $3$), with the curve's
+  the N\'eron--Ogg--Shafarevich criterion \cite[Thm.~1]{serretate1968}:
+  at every $p\notin\{3,7\}$, the torsion prime $\ell=3$ differs from
+  $p$ and $E$ has good reduction; the curve has
   Gr\"o\ss encharakter of conductor $(\sqrt{-7})$;
 \item[\textup{(c)}] the quadratic step $M_L(\sqrt\delta)/M_L$ has
   relative discriminant dividing $(4\delta)$, with
@@ -501,18 +500,21 @@ $d_{M_L}=3^6\cdot7^4$, both supported on $\{3,7\}$; every subfield of
 $M_L$ (in particular $F_0$, $K$, $\Q(\sqrt{-3})$) is then unramified
 outside $\{3,7\}$.
 
-For the division field: $E$ has conductor $49$, so it has good
-reduction outside $7$, and by the N\'eron--Ogg--Shafarevich criterion
-\cite{serretate1968} the field $\Q(E[3])$ --- hence also $K(E[3])$,
-as $K\subset\Q(E[3])$ by the CM theory of $E$, whose
-Gr\"o\ss encharakter has conductor $(\sqrt{-7})$ --- is unramified
-outside $\{3,7\}$.
+For the division field, let $p\notin\{3,7\}$.  The conductor
+$N_E=49$ gives good reduction of $E$ at $p$, and $\ell=3$ differs from
+$p$.  The N\'eron--Ogg--Shafarevich criterion, applied locally with this
+$\ell$ \cite[Thm.~1]{serretate1968}, makes $T_3(E)$, hence its quotient
+$E[3]$, unramified at $p$.  Thus $\Q(E[3])$ is unramified outside
+$\{3,7\}$.  Since $K=\Q(\sqrt{-7})$ is itself unramified outside $7$,
+its compositum $K(E[3])$ is also unramified outside $\{3,7\}$.
 
 Independently of the identification established in
-Section~\ref{sec:gate}, the explicit quadratic step
-$M_L(\sqrt\delta)/M_L$ is fenced directly: its relative discriminant
-divides $(4\delta)$; the fractional ideal $(\delta)$ is supported on
-the primes above $\{3,7\}$, because
+Section~\ref{sec:gate}, we fence the explicit quadratic extension
+\[
+  M_L(\sqrt\delta)/M_L.
+\]
+Its relative discriminant divides $(4\delta)$; the fractional ideal
+$(\delta)$ is supported on the primes above $\{3,7\}$, because
 $\Nm_{L/\Q}(\delta)=-7^6/3^3$ is a unit outside $\{3,7\}$; and at the
 residual prime $2$ the certified square-class check at the primes of
 $M_L$ above $2$ shows that $2$ is unramified in $M_L(\sqrt\delta)$
@@ -540,10 +542,8 @@ generate $\Q(i)$, ramified at $2$, never enter as tower scalars, so
 the fence is respected by representation, not by accident.  Second, a
 boundary fact used twice later: the fence excludes $17+12\sqrt2$ as a
 number of the canonical tower (Proposition~\ref{prop:nomap-pell}),
-and that exclusion stands; the neutral-sector construction of
-Appendix~\ref{app:flavour} mints the same number from the Fano
-\emph{incidence} form, which is outside the fence's scope.  The fence
-governs the canonical tower and its dictionary, not the incidence
-data, and the paper states both facts together wherever either is
-used.
+and that exclusion stands; exploratory Paper~III records an incidence
+construction producing the same number outside the tower
+\cite{companionIII}.  The fence governs the canonical tower and its
+dictionary, not external incidence constructions.
 \end{remark}

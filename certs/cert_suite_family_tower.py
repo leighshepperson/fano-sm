@@ -55,7 +55,7 @@ to 21 — certified numerically at all 1227 primes p < 10^4.
 import subprocess, sys, time
 from pathlib import Path
 
-# Vendored layout (fano-sm/certs/): this script sits at the top
+# Vendored layout (fano-papers/certs/): this script sits at the top
 # of the vendored corpus; units/ and twins/ are its direct children. Each
 # suite script runs with cwd = its own directory, under the same interpreter
 # that runs this wrapper (repo-relative; no absolute paths).

@@ -9,8 +9,9 @@ Registered test:
         (hence trd(gamma) in mu_6 minus {+-1}; ambiguity chi/chi-bar only);
       - trd(gamma)^3 = +-1 : the weak-mu_2 convention bit; the map
         +-gamma -> trd(+-gamma)^3 is an isomorphism mu_2 -> mu_2 < mu_6;
-      - trd(gamma^2) = trd(gamma)^2 - 2 with N_{K/Q} = 7 (generator of a
-        prime over 7; equals zeta_3 - 2 up to chi/chi-bar);
+      - trd(gamma^2) = trd(gamma)^2 - 2 with N_{K/Q} = 7 (generator of the
+        lift-determined principal prime ideal over 7; its zeta_3 coordinate
+        is defined up to chi/chi-bar conjugation);
   * deformed-Weyl s_v s_w lift: which of the two primes over 7 it generates
     (recorded; conjugate-prime clause STRUCK: trd(gamma^{-2}) = trd(gamma^2),
     SAME prime -- the CORRECTED, non-blocking record);
@@ -199,10 +200,11 @@ for x, y in zip(c1, c2):
         break
 checks["weyl_lift_proportional_to_gamma_inv_sq"] = prop and ratio is not None
 
-# N(trd) recorded for STEP 5's positivity sharpening: N(s) = a(f) = 1 > 0
+# N(trd) for the realised f-anchor: N(s) = 1.  This is compatible with both
+# forced signs at the symbolic level and does not itself select one.
 Nt = Knorm((a, b))
 checks["N_trd_equals_1_positive"] = Nt == 1
-print(f"  [info] N(trd(gamma1)) = {Nt} = a(f) > 0 (positivity data point for STEP 5)")
+print(f"  [info] N(trd(gamma1)) = {Nt} for the realised f-anchor (not a sign selector)")
 
 print("=== cert_lattice_clifford_step4_trace_identities: STEP 4 ===")
 for k, v in checks.items():

@@ -1,8 +1,7 @@
 %% papers/paper2/main.tex
 %% Paper II — "The Stark arithmetic of the Fano free layer".
 %% Assembly: shared macros/notation, abstract, introduction,
-%% Sections 2--8, and four appendices: the flavour observations
-%% (sections/app_flavour.tex), the recorded cap presentation
+%% Sections 2--8, and three appendices: the recorded cap presentation
 %% (sections/appendix_capdata.tex, generated from the certificate
 %% suite), the notation ledger (sections/app_notation.tex), and the
 %% machine-generated claim index (claim_index.tex, emitted by the
@@ -18,14 +17,19 @@
 \input{../shared/macros.tex}
 \input{../shared/notation.tex}
 
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
+
+\hypersetup{
+  pdftitle={The Stark arithmetic of the Fano free layer},
+  pdfsubject={algebraic number theory and arithmetic lattices},
+  pdfkeywords={Salem numbers, ideal lattices, ray class fields, complex multiplication, Stark units, Coxeter elements, Klein quartic},
+}
 
 \setcounter{MaxMatrixCols}{20}
 
 \title{The Stark arithmetic of the Fano free layer}
-% Anonymised for review: author, affiliation, and funding information
-% are intentionally withheld pending the double-anonymous stage; the
-% certificate suite is deposited under a DOI at submission.
+% Author, affiliation, funding, and competing-interest information may
+% be added in the venue-specific submission front matter.
 \author{}
 \date{}
 
@@ -34,9 +38,11 @@
 \maketitle
 \setrunninghead{The Stark arithmetic of the Fano free layer}
 
-{\let\thefootnote\relax\footnotetext{Paper~II of a two-paper series;
-the companion paper is \emph{The Standard-Model gauge group and one
-generation from the Fano plane}~\cite{companionI}.}}
+{\let\thefootnote\relax\footnotetext{Paper~II of a three-paper research
+package.  Paper~I develops the Fano-plane gauge and generation results
+\cite{companionI}; Paper~III separately preserves exploratory flavour
+interpretations, numerical comparisons, and their statistical controls.
+No theorem of this paper depends on Paper~III.}}
 
 \begin{abstract}
 \noindent
@@ -45,14 +51,15 @@ Fano plane is a rank-four lattice whose recorded presentation carries
 three symmetric bilinear forms of determinant $-3$ and thirty-six
 isometries, each preserving exactly one of the three forms, all with
 characteristic polynomial the Salem quartic
-$f(t)=t^4-t^3-3t^2-t+1$.  Taking the recorded
-presentation --- three integer matrices, printed in full --- as its
-only input, this paper works out the arithmetic that this one
-polynomial forces.  Every pair (form, isometry) is isomorphic to the
+$f(t)=t^4-t^3-3t^2-t+1$.  Taking that recorded presentation --- three
+integer matrices, printed in full --- as its finite input, this paper
+develops the arithmetic attached to the common polynomial.  Every pair
+(form, isometry) is isomorphic to the
 ring of integers of the Salem field $L=\Q(\lambda)$ with a twisted
 trace form and multiplication by $\lambda$ --- an ideal lattice.  The
 even Clifford order of the pair has integral centre $\Z[\zeta_3]$ and
-manufactures a canonical prime above $7$, and a $\mu_6$-torsion
+determines a lift-determined prime ideal above $7$ (with Eisenstein
+coordinate defined only up to conjugation), and a $\mu_6$-torsion
 condition on the reduced trace of its spin lift characterises
 $f(\pm t)$ among all reciprocal quartics, selecting the Salem
 polynomial.
@@ -76,14 +83,13 @@ a signature-$(7,1)$ lattice glued from the free layer and a hermitian
 $A_2$ square of the colour module, with the glue described exactly by
 an anti-isometry theorem.  A no-map theorem then delimits what this
 arithmetic does \emph{not} produce: no canonical generation labels, no
-non-degenerate canonical spectra, no continuous parameters.  An
-appendix records two numerical observations against measured lepton
-data, with their look-elsewhere statistics, and one falsifiable
-structural observation ($m_1\approx0$, normal ordering).  Every
+non-degenerate canonical spectra, no continuous parameters.  No
+canonical flavour map is derived; exploratory comparisons are isolated
+in Paper~III and play no role in any theorem here.  Every
 computational statement is verified by a re-runnable certificate
-suite; thirty-one of the paper's forty-five claim-index rows ---
-among them every theorem-level computation --- are additionally
-reproduced by an independent adversarial re-implementation.
+suite; the machine-generated claim index identifies the verification
+grade and available independent re-implementation for every registered
+claim.
 \end{abstract}
 
 \medskip
@@ -110,19 +116,7 @@ quartic.
 
 \input{sections/sec_nomap.tex}
 
-\section*{Acknowledgements}
-The conceptual framework, mathematical questions, and research direction are
-entirely the author's. Large language models (principally Anthropic's Claude
-and OpenAI's GPT models) were used extensively to assist with derivations,
-verification, computational implementation, certificate generation, and
-manuscript preparation. All computational evidence is provided through
-independently re-runnable certificates, and the author has independently
-reviewed the arguments and accepts full responsibility for the correctness of
-the results.
-
 \appendix
-
-\input{sections/app_flavour.tex}
 
 \input{sections/appendix_capdata.tex}
 
@@ -142,7 +136,7 @@ verification protocol (\S\ref{sec:intro-verification}); grades appear
 in this appendix and are attached to no statement in the body text,
 with the two deliberate exceptions named there (the
 \grade{PROVEN-conditional} mention of \S\ref{sec:intro-results} and
-the verdict history of Appendix~\ref{app:flavour}).
+the status qualifications printed with the relevant negative results).
 Scripts named \texttt{cert\_*} are primary certificates; scripts
 named \texttt{independent\_*} are the independent adversarial
 re-implementations; cells may also list shared library modules
@@ -151,12 +145,10 @@ re-implementations; cells may also list shared library modules
 files (\texttt{*.md}) --- inputs read by the named scripts, not
 certificates in their own right.  A row whose certificate cell lists
 no \texttt{independent\_*} script has no catalogued
-re-implementation: $14$ of this paper's $45$ \texttt{II-*} rows
-(itemised in \S\ref{sec:intro-verification}) and $16$ of the $18$
-shared \texttt{S-*} rows --- $30$ of the $63$ printed rows in all.
-Rows \texttt{II-*} are this paper's
+re-implementation.  Rows \texttt{II-*} are this paper's
 claims; rows \texttt{S-*} are shared background rows of the joint
-suite, serving also the companion paper \cite{companionI}.  One
+suite.  Exploratory-only rows are printed in Paper~III's index rather
+than here; stable public labels are unchanged.  One
 grade-to-statement mapping deserves a preamble note: row
 \texttt{II-LATTICE-15} grades the \emph{registered compositum
 reading} whose refutation
@@ -188,20 +180,20 @@ suite.
 \section*{Data and code availability}
 
 The complete certificate suite accompanies this paper as ancillary
-files and is archived under a persistent identifier at submission
-[DOI to be minted at submission]; its inventory, the software
+files.  The repository-and-certificate DOI is recorded in the package
+metadata; a manuscript-specific DOI, if any, will be assigned upon
+publication.  Its inventory, the software
 versions, and the run instructions are itemised once, in the
 verification protocol (\S\ref{sec:intro-verification},
 \emph{Availability}), which this section defers to rather than
-repeats.  The joint suite is shared with the companion paper
-\cite{companionI}, submitted concurrently; during the
-double-anonymous stage the companion manuscript and the shared suite
-are available to editors and referees via the journal's
-supplementary channel.
+repeats.  The joint suite is shared by all three papers in this
+research package.
 
-% Anonymised for review: acknowledgements, funding, and
-% competing-interest declarations are intentionally withheld pending
-% the double-anonymous stage.
+\begin{disclosure}
+Language-model tools assisted with editorial reorganisation and software
+work.  The author is responsible for every mathematical statement,
+source, computation, and interpretation.
+\end{disclosure}
 
 \bibliographystyle{abbrv}
 \bibliography{refs}

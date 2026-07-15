@@ -42,6 +42,8 @@ checks["f_eq_t2_g_of_t_plus_1_over_t"] = (
     expand(t**2*g.subs(z, t + 1/t) - f) == 0)
 df = discriminant(f, t)
 checks["disc_f_minus1323"] = (df == -1323 and factorint(-df) == {3: 3, 7: 2})
+checks["ramification_of_ML_confined_to_3_7"] = (
+    set(factorint(abs(df))).issubset({3, 7}))
 checks["disc_g_21"] = (discriminant(g, z) == 21)
 checks["f_irreducible"] = Poly(f, t).is_irreducible
 gg, alt = Poly(f, t).galois_group(by_name=True)
@@ -64,7 +66,11 @@ fl = factor_list(fw, w, extension=[lam, sqrt(-3)])
 degs = sorted(degree(f_, w) for f_, _ in fl[1])
 checks["f_splits_linearly_over_L_sqrt_minus3"] = (degs == [1, 1, 1, 1])
 # sqrt(-3) not in L (unique quadratic subfield is 21) => [L(sqrt-3):Q] = 8 = |D4|
-checks["ML_degree_8_eq_galois_order"] = (found == [21])
+checks["ML_degree_8_eq_galois_order"] = (
+    checks["f_irreducible"] and
+    checks["galois_f_is_D4"] and
+    checks["unique_quadratic_subfield_of_L_sqrt21"] and
+    checks["f_splits_linearly_over_L_sqrt_minus3"])
 
 # ------------------------------------------------------------- K-arithmetic
 # h(-7) = 1: reduced positive forms (a,b,c), b^2-4ac = -7, |b|<=a<=c, b>0 if a=c or |b|=a
@@ -128,11 +134,29 @@ checks["no_order8_element_tame_I7_cyclic"] = all(
     gel.order() != 8 for gel in D4.elements)
 checks["tame_at_3_group_order_coprime"] = (8 % 3 != 0)
 
-# squeeze: M_L subset K_(3), equal degrees => M_L = K_(3)
-checks["ML_eq_K3_by_degree_squeeze"] = (4 == 4)
+# Squeeze: the preceding exact facts give ramification only at 3 and 7;
+# tame inertia at 7 has trivial relative image by the D4 lemma, while
+# tameness at 3 bounds the conductor by (3).  Hence M_L is in K_(3), and
+# both relative degrees are four.
+checks["ML_eq_K3_by_degree_squeeze"] = all(
+    checks[name] for name in (
+        "ramification_of_ML_confined_to_3_7",
+        "galois_f_is_D4",
+        "fixed_C4_for_f_is_K",
+        "ML_degree_8_eq_galois_order",
+        "class_number_minus7_is_1",
+        "unit_group_pm1",
+        "three_inert_no_root",
+        "ray_class_group_C4",
+        "omega_class_order_4",
+        "cyclic_not_in_C4_implies_order2_trivial_meet",
+        "no_order8_element_tame_I7_cyclic",
+        "tame_at_3_group_order_coprime",
+    ))
 
 ok = True
 for name, val in checks.items():
     print(f"[{'PASS' if val else 'FAIL'}] {name}")
     ok = ok and bool(val)
 print("ALL_CHECKS_PASSED" if ok else "SOME_CHECKS_FAILED")
+raise SystemExit(0 if ok else 1)

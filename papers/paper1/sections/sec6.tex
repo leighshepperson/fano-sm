@@ -5,8 +5,8 @@
 
 This section asks what compact gauge group the canonical pair $(U,H)$
 determines.  The answer is not a single group but an exact dichotomy.
-Under the standard reading of ``the gauge group of a multiplet'' ---
-made precise below as Definition~F, a \emph{declared} frame whose
+Under the declared multiplet frame --- made precise below as
+Definition~F, whose
 stipulations are stated in full because two of them are load-bearing
 --- there are exactly two uniform readings of the pair, and nothing in
 the finite geometry chooses between them.  One reading yields
@@ -17,9 +17,9 @@ $\mu_6=\mu_3\times\mu_2$ (Theorem~B); the two kernel factors are then
 identified with the two Galois cohomology groups of the preceding
 sections (Theorem~A).  The order of proof is B then A --- the
 identity is a statement about the kernel the dichotomy produces ---
-while the lettering follows the headline roles of
+while the lettering follows the distinguished roles of
 \S\ref{sec:intro}; the intro's merged statement uses the same
-proof order.  The section closes with the honest accounting:
+proof order.  The section closes by separating
 the classical context of the destination group, the single remaining
 binary input, and what the computed cohomology does \emph{not} supply.
 
@@ -167,7 +167,7 @@ bookkeeping verified by \certref{I-DICHOTOMY-4}.)
 
 To speak of ``the gauge group of the multiplet $(U,H)$'' at all, one
 must fix what a gauge group of a multiplet is.  The following
-definition is the standard reading, stated with all stipulations
+definition fixes a reading, stated with all stipulations
 explicit because two of them are load-bearing; it is a \emph{declared}
 frame --- a convention, not a theorem --- and every statement of this
 section and of \S\ref{sec:generation} is relative to it.
@@ -285,12 +285,12 @@ readings are excluded by the uniformity hypothesis, not by the
 geometry.  The quantitative, two-sided closure of this relativity ---
 restriction as a morphism of forcing problems between the ambient and
 block-diagonal frames --- is Theorem~\ref{thm:gen-frame-relativity},
-after the generation theorem, whose machinery it quantifies over.
+after the generation theorem, whose analysis it quantifies over.
 \end{remark}
 
 \subsection{The arithmetic identity: Theorem A}\label{subsec:arithmetic}
 
-The headline identity of the paper is that the two factors of the
+The central identity of the paper is that the two factors of the
 covering kernel $\mu_6\cong\mu_3\times\mu_2$ are the two Galois
 cohomology groups already produced by the geometry, attached to the
 pair of fields $(\F_8,\F_9)$.
@@ -305,9 +305,8 @@ the covering presentation of the Standard-Model gauge group has
 \]
 the first with coefficients $\St^{\Sigma}$ with Frobenius acting as
 $\zeta_3$ (\S\ref{sec:colour}), the second as in \S\ref{sec:weak}:
-Galois cohomology of the pair $(\F_8,\F_9)$, with extension degrees
-$(3,2)=(\dim U,\dim H)$.  The two
-identifications have different strengths: the weak half is an equality
+Galois cohomology of the pair $(\F_8,\F_9)$.  The two identifications
+have different strengths: the weak half is an equality
 of subgroups of $\Gamma_p$ (in it $\mu_2$ denotes the order-two
 subgroup of $\Gamma_p$ realising the weak centre on the multiplet
 through the doublet's $-1\mapsto-I_H$; its identification with the
@@ -328,28 +327,19 @@ Its $2$-part, generated at $z=-1$ with block image $(I_3,-I_2)$, is by
 Theorem~\ref{thm:multiplet} exactly the action of the central
 $-1\in\Gamma_p$ on $W$, identified literally by
 Theorem~\ref{thm:weak-centre-galois}: an equality of subgroups of
-$\Gamma_p$, passing to the gauge kernel through $H$.  Finally
-$[\F_8:\F_2]=3=\dim U$ and $[\F_9:\F_3]=2=\dim H$.  (Assembly checks
+$\Gamma_p$, passing to the gauge kernel through $H$.  (Assembly checks
 verified by \certref{I-DICHOTOMY-7}.)
 \end{proof}
 
 \begin{remark}[reading Theorem A]\label{rem:arithmetic-usage}
-Four qualifications are part of the theorem.  (1)~It is a structural
-identity.  The pair $(8,9)=(2^3,3^2)$ is the unique pair of
-consecutive perfect powers --- Mihailescu's theorem
-\cite{mihailescu2004}, used at full strength for what is a purely
-decorative uniqueness, recorded here rather than in the theorem
-statement because no downstream statement consumes it; no causal
-claim is made for the Catalan property, and the framing is a
-uniqueness, not a minimality ($\F_4/\F_2$ is a smaller
-proper prime-power extension).  (2)~$\mu_6$ is the central kernel of
+Three qualifications are part of the theorem.  (1)~$\mu_6$ is the central kernel of
 the covering presentation, \emph{not} the centre of $\SUU$: the actual
 centre is the connected circle
 $\{(\alpha I_3,\beta I_2):\alpha^3\beta^2=1\}\cong\UU(1)$, in which
-the block image of $\mu_6$ is the unique order-six subgroup.  (3)~The
+the block image of $\mu_6$ is the unique order-six subgroup.  (2)~The
 sense of the colour identification is $\cong$, not $=$, and ``Galois
 cohomology'' means coefficients in the module the geometry attaches
-(Remark~\ref{rem:colour-identity-usage}).  (4)~On the weak half,
+(Remark~\ref{rem:colour-identity-usage}).  (3)~On the weak half,
 $\widehat H^0=\widehat H^2$ by $2$-periodicity
 (Remark~\ref{rem:weak-periodicity}), and the equality
 $\mu_2=T^{\Gal}$ is literal because the norm is trivial on $T$.
@@ -360,14 +350,15 @@ $\mu_2=T^{\Gal}$ is literal because the norm is trivial on $T$.
 
 \begin{remark}[classical context of the destination
 group]\label{rem:global-form-classical}
-The destination group $\SUU$, its distinguished central kernel
-$\mu_6\cong\mu_3\times\mu_2$ (of the standard six-fold cover), and the
-$(2,-3)$ charge-quantisation forcing are classical
-\cite{hucks1991,oraifeartaigh1986,baezhuerta2010,tong2017}.  The
-content of this section is not the destination but the provenance:
-both central factors are canonical invariants of one pointed finite
-object, the gluing datum is supplied by the object rather than chosen,
-and the residual physical input is reduced to the frame
+The quotient global-form and charge-quantisation context of the
+destination group $\SUU$ are standard \cite{hucks1991,tong2017}.
+General gauge-group structure and the ambient $\SU(5)$ perspective are
+background \cite{oraifeartaigh1986,baezhuerta2010}.  The content of
+this section is not the destination but the provenance: both central
+factors of the displayed kernel $\mu_6\cong\mu_3\times\mu_2$ are
+canonical invariants of one pointed finite object, the gluing datum is
+supplied by the object rather than chosen, and the residual physical
+input is reduced to the frame
 (Definition~F) and the single bit of
 Remark~\ref{rem:structural-bit}.  $\SUU$ is precisely the subgroup of
 $\SU(5)$ preserving the splitting $\C^5=\C^3\oplus\C^2$; with ambient
@@ -419,8 +410,8 @@ closed: a construction not considered cannot be excluded.
 \end{remark}
 
 The open route is the remaining one: fermion content together with
-anomaly cancellation.  That is where the next section enters: the
-multiplet $W$ of reading~(ii) is itself anomaly-inconsistent, and the
-frame's own consistency demand --- not any further choice --- poses
-the completion problem whose unique minimal solution is one
-Standard-Model generation.
+anomaly cancellation.  The next section therefore studies the specified
+multiplet $W$ of reading~(ii), which is anomaly-inconsistent.  The
+completion problem is anchored at $W$, with minimality imposed as an
+explicit hypothesis; under those stated assumptions, its unique minimal
+solution is one Standard-Model generation.

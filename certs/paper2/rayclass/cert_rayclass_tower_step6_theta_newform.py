@@ -157,10 +157,11 @@ checks["matches_T5_array_p_le_200"] = match_ok
 qexp = " + ".join(f"{a[n]}q^{n}" for n in range(1, 30) if a[n] != 0)
 print("# theta_psi =", qexp, "+ ...")
 print("# level 63 = 3^2*7, weight 1, nebentypus chi_{-63} (= chi_{-7} mod 63)")
-print("# cuspidal newform by Hecke's dihedral theorem (psi primitive, psi != psi^sigma); LMFDB anchor 63.1.b.a (optional)")
+print("# cuspidal newform by Hecke's dihedral theorem (psi primitive, psi != psi^sigma); LMFDB anchor 63.1.d.a (optional)")
 
 ok = True
 for name, val in checks.items():
     print(f"[{'PASS' if val else 'FAIL'}] {name}")
     ok = ok and bool(val)
 print("ALL_CHECKS_PASSED" if ok else "SOME_CHECKS_FAILED")
+raise SystemExit(0 if ok else 1)

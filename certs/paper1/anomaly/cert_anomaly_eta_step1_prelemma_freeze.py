@@ -113,9 +113,20 @@ L.check("lift: (i I4)^2 = -I4 (= -1 in Spin(6))", (L4 * L4 + eye(4)).is_zero_mat
 lam2_scalar = (sI * sI)
 L.check("Lambda^2(i I4) = -I6 (covers the antipodal map: free on S5)",
         lam2_scalar == -1)
+gamma_square_spin = L4 * L4
+gamma_square_twist = (1 + 1) % 4
+
+
+def quotient_identity(spin_lift, twist_power):
+    """Identity representatives in (Spin(6) x Z4)/<(−1, u^2)>."""
+    return ((spin_lift - eye(4)).is_zero_matrix and twist_power % 4 == 0) or \
+           ((spin_lift + eye(4)).is_zero_matrix and twist_power % 4 == 2)
+
+
 L.check("gam^2 = [(-1_spin, u^2)] = identity in Spin x_{Z2} Z4 "
-        "(u^2 = the identified central Z2)", True,
-        "group law: (-1_spin, 2) is the quotient relation")
+        "(u^2 = the identified central Z2)",
+        quotient_identity(gamma_square_spin, gamma_square_twist),
+        "the computed square is the nontrivial diagonal quotient generator")
 # (F6c) defect D = (-1)^3 * (lam^{1/2} - lam^{-1/2})^{-3}, lam^{1/2} = i:
 Dval = (-1) ** 3 * (sI - (-sI)) ** (-3)
 L.check("defect D = -i/8 under the frozen lift", Dval == -sI / 8)

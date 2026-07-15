@@ -180,6 +180,8 @@ def main():
              three_part == [3])
     ck.check("PREREGISTERED_H1_G_St_3part_ZERO(fusion_kills_colour)",
              three_part == [])
+    print("REFUTATION RECORD (expected nonzero exit): preregistered "
+          "H^1(G; St)_(3)=0 is refuted; exact Fox computation gives Z/3.")
 
     # ---- SUPPLEMENTARY: S3 = N_G(<g>) = <g, t>, independent t-readout ----
     g, t = D["g_idx"], D["t_idx"]

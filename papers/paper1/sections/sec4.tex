@@ -11,7 +11,8 @@ object is a small category $\Bcat$ built from the fixed-point data of
 the $G$-action on $\St$.  Its integral cohomology reproduces the
 colour $\Z/3$ in degree one and produces a $\Z/3$ in degree three
 which, by the vanishing above, is \emph{strictly categorical}: it has
-no group-level avatar.  A natural map $\Phi$ identifies the
+no group-level avatar.  A map $\Phi_{\vartheta}$, canonical up to one
+inversion, identifies the
 degree-three class with a generator of the classification group of
 't~Hooft anomalies of the Galois symmetry
 (Theorem~\ref{thm:anomaly-map}), and a matter dictionary at the colour
@@ -346,7 +347,7 @@ H^3\bigl(\Gal(\F_8/\F_2);\Z[\zeta_3]\bigr)\cong\Z/3 :
 the degree-three class is carried entirely by the isolated Galois
 component, with an explicit integral $3$-cocycle representative
 supported on the Singer block.  We call the generator the
-\emph{degree-three colour class}: the same Eisenstein mint as
+\emph{degree-three colour class}: the same Eisenstein construction as
 \eqref{eq:colour-galois}, two steps up the $2$-periodic ladder.
 \end{corollary}
 
@@ -463,34 +464,42 @@ transports itself.)
 
 \subsection{The anomaly map}\label{sec:cat-anomaly}
 
-We now identify the degree-three class with a physical invariant, in
-the standard group-cohomology convention: $H^{n+1}(B\Gamma;\UU(1))$
-classifies 't~Hooft anomalies of $n$-spacetime-dimensional systems
-with on-site symmetry $\Gamma$, equivalently SPT phases one dimension
-up \cite{chenguliuwen2013,wen2013}.  The natural symmetry here is the
-Galois group $\Gal(\F_8/\F_2)\cong C_3$.
+We now identify the degree-three class with a physical invariant in the
+bosonic group-cohomology/SPT sector: a class in
+$H^{n+1}(B\Gamma;\UU(1))$ labels a group-cohomology 't~Hooft anomaly
+of an $n$-spacetime-dimensional system with on-site symmetry $\Gamma$,
+equivalently the corresponding SPT datum one dimension up
+\cite{chenguliuwen2013,wen2013}.  This is the anomaly sector used
+below, not an assertion that group cohomology exhausts every anomaly
+theory.  The natural symmetry here is the Galois group
+$\Gal(\F_8/\F_2)\cong C_3$.
 
 \begin{theorem}[the natural anomaly map]
 \label{thm:anomaly-map}
-Write $\Gal=\Gal(\F_8/\F_2)$.  The composite of three canonical
-arrows,
+Write $\Gal=\Gal(\F_8/\F_2)$ and
+$L=\St^{\Sigma}/\mathfrak p_3\St^{\Sigma}$, where
+$\mathfrak p_3=(1-\zeta_3)$.  For either primitive character
+$\vartheta\colon L\xrightarrow{\ \sim\ }\mu_3\subset\UU(1)$, the
+composite
 \[
-\Phi\colon\ H^3(\Bcat;\St_\Z)
+\Phi_{\vartheta}\colon\ H^3(\Bcat;\St_\Z)
 \xrightarrow{\ \textup{(1)}\ } H^3\bigl(\Gal;\St^{\Sigma}\bigr)
-\xrightarrow{\ \textup{(2)}\ } H^3\bigl(\Gal;\F_3\bigr)
+\xrightarrow{\ \textup{(2)}\ } H^3\bigl(\Gal;L\bigr)
 \xrightarrow{\ \textup{(3)}\ } H^3\bigl(B\Gal;\UU(1)\bigr),
 \]
 is an isomorphism onto $H^3(B\Gal(\F_8/\F_2);\UU(1))\cong\Z/3$, and it
-carries the degree-three colour class to a \emph{generator} of the
-anomaly group.  Here \textup{(1)} is restriction to the Galois
+carries the degree-three colour class to a \emph{generator} of this
+group-cohomology anomaly group.  Here \textup{(1)} is restriction to the Galois
 component; \textup{(2)} is induced by reduction
-$\pi\colon\St^{\Sigma}\to\St^{\Sigma}/\mathfrak p_3\St^{\Sigma}$ at
-the ramified prime $\mathfrak p_3=(1-\zeta_3)$; and \textup{(3)} is
-induced by the inclusion $\Z/3=(\tfrac13\Z)/\Z\subset\UU(1)$.  The
-map is canonical up to a single inversion --- the choice of a
-$\Z[\zeta_3]$-generator of $\St^{\Sigma}$ up to units, which surject
-onto $\F_3^{\times}=\{\pm1\}$ on the residue line --- and transport of
-the target to $\mu_3=Z(\SU(3))$ is unambiguous, since pullback by
+$\pi\colon\St^{\Sigma}\to L$; and \textup{(3)} is induced by
+$\vartheta$.  The first two arrows are canonical.  The two primitive
+characters differ by inversion, so the sole ambiguity of
+$\Phi_{\vartheta}$ is one sign; it does not affect the isomorphism or
+the assertion that the image class is nonzero.  Choosing a basis of
+the residue line --- equivalently, a $\Z[\zeta_3]$-generator of
+$\St^{\Sigma}$ up to a unit --- is a coordinate description of this
+same sign, not an additional choice.  Transport of the target to
+$\mu_3=Z(\SU(3))$ introduces no further ambiguity, since pullback by
 inversion acts trivially on $H^3(B\Z/3;\UU(1))$.
 \end{theorem}
 
@@ -498,28 +507,31 @@ inversion acts trivially on $H^3(B\Z/3;\UU(1))$.
 Arrow (1) is an isomorphism by Corollary~\ref{cor:localisation}.  For
 (2): $\pi$ is a map of Galois modules \emph{because}
 $\zeta_3\equiv1\bmod\mathfrak p_3$, so the Galois action on the
-residue line $\St^{\Sigma}/\mathfrak p_3\St^{\Sigma}\cong\F_3$ is
-trivial; computing both sides with the standard periodic resolution,
-the induced map in odd degrees is the map of cokernels
+residue line $L$ is trivial; computing both sides with the standard
+periodic resolution, the induced map in odd degrees is the map of
+cokernels
 \[
-\Z[\zeta_3]/(1-\zeta_3)\;\longrightarrow\;\F_3/(\sigma-1)\F_3=\F_3
+\Z[\zeta_3]/(1-\zeta_3)\;\longrightarrow\;L/(\sigma-1)L=L
 \]
 induced by $\pi$, which is the residue isomorphism between groups of
-order three.  For (3): from the exact sequence
-$0\to\Z/3\to\UU(1)\xrightarrow{\,z\mapsto z^3\,}\UU(1)\to0$ of trivial
+order three.  For (3), the character $\vartheta$ identifies $L$ with
+$\mu_3$; from the exact sequence
+$0\to\mu_3\to\UU(1)\xrightarrow{\,z\mapsto z^3\,}\UU(1)\to0$ of trivial
 $C_3$-modules, the segment
-$H^2(C_3;\UU(1))\to H^3(C_3;\Z/3)\to H^3(C_3;\UU(1))$ is exact, and
+$H^2(C_3;\UU(1))\to H^3(C_3;\mu_3)\to H^3(C_3;\UU(1))$ is exact, and
 $H^2(C_3;\UU(1))\cong H^3(C_3;\Z)=0$ for the cyclic group
 \cite{brown1982}, so (3) is injective; since
-$H^3(C_3;\UU(1))\cong H^4(C_3;\Z)\cong\Z/3$, an injection between
-groups of order three is an isomorphism.  The composite is therefore
+$H^3(C_3;\UU(1))\cong H^4(C_3;\Z)\cong\Z/3$, and the source has order
+three by arrows \textup{(1)}--\textup{(2)}, that injection is an
+isomorphism.  The composite is therefore
 an isomorphism, and the image of the degree-three colour class
 generates.  (The commuting square of arrow (2) in degrees $0$--$3$,
 the integral Bockstein implementation of arrow (3), and the
 generator matching are verified as exact matrix identities by
 \certref{I-ANOMALY-2}.)  The ambiguity accounting: the only
-non-canonical ingredient is a basis of the residue line, giving the
-stated $\pm1$; and pullback by inversion acts on
+non-canonical ingredient is the primitive character $\vartheta$ of
+the residue line; a residue-line basis merely writes that character in
+coordinates and gives the same $\pm1$.  Pullback by inversion acts on
 $H^3(B\Z/3;\UU(1))\cong\Z/3$, whose generator is quadratic in the
 degree-two generator $u$ of $H^{*}(B\Z/3;\Z)$, by
 $u\mapsto-u$, $u^2\mapsto u^2$: trivially.
@@ -537,9 +549,9 @@ $H^4(B\SU(3);\Z)\to H^4(B\mu_3;\Z)$ along the central inclusion is the
 \emph{zero} map (the central embedding is $\chi\oplus\chi\oplus\chi$;
 Whitney gives $c_2\mapsto3u^2=0$ and $c_1\mapsto3u=0$, while
 $c_3\mapsto u^3\neq0$): the $c_2$/instanton-density route cannot see
-the class; only the degree-three route works.  We note also that the
-residual $\pm1$ of the theorem is the standard $\UU(1)$-orientation
-convention of every SPT classification, and that the physical symmetry
+the class; only the degree-three route works.  The residual $\pm1$ of
+the theorem is the orientation ambiguity of this group-cohomology
+presentation, and the physical symmetry
 whose classifying space appears is, natively, $\Gal(\F_8/\F_2)$; the
 $\mu_3$ reading passes through the identification of
 Theorem~\ref{thm:colour-identity}.
@@ -547,10 +559,11 @@ Theorem~\ref{thm:colour-identity}.
 
 \begin{remark}[what the anomaly class does and does not force]
 \label{rem:matter-limits}
-The image class $\omega\neq0\in H^3(B\Z/3;\UU(1))$ is the 't~Hooft
-anomaly of a $(1{+}1)$-dimensional on-site $\Z/3$ symmetry,
-equivalently the label of a nontrivial $(2{+}1)$-dimensional $\Z/3$
-SPT phase.  Anomaly matching therefore demands: any
+The image class $\omega\neq0\in H^3(B\Z/3;\UU(1))$ is a
+group-cohomology 't~Hooft anomaly of a $(1{+}1)$-dimensional on-site
+$\Z/3$ symmetry, equivalently the label of a nontrivial
+$(2{+}1)$-dimensional $\Z/3$ SPT phase.  Within that
+group-cohomology model, anomaly matching therefore demands: any
 $(1{+}1)$-dimensional quantum system on which the Galois $C_3$ acts
 with this class cannot be trivially gapped --- it must be gapless or
 carry ($\ge3$-fold) degenerate symmetry-broken vacua --- and a
@@ -566,9 +579,9 @@ $2$-periodicity identifying $H^3$ with $H^5$ is cup product with a
 canonical one; for the one-form symmetry $\mu_3=Z(\SU(3))$ the target
 is $H^5(B^2\Z/3;\UU(1))$ \cite{hsinlamseiberg2019}, and the natural
 map (loop-space transgression) goes the other way, with no natural
-section; beyond-group-cohomology targets vanish for odd cyclic
-symmetries in the four-dimensional bosonic setting \cite{kapustin2014}
-\certref{I-ANOMALY-3}.  A canonical degree-raising map, or an
+section.  Neither observation supplies a canonical lift of the displayed
+degree-three class; no beyond-group-cohomology classification is invoked
+to close this gap \certref{I-ANOMALY-3}.  A canonical degree-raising map, or an
 independent derivation attaching the class to a
 $(1{+}1)$-dimensional subsector of the geometry, would be new input;
 the open problem is recorded in \S\ref{sec:related-work}.  What
@@ -697,10 +710,11 @@ every stage.
 the colour character, the dictionary class $\mathcal D$ of
 \eqref{eq:composed-class}, $c_3$, the coefficient-level
 $H^3(\Bcat;\St)$ class (with the same sign as colour, for all six
-$\Z[\zeta_3]$-linear transports), and the map $\Phi$ itself; the
+$\Z[\zeta_3]$-linear transports), and the map $\Phi_{\vartheta}$ itself; the
 composed SPT class in $H^3(B\Gal(\F_8/\F_2);\UU(1))$ is even ---
 duality-fixed precisely because the two $-1$'s of the coefficient
-class and of $\Phi$ cancel.  Duality fixes $\Gal(\F_8/\F_2)$ pointwise
+class and of $\Phi_{\vartheta}$ cancel.  Duality fixes
+$\Gal(\F_8/\F_2)$ pointwise
 (all twenty-one realized transports fix the Frobenius, none inverts
 it) and acts on $\St^{\Sigma}$ $\Z[\zeta_3]$-linearly by $-\zeta_3$.
 (Direct computation; verified by \certref{I-LATTICE-1}.  The
@@ -711,18 +725,18 @@ Lemma~\textup{\ref{lem:duality-group}}\,(ii).)
 \begin{remark}\label{rem:grammar-consistency}
 Part (c) resolves the apparent tension noted in
 Remark~\ref{rem:anomaly-map-remarks}: the coefficient-level
-degree-three class is odd, with the same sign as colour, and $\Phi$
+degree-three class is odd, with the same sign as colour, and $\Phi_{\vartheta}$
 carries odd weight; their composite --- the SPT class actually
 classified by $H^3(B\Gal(\F_8/\F_2);\UU(1))$ --- is fixed because the
 signs cancel, and the cancellation is exhibited, not assumed.
 \end{remark}
 
-\begin{remark}\label{rem:grammar-history}
-The expected parity, fixed in advance of the computation, placed the
-coefficient-level $H^3$ class and $\Phi$ in the even column; the
-computation refuted the expectation at exactly those two entries, and
-the proposition stands in the corrected form.  This is the second of
-the designed refutation-records of \S\ref{sec:intro-verification}.
+\begin{remark}[scope of the duality-grammar refutation record]\label{rem:grammar-history}
+The coefficient-level $H^3$ class and $\Phi_{\vartheta}$ are odd, as
+Proposition~\ref{prop:duality-grammar} states; their signs cancel only
+after composition to the even SPT class.  The primary certificate suite
+retains the rejected parity branch as the second designed refutation
+record of \S\ref{sec:intro-verification}.
 The free-layer and Clifford-centre rows of the same parity table are
 constructed in the companion paper \cite{companionII}, where the full
 table is printed; on this paper's side the free-block determinant
@@ -762,4 +776,4 @@ degrees one and two is the certified computation.
 
 The next section leaves the category and returns to the group: the
 weak sector is a statement about point stabilisers and the canonical
-cover, and needs none of the machinery above.
+cover, and does not use the categorical construction above.

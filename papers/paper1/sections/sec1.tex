@@ -4,18 +4,21 @@
 \section{Introduction}
 \label{sec:intro}
 
-Every result of this paper is a statement about one finite object: the
-projective plane over the field with two elements, together with its
-symmetry group $G=\GL(3,\F_2)\cong\PSL(2,7)$ of order $168$ and one
-canonical integral lattice --- the rank-eight Steinberg lattice $\St$,
-realised as the cycle lattice of the Heawood incidence graph.  The
-question the paper answers is how much of the structure of the
-Standard-Model gauge sector --- the global form of the gauge group,
-its central arithmetic, and the matter content of one generation ---
-is determined by invariants of that object; and, with equal care, how
-much is not.  Every hypothesis that is a choice rather than a theorem
---- one declared frame, and one binary reading --- is stated as a
-hypothesis, and the paper's negative results delimit the positive ones.
+The internal mathematical data of this paper begin with one finite
+object: the projective plane over the field with two elements, together
+with its symmetry group $G=\GL(3,\F_2)\cong\PSL(2,7)$ of order $168$
+and one canonical integral lattice --- the rank-eight Steinberg lattice
+$\St$, realised as the cycle lattice of the Heawood incidence graph.
+The theorem chain combines invariants of that object with two inputs
+named whenever they are used: the declared multiplet frame and the
+imported classical integer anomaly layer.  It asks how much of the
+structure of the Standard-Model gauge sector --- the global form of the
+gauge group, its central arithmetic, and the matter content of one
+generation --- follows conditionally from these data; and, with equal
+care, how much does not.  Every hypothesis that is a choice rather than
+a theorem --- one declared frame, and one binary reading --- is stated
+as a hypothesis, and the paper's negative results delimit the positive
+ones.
 
 Three theorems carry the paper; we state them here informally,
 merging the first two --- the dichotomy (Theorem~B) and the
@@ -28,8 +31,8 @@ into a single statement.
 \emph{The pointed plane canonically determines a three-dimensional
 representation $U$ (colour) and, on the double cover of the even part
 of the point stabiliser, a two-dimensional representation $H$ (weak),
-each with canonically trivial determinant.  Under the standard reading
-of ``the gauge group of a multiplet'' --- a declared frame, stated in
+each with canonically trivial determinant.  Under the declared
+multiplet frame for ``the gauge group of a multiplet'' --- stated in
 full as Definition~F --- the pair $(U,H)$ admits exactly two uniform
 readings: as two objects, giving $\SU(3)\times\SU(2)$ with no
 hypercharge; or as one multiplet $W=U\oplus H$, giving the
@@ -42,16 +45,14 @@ cohomology groups produced by the object itself:}
 \qquad
 \mu_2=\widehat H^0\bigl(\Gal(\F_9/\F_3);\F_9^{(1)}\bigr),
 \]
-\emph{attached to the pair of fields $(\F_8,\F_9)$ --- the unique pair
-of consecutive perfect powers --- with extension degrees
-$(3,2)=(\dim U,\dim H)$.  The geometry does not choose between the two
-readings; that binary choice is the single physical input beyond the
-frame.}
+\emph{attached to the pair of fields $(\F_8,\F_9)$.  The geometry does
+not choose between the two readings; that binary choice is the single
+physical input beyond the frame.}
 
 \medskip
 \noindent\textbf{The generation theorem (\S\ref{sec:generation}).}
 \emph{On the multiplet reading, the multiplet $W$ is itself
-anomaly-inconsistent, so the frame demands completion.  Among all
+anomaly-inconsistent.  Under the stated anchor and minimality hypotheses, among all
 finite matter contents $X$ over the unitary dual of $\SUU$ such that
 $W\cup X$ is totally chiral and anomaly-consistent --- with respect to
 the complete integer anomaly layer of this global form on plain Spin
@@ -80,7 +81,8 @@ above (\S\ref{sec:colour}).  At degree three the group sees nothing:
 $H^3(G;\St)_{(3)}=0$.  The degree-three class that does exist lives one
 level up, on the transporter category of fixed sectors, where the
 integral cohomology is $\Z^4\oplus\Z/3$ in degree one and $\Z/3$ in
-degree three; a natural map carries the degree-three class to a
+degree three; for either primitive character of the residue line, the map
+$\Phi_{\vartheta}$ carries the degree-three class to a
 generator of $H^3(B\Gal(\F_8/\F_2);\UU(1))\cong\Z/3$, the standard
 classification group of $(1{+}1)$-dimensional 't~Hooft anomalies of
 the Galois symmetry (\S\ref{sec:category}).  The weak sector
@@ -90,12 +92,12 @@ $\SL_2(\F_3)$, producing $\mu_2$ in Tate degree zero.
 After the
 dichotomy and the generation theorem, the construction is run across
 the whole family $\PP^{n-1}(\F_2)$ as a control (\S\ref{sec:family}):
-the colour mechanism can mint only prime-order groups, the isolated
+the colour construction yields only prime-order groups, the isolated
 Galois carrier exists only at $n=3$, a coprime weak partner exists
-only at $n=3$, and, among the prime centres the family can mint, only
+only at $n=3$, and, among the prime centres arising in the family, only
 $p=3$ is visible in the four-dimensional anomaly degree; four
-predictions fixed in advance of computation held at the untouched
-member $\PP^6(\F_2)$.  A logically terminal section
+out-of-sample checks at the untouched member $\PP^6(\F_2)$ have the
+stated values (Remark~\ref{rem:family-pg62}).  A logically terminal section
 (\S\ref{sec:sixteenth}) re-poses the completion problem under an
 imported twisted spin structure, where the minimal completion gains
 exactly the singlet ($\nu_R$-shaped) sixteenth slot and the exterior
@@ -120,7 +122,7 @@ existence of hypercharge --- is not derived; it is the single
 structural bit (Remark~\ref{rem:structural-bit}), and the computed
 cohomology provably supplies neither the bit nor the weights through
 any pairing examined (Remark~\ref{rem:pairings-negative}).
-\item The forcing engine of the generation theorem is the imported
+\item The decisive constraint in the generation theorem is the imported
 classical integer anomaly layer, named as an import; the internal
 mod-$3$/mod-$2$ arithmetic of the object alone forces only the mirror
 $\bar W$ (Proposition~\ref{prop:gen-mirror}), and the $\mu_6$
@@ -164,38 +166,18 @@ proof steps with the notation ``direct computation; verified by
 \certref{I-GAUGE-5}'', where the bracketed label cites a row of the
 machine-checked claim index (Appendix~\ref{app:claim-index}).
 
-Each
-row lists the certificate scripts that verify the claim: a
-\emph{primary} certificate, which recomputes the fact from scratch
-(no precomputed matrix is read), and, in $20$ of the index's $67$
-rows, also an \emph{independent re-implementation} --- fresh code
-written against the statement alone, by design sharing no helpers
-with the primary, and produced in a separate session from a
-claims-only specification, so that the independence claimed is
-informational (no access to the primary's code), not independence of
-authorship --- whose agreement is required check by check.  The $20$
-comprise the eleven rows whose grade is or includes \grade{CONFIRMED}
-(the grade that, by its definition below, demands one) together with
-eight \grade{PROVEN} rows and one convention row whose finite
-computations are twin-checked as well.  One disclosed node inverts
-the two suites' roles: a single margin-band shape of the generation
-sweep is flagged by the primary certificate and decided exactly only
-in the independent suite, so that node's decision rests on one suite
-rather than two (Lemma~\ref{lem:gen-pershape}).
-
-The $47$ rows without an independent re-implementation are of four
-kinds:
-\begin{itemize}
-\item $28$ rows at \grade{PROVEN} grades, where the printed hand
-proof carries the claim and the certificate corroborates it or checks
-its finite steps;
-\item $15$ conventions, definitions, records and named classical
-imports;
-\item two record-grade rows (a route-level prediction and a capped
-negative);
-\item one \grade{COMPUTED-SUPPORTED} row and one \grade{BLOCKED} row
-(grades defined below).
-\end{itemize}
+Each row lists the certificate scripts that verify the claim: a
+\emph{primary} certificate and, where catalogued, an
+\emph{independent re-implementation} --- fresh code written against
+the statement alone, by design sharing no helpers with the primary.
+The claim index, rather than prose totals that can go stale when claims
+move between papers, records which rows have that second
+implementation.  The independence claimed is informational (no access
+to the primary's code), not independence of authorship.  One disclosed
+node inverts the two suites' roles: a single margin-band shape of the
+generation sweep is flagged by the primary certificate and decided
+exactly only in the independent suite, so that node's decision rests on
+one suite rather than two (Lemma~\ref{lem:gen-pershape}).
 Three of these
 absences are individually disclosed at their point of use: the
 canonical-cover certificate (where a certificate-free
@@ -203,16 +185,14 @@ classical route is printed instead, Remark~\ref{rem:object-cover-classical}),
 the duality-transport certificate (where the convention-free content
 is proved by hand and the module computes both transports itself),
 and the $\Z_4$-reduction of \S\ref{sec:sixteenth} (where the
-mandatory re-implementation did not complete; the verification status
-there is stated in Remark~\ref{rem:sixteenth-verification}).
+independent re-implementation remains incomplete; its precise scope is
+stated in Remark~\ref{rem:sixteenth-verification}).
 
-Several
-computations were carried out against expectations fixed in advance,
-and in five instances the computation refuted the expected statement;
-every affected statement is printed in its correct form, with the
-refuted expectation noted where it is instructive.  Three of the five
-are kept as \emph{designed refutation-records} in the certificates
-themselves: for the colour mirror
+Several computations distinguish among explicitly stated alternative
+claims; five reject one such alternative.  Every affected statement is
+printed in its correct form, with the rejected alternative retained
+only where it clarifies the result.  Three of the five are kept as
+\emph{designed refutation records} in the certificates themselves: for the colour mirror
 (Remark~\ref{rem:colour-mirror-history}) and the duality-grammar
 parity (Remark~\ref{rem:grammar-history}) the refuted clauses are
 retained as named failing checks with pinned signatures, which the
@@ -232,8 +212,9 @@ The claim index records, for
 every label, the kind of statement, its verification grade, and the
 certificate paths; grades appear in the index and, with one
 deliberate exception, are attached to no statement in the body text
---- the exception is the paper's single claimed-novel derivation,
-which carries its grade in place (Result~\ref{res:twist-reduction}).
+--- the exception is the paper's single derivation not yet independently
+reproduced, which carries its grade in place
+(Result~\ref{res:twist-reduction}).
 The grade vocabulary is fixed and may
 never be inflated:
 \begin{itemize}
@@ -242,8 +223,8 @@ re-runnable certificate; imports named as imports.
 \item \grade{CONFIRMED} --- primary computation plus an independent
 adversarial re-implementation, with zero contradictions: a verified
 computation, not a theorem.
-\item \grade{COMPUTED-SUPPORTED} --- the primary suite passes; the
-mandatory independent re-implementation did not complete.  One notch
+\item \grade{COMPUTED-SUPPORTED} --- primary suite passes; mandatory
+independent re-implementation did not complete.  One notch
 below \grade{CONFIRMED}, never inflated.
 \item \grade{BLOCKED} --- completion needs an ingredient that cannot
 be produced from present data; the missing ingredient is named inside
@@ -252,11 +233,8 @@ the statement.
 named import: a citation, not a certificate.
 \item \emph{convention} --- a documented choice, quotiented by its
 orbit.
-\item \emph{route-level prediction} and \emph{capped negative} ---
-record grades: respectively, falsifiable content registered from a
-disclosed identification route, with no evidential grade claimed;
-and a negative report whose supported conclusion is deliberately the
-weaker one.
+\item \emph{capped negative} --- a negative report whose supported
+conclusion is deliberately the weaker one.
 \end{itemize}
 Index rows refine these with parenthetical qualifiers that name the
 division of evidence between printed proof and certificate
@@ -269,18 +247,19 @@ stronger is typeset anywhere.
 The full suite is re-runnable from the repository accompanying this
 paper and is deposited as ancillary material at submission.
 
-\subsection{Relation to the companion paper}
+\subsection{Relation to Papers II and III}
 \label{sec:intro-companion}
 
 This paper is self-contained.  The same categorical cohomology whose
 torsion is the colour class has a free layer $\Z^4$; its arithmetic
 --- an ideal lattice over a Salem field, a ray class identity, a
 Stark-unit identity, and a no-map theorem --- is the subject of the
-companion paper~\cite{companionII}, which is likewise self-contained.
-The present paper draws on it for exactly two purposes: the route
-behind the neutrino record of \S\ref{sec:predictions}, and the no-map
-theorem that fixes what any future flavour claim would have to
-exhibit.  No theorem of this paper depends on the companion paper.
+companion Paper~II~\cite{companionII}, which is likewise
+self-contained.  Exploratory flavour-facing constructions, numerical
+comparisons, their frozen null models, and their adverse assessment
+history are collected separately in Paper~III~\cite{companionIII}.  This paper cites those
+records only to state its scope.  No theorem of this paper depends on
+Paper~II or Paper~III.
 (One certificate row, \texttt{I-LATTICE-1}, is verified by scripts
 housed under the companion paper's directory of the shared certificate
 repository; re-running it needs only that repository, not the

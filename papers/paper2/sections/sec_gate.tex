@@ -161,7 +161,8 @@ field.
 \begin{enumerate}
 \item[(i)] The splitting field over $\Q$ of the $3$-division
 polynomial of $E$ equals $M_L=K_{(3)}$.
-\item[(ii)] The Salem generator is literally a $3$-torsion coordinate:
+\item[(ii)] The Salem generator is an explicit rational cubic in a
+$3$-torsion coordinate:
 \begin{equation}\label{eq:gate-lambda}
 \lambda=\frac{4+12x_0+6x_0^2-3x_0^3}{7}
 \end{equation}
@@ -182,7 +183,7 @@ $\Gal\bigl(K(E[3])/K\bigr)$ via the CM action, as the inflation of
 the character of $\Gal(K_{(3)}/K)$ through the quotient
 $C_8\twoheadrightarrow C_8/\{\pm1\}\cong C_4$; the realisation is
 verified by an exact character comparison at all $81$ split primes
-$p<10^3$ (Deuring's relation
+$p<10^3$ (the CM trace relation
 $a_p(E)=\varphi(\mathfrak p)+\bar\varphi(\mathfrak p)$ at all $167$
 good primes below $10^3$, and the congruence
 \begin{equation}\label{eq:gate-congruence}
@@ -269,34 +270,32 @@ is by its definition the inflation through
 $C_8\twoheadrightarrow C_4$ of the ray class character.  The exact
 comparison is then checked Frobenius by Frobenius, as a certified
 computation \certref{II-RAYCLASS-5}: at split
-$p=\mathfrak p\bar{\mathfrak p}$ of good reduction, Deuring's theorem
-\cite{deuring1953} gives
+$p=\mathfrak p\bar{\mathfrak p}$ of good reduction, the CM trace formula
+\cite[Ch.~II, \S\S9--10, esp.~Prop.~10.4 and Thm.~10.5]{silverman1994} gives
 $a_p(E)=\varphi(\mathfrak p)+\bar\varphi(\mathfrak p)$ (at inert $p$,
 $a_p(E)=0$), verified at all $167$ good primes below $10^3$; in
 \eqref{eq:gate-congruence} the left side is
 $\psi(\mathfrak p)+\psi(\bar{\mathfrak p})$ and the right side is
 $\varphi(\mathfrak p)^2+\bar\varphi(\mathfrak p)^2\bmod3$ (squaring
-the Deuring relation); and the tested Frobenius classes cover all
+the CM trace relation); and the tested Frobenius classes cover all
 eight classes of $(\ringO K/3)^\times$ and all four ray classes, so
 the character is identified on the whole group, up to the single
 $\chi/\bar\chi$ convention bit.
 \end{proof}
 
-The suite behind Theorem~\ref{thm:gate} comprises $109$ named checks,
-with a blind independent re-implementation ($77$ checks) in which the
-CM structure of $E$ is certified through an independent
-V\'elu-quotient construction \cite{velu1971} and part~(i) is
-re-established by a resultant root-bijection route
-\certref{II-RAYCLASS-5}.
+The exact finite identities used above are independently reconstructed:
+a V\'elu-quotient route identifies the CM structure of $E$, and a
+resultant root-bijection re-establishes part~(i) without the ray-class
+squeeze \certref{II-RAYCLASS-5}.
 
 \begin{remark}[what the congruence does and does not test]
 \label{rem:gate-congruence-honesty}
 Given the construction $\psi=\iota\circ\chi_3^2$ and the separately
-verified Deuring rows, the congruence \eqref{eq:gate-congruence} is an
+verified CM-trace rows, the congruence \eqref{eq:gate-congruence} is an
 implied identity rather than an independent test --- the $81/81$ count
 could not have failed independently of those rows, and it does not
 distinguish $\psi$ from $\bar\psi$.  The genuinely load-bearing
-verified content at the primes is the Deuring sign law (the point
+verified content at the primes is the CM-trace sign law (the point
 counts of $E$ select the quadratic-residue branch of the form solution
 $4p=A^2+7B^2$: $a_p(E)\bmod7\in\{1,2,4\}$ at every split prime, never
 the non-residue branch --- a theorem-shaped output, not a convention)
@@ -319,7 +318,7 @@ $k_p$, and
 \begin{proof}
 For split $p\nmid 21$, reduction is injective on $E[3]$ and
 $\mathrm{Frob}_p$ acts $\ringO K$-linearly as multiplication by the
-Deuring generator $\pi$ (up to the $\chi/\bar\chi$ bit).  The four
+CM generator $\pi$ (up to the $\chi/\bar\chi$ bit).  The four
 roots of $q$ correspond to the four $\pm$-classes
 $\F_9^\times/\{\pm1\}\cong C_4$, on which multiplication by $\pi$ is
 translation by the class $[\pi]$ --- a regular action.  Every
@@ -348,16 +347,40 @@ By Theorem~\ref{thm:gate}(i,iii), $K(E[3])\supseteq M_L$ with
 $[K(E[3]):M_L]=8/4=2$, and $K(E[3])$ is generated over
 $K(x(E[3]))=M_L$ by any $y$-coordinate; for this model
 $y=(\psi_2-x)/2$ with $\psi_2^2$ the displayed cubic, so adjoining
-$y_0$ is adjoining $\sqrt\delta$.  That $\delta$ is not a square in
-$M_L$ (so the step is genuinely quadratic), that all four conjugates
-of $\delta$ lie in one square class (so the step is well defined
-independently of the root chosen), and that $\delta\cdot m$ is a
-nonsquare for every rational square class $m\in\pm\{1,3,7,21\}$ (so
-the step is genuinely $3$-division data, not a rational quadratic
-twist) are certified computations \certref{II-RAYCLASS-5}
-\certref{II-STARK-1}.  The norm $\Nm_{L/\Q}(\delta)=-7^6/3^3$ and the
-ramification bookkeeping of the quadratic step belong to the fence,
-Theorem~\ref{thm:fence}(c).
+$y_0$ is adjoining $\sqrt\delta$.  The nontrivial element of
+$\Gal(K(E[3])/M_L)$ is $[-1]$, and it changes
+$2y_i+x_i=\sqrt{\delta_i}$ to its negative for every $x_i$.  Thus no
+$\delta_i$ is a square in $M_L$, and each
+$M_L(\sqrt{\delta_i})$ is the unique nontrivial quadratic extension
+$K(E[3])/M_L$; the four $\delta_i$ have one square class.
+
+It remains to exclude rational quadratic data.  Put $F=K(E[3])$.
+The extension $F/\Q$ is Galois of degree $16$.  Its mod-$3$ image
+contains the $C_8=(\ringO K/3)^\times$ of~(iii), and complex
+conjugation acts on this Cartan by $u\mapsto u^3$: indeed, for
+$\omega=(1+\sqrt{-7})/2$, one has
+$\bar\omega=1-\omega=\omega^3$ in $\F_9$.  This nontrivial action
+places conjugation outside the abelian Cartan, and hence
+\[
+ \Gal(F/\Q)\cong C_8\rtimes_{\,3}C_2,
+\]
+the normalizer of the nonsplit Cartan.  Its abelianization is
+$C_2\times C_2$, so $F$ has exactly three quadratic subfields.  They
+are already in $M_L$: by $f(t)=t^2g(t+t^{-1})$,
+$\sqrt{21}=2(\lambda+\lambda^{-1})-1\in L$, and then
+$\sqrt{-3}$ and
+$\sqrt{-7}=\sqrt{-3}\sqrt{21}/3$ lie in $M_L$.  These exhaust the
+quadratic subfields of $F$.  Multiplication by
+$-3$, $-7$, or $21$ therefore preserves the nonsquare class of
+$\delta$; and if $\delta m$ were a square in $M_L$ for one of the
+remaining classes $m\in\{-1,3,7,-21\}$, then
+$\sqrt m\in F$ would give a fourth quadratic subfield.  This is
+impossible.  Hence $\delta m$ is a nonsquare for every
+$m\in\pm\{1,3,7,21\}$.  The certificates
+\certref{II-RAYCLASS-5} and \certref{II-STARK-1} provide independent
+exact checks of these identifications.  The norm
+$\Nm_{L/\Q}(\delta)=-7^6/3^3$ and the ramification bookkeeping of the
+quadratic step belong to the fence, Theorem~\ref{thm:fence}(c).
 \end{proof}
 
 \begin{remark}[scope]\label{rem:gate-scope}
@@ -376,8 +399,7 @@ Two features exceed the classical prediction
 $K(x(E[3]))=K_{(3)}$: the identification holds over $\Q$, not merely
 over $K$; and the dictionary is explicit, the cubic
 \eqref{eq:gate-lambda} and its inverse \eqref{eq:gate-x0}.  What the
-theorem does \emph{not} do is produce any statement about flavour: it
-makes such comparisons formulable against these objects, and their
-assessment is the business of Section~\ref{sec:nomap} and
-Appendix~\ref{app:flavour}, nothing stronger.
+theorem does \emph{not} do is provide a map from these objects to
+flavour observables.  Any numerical comparison is assessed separately
+in Paper~III~\cite{companionIII}, and none is used in the present result.
 \end{remark}

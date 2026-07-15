@@ -10,6 +10,8 @@ Two independent evaluations:
 Then compare against log(lambda), lambda>1 the largest root of
 f = x^4-x^3-3x^2-x+1, to >= 40 digits.  Both chi/chibar forks computed.
 """
+import sys
+
 import mpmath as mp
 import cypari2
 
@@ -18,6 +20,7 @@ pari.allocatemem(2**30, silent=True)
 
 PASS, FAIL = [], []
 def check(name, ok, detail=""):
+    ok = bool(ok)
     tag = "[PASS]" if ok else "[FAIL]"
     (PASS if ok else FAIL).append(name)
     print(f"{tag} {name}" + (f"  -- {detail}" if detail else ""))
@@ -46,8 +49,13 @@ for x in range(3):
         if f9_pow((x, y), 4) == (2, 0) :  # a^4 = -1  <=> order 8
             gen = (x, y); break
     if gen: break
-assert gen is not None
-check("F9_generator_found", True, f"gen = {gen[0]}+{gen[1]}w, gen^4=-1")
+nonzero_f9 = {(x, y) for x in range(3) for y in range(3) if (x, y) != (0, 0)}
+generator_order_8 = (gen is not None and f9_pow(gen, 4) == (2, 0)
+                     and f9_pow(gen, 8) == (1, 0))
+check("F9_generator_found", generator_order_8,
+      f"gen = {gen[0]}+{gen[1]}w, gen^4=-1" if gen is not None else "no order-8 generator")
+if not generator_order_8:
+    raise SystemExit(1)
 
 # discrete log table
 dlog = {}
@@ -55,7 +63,8 @@ e = (1, 0)
 for k in range(8):
     dlog[e] = k
     e = f9_mul(e, gen)
-check("F9_star_order_8", len(dlog) == 8)
+dlog_bijection = set(dlog) == nonzero_f9 and sorted(dlog.values()) == list(range(8))
+check("F9_star_order_8", dlog_bijection)
 
 # chi(gen) = i^1 (fork A) or i^3 (fork B = complex conjugate character)
 # psi values as 4th roots of unity, exact exponent mod 4:
@@ -65,14 +74,18 @@ def psi_exponent(x, y, fork):
     if a == (0, 0):
         return None  # not coprime to 3
     k8 = dlog[a]
-    if k8 % 2 != 0:
-        # chi has order 4 on F9^*: chi(g)=i means chi(g^k)=i^k; i^k for odd k is
-        # a primitive 8th root ONLY if chi(g) had order 8. chi(g)=i => chi(g^k)=i^k
-        pass
     k = (k8 * (1 if fork == 0 else 3)) % 4
     return k
 # NOTE: chi(g) = i gives chi well defined on F9^*/{...}? chi(-1) = chi(g^4) = i^4 = 1: OK,
 # well-defined on ideals since generators of (alpha) differ by +-1.
+quartic_character_exact = (dlog_bijection
+    and all(psi_exponent(2, 0, fork) == 0 for fork in (0, 1))
+    and all(psi_exponent(*gen, fork) in (1, 3) for fork in (0, 1))
+    and all((psi_exponent(*f9_mul(a, b), fork)
+             - psi_exponent(*a, fork) - psi_exponent(*b, fork)) % 4 == 0
+            for fork in (0, 1) for a in nonzero_f9 for b in nonzero_f9))
+check("quartic_character_both_forks_exact", quartic_character_exact,
+      "both characters are multiplicative, order four, and trivial on -1")
 
 # a_n = (1/2) * sum_{alpha: N(alpha)=n, 3 !| alpha} chi(alpha)
 def build_an(Nmax, fork):
@@ -115,18 +128,37 @@ check("a_3=0_and_a_9=0", an[3] == 0 and an[9] == 0, "psi ramified at p_3")
 check("a_7_norm_of_ramified_prime", an[7] in (-1, 0, 1), f"a_7={an[7]}")
 
 # ---------------------------------------------------------------- root number
-# F(t) = sum a_n exp(-c n t), c = 2 pi / sqrt(63); Fricke: F(1/t) = eps * t * F(t)
-def theta_ratio(t, prec):
+# F(t) = sum a_n exp(-c n t), c = 2 pi / sqrt(63); Fricke: F(1/t) = eps * t * F(t).
+# The coefficient bound |a_n| <= n gives sum_{n>N} n q^n exactly, so the
+# finite theta comparison below has a certified error interval.
+def theta_partial(t, prec):
     mp.mp.dps = prec
     c = 2 * mp.pi / mp.sqrt(63)
-    F = lambda u: mp.fsum(an[n] * mp.exp(-c * n * u) for n in range(1, Nmax + 1))
-    return F(1 / t) / (t * F(t))
+    return mp.fsum(an[n] * mp.exp(-c * n * t) for n in range(1, Nmax + 1))
 
-mp.mp.dps = 40
-r = theta_ratio(mp.mpf("1.17"), 40)
-eps = 1 if abs(r - 1) < mp.mpf(10) ** -25 else (-1 if abs(r + 1) < mp.mpf(10) ** -25 else None)
-check("root_number_determined", eps is not None, f"F(1/t)/(tF(t)) = {mp.nstr(r, 30)}")
+def theta_tail_bound(t, prec):
+    mp.mp.dps = prec
+    c = 2 * mp.pi / mp.sqrt(63)
+    q = mp.exp(-c * t)
+    return q**(Nmax + 1) * ((Nmax + 1) - Nmax * q) / (1 - q)**2
+
+t_root = mp.mpf("1.17")
+mp.mp.dps = 90
+root_num = theta_partial(1 / t_root, 90)
+root_den = t_root * theta_partial(t_root, 90)
+root_err = theta_tail_bound(1 / t_root, 90) + t_root * theta_tail_bound(t_root, 90)
+root_plus_upper = abs(root_num - root_den) + root_err
+root_minus_lower = abs(root_num + root_den) - root_err
+root_den_nonzero = abs(root_den) > t_root * theta_tail_bound(t_root, 90)
+root_sign_certified = root_den_nonzero and root_plus_upper < root_minus_lower and root_plus_upper < mp.mpf(10)**-40
+root_ratio = root_num / root_den if root_den_nonzero else mp.nan
+eps = 1 if root_sign_certified else None
+check("root_number_determined", root_sign_certified,
+      f"F(1/t)/(tF(t))={mp.nstr(root_ratio, 35)}, plus_err<={mp.nstr(root_plus_upper, 3)}, "
+      f"minus_distance>={mp.nstr(root_minus_lower, 3)}")
 check("root_number_value", eps == 1, f"eps = {eps}")
+if eps is None:
+    raise SystemExit(1)
 
 # ---------------------------------------------------------------- L'(0,psi)
 # Lambda(s) = (sqrt63/2pi)^s Gamma(s) L(s) entire; L(0)=0;
@@ -202,3 +234,5 @@ check("Lprime0_psi2_=_(1/3)log_eps21", abs(p2v - mp.log(eps21) / 3) < mp.mpf(10)
 print()
 print(f"checks: {len(PASS)} passed, {len(FAIL)} failed")
 print("ALL_CHECKS_PASSED" if not FAIL else "FAILURES: " + ", ".join(FAIL))
+if FAIL:
+    raise SystemExit(1)

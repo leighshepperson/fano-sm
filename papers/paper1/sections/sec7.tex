@@ -5,12 +5,12 @@
 
 Section~\ref{sec:dichotomy} left one route open: fermion content
 together with anomaly cancellation.  This section takes that route to
-its end.  On the multiplet reading of Theorem~B, the frame's own
-matter content is anomaly-inconsistent --- the frame itself demands
-completion --- and the minimal totally chiral anomaly-consistent
-completion of the Fano multiplet $W$ exists, is unique, and is exactly
-one Standard-Model generation, presented in closed form by the
-exterior algebra of $W$.  The theorem is posed under explicit
+its end.  On the multiplet reading of Theorem~B, the specified matter
+content $W$ is anomaly-inconsistent.  Subject to the anchor and
+minimality hypotheses stated below, its minimal totally chiral
+anomaly-consistent completion exists, is unique, and is exactly one
+Standard-Model generation, presented in closed form by the exterior
+algebra of $W$.  The theorem is posed under explicit
 hypotheses --- branch~(ii) of Theorem~B, Definition~F's block-diagonal
 ambient, anomaly completeness on plain Spin structure, minimality as
 the selection principle, and the anchor at $W$ --- and each hypothesis
@@ -36,8 +36,9 @@ pair $\pm(2,-3)$, and
 \]
 in the integer $y$-normalisation (the Standard-Model hypercharge is
 $Y=y/6$).  The Fano symmetry group $\GL(3,\F_2)$ makes no further
-appearance in this section; the derivation of the pair $(G,W)$ from
-the pointed plane is choice-free by
+appearance in this section; within the one-multiplet branch of the
+declared frame, the cited results determine the pair $(G,W)$ from
+the pointed plane up to the convention group by
 Proposition~\ref{prop:object-pointed} and
 Theorems~\ref{thm:object-cover}, \ref{thm:weak-doublet},
 \ref{thm:multiplet}, \ref{thm:dichotomy}, with the residual
@@ -77,13 +78,18 @@ $(-1)^{d_2-1}=(-1)^{\tilde p}=(z^{3})^{\tilde p}$; and the circle acts
 by $z^{y}$.  In total $\xi$ acts by $z^{-2t+3\tilde p+y}$, which is
 trivial iff $y\equiv2t-3\tilde p\pmod6$.  For (i): $W$ is faithful
 (the kernel of $W$ on the covering group is exactly $\mu_6$ by
-Lemma~\ref{lem:kernel}), and for a compact group a faithful
-representation tensor-generates the whole dual: the matrix
-coefficients of $\bigoplus_{k,l\le N}W^{\otimes k}\otimes\overline
-W^{\otimes l}$ form a conjugation-closed unital $*$-algebra separating
-the points of $G$, dense in $C(G)$ by Stone--Weierstrass, so every
-irreducible appears in some mixed tensor power by Peter--Weyl.  For
-(ii): an element of $\mu_6\cap(\SU(3)\times\SU(2))$ has $z=1$ in the
+Lemma~\ref{lem:kernel}).  As $N$ ranges over the nonnegative integers,
+the union of the matrix-coefficient spaces of
+$\bigoplus_{k,l\le N}W^{\otimes k}\otimes\overline
+W^{\otimes l}$ is a conjugation-closed unital $*$-algebra:
+multiplication adds tensor degrees, and conjugation exchanges $W$ with
+$\overline W$.  It separates the points of $G$, hence is uniformly
+(and therefore $L^2$) dense in $C(G)$ by Stone--Weierstrass.  If an
+irreducible did not occur in any mixed tensor power, its nonzero
+Peter--Weyl coefficient space would be $L^2$-orthogonal to this dense
+algebra, a contradiction.  Thus every irreducible occurs in some mixed
+tensor power.  For (ii): an element of $\mu_6\cap(\SU(3)\times\SU(2))$
+has $z=1$ in the
 presentation of Lemma~\ref{lem:forcing}, hence is the identity.  (The
 kernel computation, a constructive tensor-closure sweep of the full
 in-band dual, and the triviality of $\mu_6\cap(\SU(3)\times\SU(2))$
@@ -97,13 +103,21 @@ A \emph{matter content} is a finite multiset $X$ over $\Irr(G)$
 a multiplicity, $d_2$ the $\SU(2)$ dimension, $\dim_3$ the $\SU(3)$
 dimension).
 \begin{itemize}
-\item[\textup{(i)}] $X$ is \emph{totally chiral} if the total
-representation admits no $G$-invariant fermion bilinear ---
-equivalently, no member's conjugate is a member and no member is
-self-conjugate (real or pseudoreal; a self-conjugate member is its own
-conjugate, so the first clause covers it).  Chirality is a stipulation
-of the problem, not an output; in particular no spacetime-chirality
-derivation is made anywhere in this section.
+\item[\textup{(i)}] $X$ is \emph{totally chiral} when no member's
+conjugate is a member (so a self-conjugate member is excluded as its
+own conjugate).  This is the exact predicate used in the finite
+enumeration.  For the present global form it is equivalent to absence
+of a $G$-invariant left-Weyl mass bilinear: a self-conjugate
+$(a,b;d_2;y)$-label has $a=b$ and $y=0$, while \textup{L0} then forces
+$d_2$ odd; the self-dual $\SU(3)$ representation $(a,a)$ and the
+odd-dimensional $\SU(2)$ representation are both of real type.
+Thus every self-conjugate label in $\Irr(G)$ has a symmetric invariant
+pairing, as does a conjugate pair.  This is not a generic statement
+about pseudoreal representations, whose invariant pairing is
+alternating; no self-conjugate pseudoreal label occurs in
+$\Irr(G)$.  Chirality is a stipulation of the problem, not an output;
+in particular no spacetime-chirality derivation is made anywhere in
+this section.
 \item[\textup{(ii)}] The \emph{measure} is $D(X)$, the total complex
 dimension of $X$, with cardinality as tiebreak.  (So that the choice
 of measure cannot silently select the winner, a cardinality-primary
@@ -111,8 +125,10 @@ view of the same problem is decided alongside: the minimum
 \emph{cardinality} over all consistent totally chiral anchored
 completions is $3$, by an exact case analysis valid at every $D$ ---
 one- and two-member completions are impossible outright --- and the
-cardinality-primary minimiser is the same multiset
-\eqref{eq:gen-winner}; verified by \certref{I-GENERATION-5}.)
+minimum of $D(X)$ within that cardinality-three stratum is uniquely
+$10$, attained by \eqref{eq:gen-winner}.  Thus the lexicographic order
+with cardinality primary and $D(X)$ secondary has the same unique
+minimiser; verified by \certref{I-GENERATION-5}.)
 \item[\textup{(iii)}] The \emph{anchor hypothesis}: completions are
 completions \emph{of the fixed multiplet} $W$; one minimises $D(X)$
 over multisets $X$ such that $W\cup X$ is totally chiral and
@@ -159,8 +175,8 @@ verified by \certref{I-GENERATION-2}.)
 
 The consistency conditions come in three layers, and the provenance
 of each is part of every statement that uses it: an internal descent
-layer, a residue layer, and the classical integer anomaly layer,
-imported whole.  Keeping them separate is what makes the
+layer, a residue layer, and the classical integer anomaly layer, with
+its external inputs identified explicitly below.  Keeping them separate is what makes the
 division-of-labour results of \S\ref{sec:generation-controls}
 possible.
 
@@ -187,7 +203,7 @@ $FS(H)=-1$.
 \end{itemize}
 \end{definition}
 
-\begin{proposition}[imported: the integer anomaly layer \textup{L-Z},
+\begin{proposition}[the integer anomaly layer \textup{L-Z},
 and its completeness]\label{prop:gen-integer-layer}
 For a matter content $X$ of the global form $G=\SUU$ on plain Spin
 structure, anomaly consistency over the integers is the vanishing of
@@ -199,12 +215,12 @@ this global form, is not an independent constraint: given \textup{L0}
 it is the mod-$2$ shadow of $[\SU(2)]^2\UU(1)$
 (Lemma~\ref{lem:gen-shadow} below).  The list is \emph{complete} for
 this global form on plain Spin structure in both halves: the five
-functionals exhaust the local (perturbative) anomalies --- they are
-the coefficients of the degree-six anomaly polynomial of $G$
-\cite{okubopatera1983,okubopatera1984,davighigripaioslohitsiri2020}
---- and $\Omega^{\mathrm{Spin}}_5(BG)=0$
-\cite{davighigripaioslohitsiri2020} leaves no further global
-(nonperturbative) constraint.
+functionals exhaust the local (perturbative) anomalies, by the
+degree-six invariant-polynomial count given in the proof below, and the exact
+$\Gamma_6$ computation gives $\Omega^{\mathrm{Spin}}_5(BG)=0$
+\cite[\S\,4.5, Eq.~(4.45)]{davighigripaioslohitsiri2020}, leaving no
+residual global (nonperturbative) condition once the local polynomial
+vanishes.
 The per-member charges are the classical closed forms
 \begin{gather*}
   \dim(a,b) = \tfrac{1}{2}(a{+}1)(b{+}1)(a{+}b{+}2), \qquad
@@ -228,16 +244,53 @@ vanishing conditions and the Witten condition read
   \text{Witten}\colon\ \sum m\,\dim_3\,[\,d_2\equiv2\bmod4\,]
   \equiv 0 \bmod 2.
 \end{gather*}
-This layer is the paper's named import: the functionals and their
-completeness are classical mathematics
-\cite{witten1982,davighigripaioslohitsiri2020,okubopatera1983,okubopatera1984},
-used as a black box and never re-derived.  Completeness is relative to
-plain Spin structure; the twisted reading is \S\ref{sec:sixteenth} and
-is never silently mixed in.  (The closed forms carry named
+The standard index normalisations, the Witten condition, and the global
+bordism computation are named external inputs
+\cite{witten1982,davighigripaioslohitsiri2020,okubopatera1983,okubopatera1984}.
+The local five-term completeness check is recorded in the proof below.
+Completeness is relative to plain Spin structure; the twisted reading is
+\S\ref{sec:sixteenth} and is never silently mixed in.  (The closed forms carry named
 integer-divisibility checks, with three-route mod-$3$ agreement on
 every colour irreducible of dimension at most $12$; verified by
 \certref{I-GENERATION-3}.)
 \end{proposition}
+
+\begin{proof}[Local count and source mapping]
+The local completeness assertion has a short invariant-polynomial
+check.  For
+\[
+  \mathfrak g=\mathfrak{su}(3)\oplus\mathfrak{su}(2)\oplus
+  \mathfrak u(1),
+\]
+the degree-six gauge and mixed
+gauge--gravitational anomaly polynomial has exactly the five possible
+terms
+\[
+  \operatorname{tr}F_3^3,\qquad
+  F_y\operatorname{tr}F_3^2,\qquad
+  F_y\operatorname{tr}F_2^2,\qquad
+  F_y^3,\qquad F_y p_1(T).
+\]
+There is no cubic invariant of $\mathfrak{su}(2)$, and no cross-term
+between the two simple factors because neither has a degree-one
+invariant.  Their five coefficients are precisely the five displayed
+functionals; the formulas for $A_3$, $2T_3$, and $2T_2$ fix their
+integer normalisation \cite{okubopatera1983,okubopatera1984}.
+
+For the global clause, set $z=e^{i\pi/3}$.  The source's generator
+$\xi=(\omega,\eta,z)$ in its Eq.~(4.2) becomes the kernel generator
+used above on choosing $\omega=z^{-2}$ and $\eta=z^3$; thus its
+$G_{\rm SM}/\Gamma_6$ is this $G$, not merely an isogenous group.
+Its Eq.~(4.45) proves the asserted vanishing, and its general
+criterion in Eq.~(2.10) identifies that vanishing, after local
+cancellation, with the absence of a residual global anomaly
+\cite[\S\,2, Eq.~(2.10); \S\,4.5, Eq.~(4.45)]{davighigripaioslohitsiri2020}.
+Finally, the source's Eqs.~(4.51)--(4.54) show directly for the
+$\Gamma_6$ representation condition that the Witten parity is the
+mod-$2$ consequence of the local $[\SU(2)]^2\UU(1)$ equation
+\cite[\S\,4.6, Eqs.~(4.51)--(4.54)]{davighigripaioslohitsiri2020},
+in agreement with Lemma~\ref{lem:gen-shadow}.
+\end{proof}
 
 \begin{lemma}[the residue layer is the $\mu_6$ shadow of the integer
 layer]\label{lem:gen-shadow}
@@ -279,9 +332,10 @@ is exactly
   (1,\ 2,\ -3,\ -30,\ 0,\ 1),
 \end{equation}
 whose residue class $(1\bmod 3,\ 1\bmod 2)$ is already nonzero.  Hence
-the frame's own matter is anomaly-inconsistent, and the completion
-problem of Definition~\textup{\ref{def:gen-matter}} is the frame's own
-consistency demand rather than an external question.
+the specified multiplet $W$ is anomaly-inconsistent.  Under the
+anchor hypothesis of Definition~\textup{\ref{def:gen-matter}}, the
+completion problem is therefore posed relative to this fixed
+multiplet.
 \end{proposition}
 
 \begin{proof}
@@ -398,7 +452,7 @@ In every shape of total dimension $\le9$ that survives the shape-level
 conditions \textup{(a)}, the linear layer \textup{(b)} pins the lone
 $\bar{\mathbf{3}}$ to $y=-2$ --- exactly the conjugate
 $(\bar{\mathbf{3}},\mathbf{1})_{-2}=\bar U$ of the anchor member $U$
---- so total chirality, not the cubic, kills the shape.  (Direct
+--- so total chirality, not the cubic, excludes the shape.  (Direct
 computation --- this structural fact was found independently by the
 primary computation and by the independent re-implementation;
 verified by \certref{I-GENERATION-5}.)
@@ -407,8 +461,8 @@ verified by \certref{I-GENERATION-5}.)
 \begin{proof}[Proof of Theorem~\textup{\ref{thm:generation}}]
 By Lemma~\ref{lem:gen-band} the band $D\le10$ contains $346$ shapes,
 and by Lemma~\ref{lem:gen-pershape} each is decided exactly.  The
-certified kill census: $297$ shapes fail $[\SU(3)]^3$, $31$ fail the
-Witten condition, $4$ have empty linear layer, $13$ die by pinned
+certified exclusion census: $297$ shapes fail $[\SU(3)]^3$, $31$ fail the
+Witten condition, $4$ have empty linear layer, $13$ are excluded by pinned
 chirality (Lemma~\ref{lem:gen-chirality-exclusion} accounts for the
 sub-$10$ part), and exactly one shape admits a solution.  In
 particular the band $D\le9$ is empty --- every one of its nodes is
@@ -481,7 +535,7 @@ enumerated and decided by the same procedure
 \subsection{The hypotheses, examined}\label{sec:generation-controls}
 
 Each hypothesis of Theorem~\ref{thm:generation} is now tested by
-running the same machinery with that hypothesis removed or weakened.
+repeating the analysis with that hypothesis removed or weakened.
 
 \begin{proposition}[the internal arithmetic forces only the mirror]
 \label{prop:gen-mirror}
@@ -527,9 +581,9 @@ by the generation: the colour-blind multiset
 \end{equation}
 is totally chiral, satisfies \textup{L0} and all of \textup{L-Z}, and
 has $D(X_0)=11<15=D(W\cup X)$.  The anchor hypothesis is therefore
-necessary for Theorem~\textup{\ref{thm:generation}}, and it is not an
-arbitrary choice: it is the frame's own consistency demand
-(Proposition~\textup{\ref{prop:gen-anchor}}).
+load-bearing for Theorem~\textup{\ref{thm:generation}}: it stipulates
+that completions are sought relative to the fixed multiplet $W$ rather
+than among all anomaly-free multisets.
 \end{proposition}
 
 \begin{proof}
@@ -563,10 +617,10 @@ layer \textup{L0}), returns the same minimum $10$ and the same unique
 winner \eqref{eq:gen-winner}; every solution's hypercharge vector
 happens to satisfy the descent congruence
 \certref{I-GENERATION-8}.  Consistently, in the in-band sweep of
-Theorem~\ref{thm:generation} the congruence kills no shape that the
+Theorem~\ref{thm:generation} the congruence excludes no shape that the
 integer layer and chirality would not.  The load-bearing inputs of the
 theorem are thus $W$, the anchor hypothesis, and the forced group; the
-forcing engine is the imported integer layer.  The congruence is
+operative constraint is the imported integer layer.  The congruence is
 consistency-compatible --- the theory selected satisfies it --- but
 does not select.
 \end{remark}
@@ -620,7 +674,7 @@ its provenance and its exact strength are here theorems
 \subsection{Frame relativity: restriction is a morphism of forcing
 problems}\label{sec:generation-frame}
 
-With the machinery of Theorem~\ref{thm:generation} in hand, the frame
+With the framework of Theorem~\ref{thm:generation} in hand, the frame
 dependence noted in Remark~\ref{rem:frame-menu} can be closed
 two-sidedly: the ambient frame poses its own forcing problem, the two
 problems are connected by a morphism, and each side's controls

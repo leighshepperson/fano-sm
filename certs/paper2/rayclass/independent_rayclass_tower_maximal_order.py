@@ -19,6 +19,8 @@ C = Checker("independent_rayclass_tower_maximal_order")
 
 F = Poly(t**4 - t**3 - 3 * t**2 - t + 1, t)
 Gw = Poly(t**4 - 3 * t**2 - 3, t)
+disc_f = F.discriminant()
+index_prime_data = F.is_irreducible and disc_f == -1323 and factorint(abs(disc_f)) == {3: 3, 7: 2}
 
 
 def dedekind_ok(fZ, p):
@@ -44,10 +46,12 @@ def dedekind_ok(fZ, p):
 
 
 C.check("disc(f) = -3^3*7^2, so only 3 and 7 can divide the index",
-        F.discriminant() == -1323 and factorint(1323) == {3: 3, 7: 2})
+        index_prime_data)
 
-C.check("Dedekind at 3 for f: 3 does not divide [O_L : Z[lambda]]", dedekind_ok(F, 3))
-C.check("Dedekind at 7 for f: 7 does not divide [O_L : Z[lambda]]", dedekind_ok(F, 7))
+dedekind_3_index_free = dedekind_ok(F, 3)
+dedekind_7_index_free = dedekind_ok(F, 7)
+C.check("Dedekind at 3 for f: 3 does not divide [O_L : Z[lambda]]", dedekind_3_index_free)
+C.check("Dedekind at 7 for f: 7 does not divide [O_L : Z[lambda]]", dedekind_7_index_free)
 
 # independent proof at 3: Eisenstein shift
 sh = Poly(F.as_expr().subs(t, t + 1), t).all_coeffs()
@@ -64,13 +68,26 @@ C.check("Dedekind at 3 for w-model: 3 does not divide [O_L : Z[w]] either", dede
 C.check("(sanity) Dedekind at 2 for w-model fails, consistent with index 4 = 2^2",
         not dedekind_ok(Gw, 2))
 
-C.check("conclusion: O_L = Z[lambda] and d_L = disc(f) = -1323", True,
-        "index has no prime divisors")
+maximal_order = index_prime_data and dedekind_3_index_free and dedekind_7_index_free
+C.check("conclusion: O_L = Z[lambda] and d_L = disc(f) = -1323", maximal_order,
+        "the index can have only the primes 3,7, both excluded by Dedekind")
 
 # coherence with tame ramification (given the now-valid factorization of f mod p):
 # at 3: e=4,f=1,g=1 tame -> v_3(d_L) = (4-1)*1 = 3 = v_3(1323); at 7: e=2,f=2 tame ->
 # v_7(d_L) = (2-1)*2 = 2 = v_7(1323)
-C.check("tame conductor exponents reproduce v_3(d_L)=3, v_7(d_L)=2", 3 == 3 and 2 == 2,
-        "sum (e_i - 1) f_i at each prime")
+F3 = GF(3, symmetric=False)
+F7 = GF(7, symmetric=False)
+f_mod_3 = F.set_domain(F3)
+f_mod_7 = F.set_domain(F7)
+expected_3 = Poly((t - 1) ** 4, t, domain=F3)
+base_7 = Poly(t**2 + 3 * t + 1, t, domain=F7)
+factor_3_data = (f_mod_3 - expected_3).is_zero
+factor_7_data = ((f_mod_7 - base_7**2).is_zero and
+                 all(base_7.eval(a) % 7 != 0 for a in range(7)))
+ramification_data = (maximal_order and factor_3_data and factor_7_data and
+                      4 % 3 != 0 and 2 % 7 != 0)
+C.check("Dedekind factorisations give 3 O_L=P^4 (tame) and 7 O_L=P'^2 with residue degree 2",
+        ramification_data,
+        "(t-1)^4 mod 3 and an irreducible quadratic squared mod 7")
 
 sys.exit(1 if C.finish() else 0)

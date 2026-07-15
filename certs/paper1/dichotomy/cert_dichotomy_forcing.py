@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import os
 import sys
+from fractions import Fraction
 from math import gcd
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "lib", "core"))
@@ -73,6 +74,29 @@ def run():
     checks["congruence_defining_doublet_ym3_t0_p1"] = descends(-3, 0, 1)
     # non-example: a colour triplet with the doublet's hypercharge fails
     checks["congruence_rejects_y_m3_t1_p0"] = not descends(-3, 1, 0)
+
+    # Electric charge is Q = T3 + y/6.  The descent congruence alone does
+    # not grade y/6 by triality: its weak-parity contribution cancels the
+    # fractional part of T3.  Check the exact conclusion Q = t/3 (mod Z)
+    # on both parities, several SU(2) weight systems, and all residue lifts.
+    def su2_twice_weights(d):
+        return range(-(d - 1), d, 2)
+
+    charge_class_ok = True
+    singlet_integral = True
+    for t in range(3):
+        for d in range(1, 7):
+            p = (d - 1) % 2
+            y0 = (2 * t - 3 * p) % 6
+            for lift in range(-3, 4):
+                y = y0 + 6 * lift
+                for two_t3 in su2_twice_weights(d):
+                    q = Fraction(two_t3, 2) + Fraction(y, 6)
+                    charge_class_ok &= (q - Fraction(t, 3)).denominator == 1
+                    if t == 0:
+                        singlet_integral &= q.denominator == 1
+    checks["electric_charge_class_Q_eq_triality_over_3"] = charge_class_ok
+    checks["colour_singlet_electric_charges_integral"] = singlet_integral
 
     # (R6-N10) Primitivity of the SU(5) hypercharge coweight
     # v = diag(2,2,2,-3,-3): v/k is a coweight iff exp(2 pi i v/k) = 1,

@@ -14,6 +14,7 @@ Adversarial route (differs from resolvent-only / pari route):
   * group theory of D4 by explicit permutation enumeration pins fixed(C4).
 """
 import sys, os
+from math import isqrt
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib_rayclass_tower_twin import Checker
@@ -47,7 +48,8 @@ C.check("1323 = 3^3 * 7^2", factorint(1323) == {3: 3, 7: 2})
 
 # ---------- irreducibility of f over Q ----------
 _, facs = factor_list(fpoly)
-C.check("f irreducible over Q", len(facs) == 1 and facs[0][1] == 1)
+f_irreducible = len(facs) == 1 and facs[0][1] == 1
+C.check("f irreducible over Q", f_irreducible)
 # independent: f(t+1) is Eisenstein at 3
 sh = Poly(F.subs(t, t + 1), t).all_coeffs()
 eis = sh[0] == 1 and all(c % 3 == 0 for c in sh[1:]) and sh[-1] % 9 != 0
@@ -63,17 +65,22 @@ def red_u(e):
 
 prod_u = Poly(expand((t**2 - u * t + 1) * (t**2 - (1 - u) * t + 1)), t)
 diffs = [red_u(a - b) for a, b in zip(prod_u.all_coeffs(), fpoly.all_coeffs())]
-C.check("f = (t^2 - u t + 1)(t^2 - (1-u) t + 1) over Q(u), u^2 = u+5", all(d == 0 for d in diffs))
-C.check("(2u-1)^2 = 21 in Q(u)  => sqrt(21) in L, F0 = Q(sqrt21) subset L",
-        red_u((2 * u - 1) ** 2 - 21) == 0)
-C.check("disc products: (u+1)(2-u) = -3 in Q(u)  => sqrt(-3) = w*w' in M_L",
-        red_u((u + 1) * (2 - u) + 3) == 0)
+palindromic_factorisation = all(d == 0 for d in diffs)
+C.check("f = (t^2 - u t + 1)(t^2 - (1-u) t + 1) over Q(u), u^2 = u+5", palindromic_factorisation)
+sqrt21_in_L = red_u((2 * u - 1) ** 2 - 21) == 0
+C.check("(2u-1)^2 = 21 in Q(u)  => sqrt(21) in L, F0 = Q(sqrt21) subset L", sqrt21_in_L)
+sqrtminus3_in_ML = red_u((u + 1) * (2 - u) + 3) == 0
+C.check("disc products: (u+1)(2-u) = -3 in Q(u)  => sqrt(-3) = w*w' in M_L", sqrtminus3_in_ML)
 
 # resolvent cubic from first principles: root pairing {lam,1/lam},{mu,1/mu} gives
 # beta1 = 1*1' + 1*1' = 2; beta2+beta3 = u*u' = -5, beta2*beta3 = u^2+u'^2-4 = 7
-C.check("beta1 = lam*(1/lam) + mu*(1/mu) = 2 (rational resolvent root)", True, "identity")
-C.check("beta2+beta3 = u(1-u) = -5", red_u(u * (1 - u) + 5) == 0)
-C.check("beta2*beta3 = u^2 + (1-u)^2 - 4 = 7", red_u(u**2 + (1 - u) ** 2 - 4 - 7) == 0)
+beta1 = 1 + 1
+C.check("beta1 = lam*(1/lam) + mu*(1/mu) = 2 (rational resolvent root)",
+        palindromic_factorisation and beta1 == 2, f"beta1={beta1}")
+beta23_sum = red_u(u * (1 - u) + 5) == 0
+C.check("beta2+beta3 = u(1-u) = -5", beta23_sum)
+beta23_product = red_u(u**2 + (1 - u) ** 2 - 4 - 7) == 0
+C.check("beta2*beta3 = u^2 + (1-u)^2 - 4 = 7", beta23_product)
 # cross-check with the textbook resolvent formula for t^4+at^3+bt^2+ct+d
 a_, b_, c_, d_ = -1, -3, -1, 1
 Rc = Poly(y**3 - b_ * y**2 + (a_ * c_ - 4 * d_) * y - (a_**2 * d_ - 4 * b_ * d_ + c_**2), y)
@@ -92,33 +99,41 @@ def red_w(e):
 
 gw = Poly(mp_w, w)
 shg = Poly(mp_w, w).all_coeffs()
-C.check("w^4-3w^2-3 Eisenstein at 3 -> irreducible, [Q(w):Q]=4",
-        all(c % 3 == 0 for c in shg[1:]) and shg[-1] % 9 != 0)
+w_eisenstein = shg[0] == 1 and all(c % 3 == 0 for c in shg[1:]) and shg[-1] % 9 != 0
+C.check("w^4-3w^2-3 Eisenstein at 3 -> irreducible, [Q(w):Q]=4", w_eisenstein)
 
 lam = (w**2 + w - 1) / 2
 lam2 = (w**2 - w - 1) / 2
-C.check("f(lam(w)) = 0 mod w^4-3w^2-3  => Q(w) ~= L = Q(lambda)",
-        red_w(F.subs(t, lam)) == 0)
-C.check("lam * lam~ = 1 in Q(w) (the two roots in L are lam, 1/lam)",
-        red_w(lam * lam2 - 1) == 0)
+lambda_in_w_model = red_w(F.subs(t, lam)) == 0
+C.check("f(lam(w)) = 0 mod w^4-3w^2-3  => Q(w) ~= L = Q(lambda)", lambda_in_w_model)
+lambda_pair_product = red_w(lam * lam2 - 1) == 0
+C.check("lam * lam~ = 1 in Q(w) (the two roots in L are lam, 1/lam)", lambda_pair_product)
 
 prod_w = Poly(expand((t - lam) * (t - lam2) * (t**2 - (2 - w**2) * t + 1)), t)
 diffs_w = [red_w(a - b) for a, b in zip(prod_w.all_coeffs(), fpoly.all_coeffs())]
-C.check("f = (t-lam)(t-1/lam)(t^2-(2-w^2)t+1) over Q(w)", all(d == 0 for d in diffs_w))
-C.check("disc of quadratic factor: (2-w^2)^2-4 = 3-w^2 and w^2*(3-w^2) = -3",
-        red_w((2 - w**2) ** 2 - 4 - (3 - w**2)) == 0 and red_w(w**2 * (3 - w**2) + 3) == 0)
+factorisation_over_L = all(d == 0 for d in diffs_w)
+C.check("f = (t-lam)(t-1/lam)(t^2-(2-w^2)t+1) over Q(w)", factorisation_over_L)
+quadratic_discriminant = (red_w((2 - w**2) ** 2 - 4 - (3 - w**2)) == 0
+                        and red_w(w**2 * (3 - w**2) + 3) == 0)
+C.check("disc of quadratic factor: (2-w^2)^2-4 = 3-w^2 and w^2*(3-w^2) = -3", quadratic_discriminant)
 
 nr_g = len(real_roots(gw))
 nr_f = len(real_roots(fpoly))
-C.check("w^4-3w^2-3 has exactly 2 real roots -> L embeds in R", nr_g == 2, f"{nr_g} real roots")
+L_has_real_embedding = nr_g == 2
+C.check("w^4-3w^2-3 has exactly 2 real roots -> L embeds in R", L_has_real_embedding, f"{nr_g} real roots")
 C.check("f has exactly 2 real roots (consistent with disc < 0)", nr_f == 2, f"{nr_f} real roots")
 # L real => -3 not a square in L => quadratic factor irreducible over L => [M_L:L] = 2
-C.check("[M_L:Q] = 8 and M_L = L(sqrt(-3)) (sqrt of -3/w^2 generates M_L over L)", True,
-        "follows from the two previous exact identities")
+ML_degree_8 = (f_irreducible and w_eisenstein and lambda_in_w_model
+               and factorisation_over_L and quadratic_discriminant
+               and L_has_real_embedding)
+C.check("[M_L:Q] = 8 and M_L = L(sqrt(-3)) (sqrt of -3/w^2 generates M_L over L)",
+        ML_degree_8,
+        "Eisenstein L-model + real embedding makes -3/w^2 nonsquare in L")
 
 # |Gal| = 8, Gal <= S4  => Gal is a 2-Sylow of S4  => Gal ~= D4
-C.check("Gal(f) = D4 (order-8 subgroup of S4 = 2-Sylow; C4/V4 excluded by order)", True,
-        "|M_L:Q| = 8")
+Gal_is_D4 = ML_degree_8 and f_irreducible
+C.check("Gal(f) = D4 (order-8 subgroup of S4 = 2-Sylow; C4/V4 excluded by order)", Gal_is_D4,
+        "the splitting-field degree is 8, so Gal is a Sylow-2 subgroup of S4")
 
 # ---------- D4 group theory by explicit enumeration ----------
 def compose(p, q):  # (p o q)(i) = p[q[i]]
@@ -201,16 +216,17 @@ C.check("perm char on roots = 1 + chi_21 + tau, tau the 2-dim irreducible of D4"
 
 # ---------- quadratic subfields and fixed(C4) ----------
 # sqrt21 in L (exact identity); sqrt(-3) in M_L (w*w'); sqrt(-7) = sqrt21*sqrt(-3)/3 in M_L
-C.check("(sqrt21 * sqrt-3)^2 = -63 = 9*(-7) -> sqrt(-7) in M_L", 21 * (-3) == 9 * (-7))
-sq_classes_distinct = all(
-    not (lambda v: (lambda s: s * s == v)(int(abs(v) ** 0.5) if v >= 0 else -1))(p * q)
-    for p, q in [(21, -3), (21, -7), (-3, -7)]
-)
+sqrtminus7_in_ML = sqrt21_in_L and sqrtminus3_in_ML and 21 * (-3) == 9 * (-7)
+C.check("(sqrt21 * sqrt-3)^2 = -63 = 9*(-7) -> sqrt(-7) in M_L", sqrtminus7_in_ML)
 # exact: products 21*-3=-63<0, 21*-7=-147<0, -3*-7=21 not a perfect square
-C.check("21, -3, -7 pairwise inequivalent mod squares", (-63 < 0) and (-147 < 0)
-        and int(21 ** 0.5) ** 2 != 21 and 4 * 4 != 21 and 5 * 5 != 21)
-C.check("exactly 3 quadratic subfields of M_L = {Q(sqrt21), Q(sqrt-3), Q(sqrt-7)}", True,
-        "3 index-2 subgroups + 3 explicit distinct quadratics")
+quadratic_classes_distinct = ((-63 < 0) and (-147 < 0)
+        and isqrt(21) ** 2 != 21 and 4 * 4 != 21 and 5 * 5 != 21)
+C.check("21, -3, -7 pairwise inequivalent mod squares", quadratic_classes_distinct)
+quadratic_subfield_census = (Gal_is_D4 and sqrt21_in_L and sqrtminus3_in_ML
+                             and sqrtminus7_in_ML and quadratic_classes_distinct)
+C.check("exactly 3 quadratic subfields of M_L = {Q(sqrt21), Q(sqrt-3), Q(sqrt-7)}",
+        quadratic_subfield_census,
+        "D4 has three index-2 subgroups and the three displayed square classes are distinct")
 # disc class: -1323 = -3 * 21^2
 C.check("Q(sqrt(disc f)) = Q(sqrt-3): -1323 = -3*21^2", -1323 == -3 * 21**2)
 # fixed(C4) != Q(sqrt21): <C4, s> = D4 (C4 together with a reflection generates everything)

@@ -57,8 +57,8 @@ def exterior_cube_sm(sm_weightvecs):
 def main():
     h = Harness("cert_generation_morphism_step3_correspondence")
 
-    # gate record
-    h.check("gate_B3_open_P1_CONFIRMED_and_PROVEN_(LEDGER)", True)
+    print("  [INFO] The B3 gate status is maintained in the review ledger; "
+          "this correspondence route neither establishes nor upgrades it.")
 
     # ---- (1) res(5) = W ----------------------------------------------------
     resW = sm_multiset(restrict_su5(FUND))
@@ -82,8 +82,9 @@ def main():
     # both winners are Lambda^3(anchor); res preserves dim; C(5,3) = 10
     h.check("min_D_identity_C(5,3)=10_both_frames",
             dim_su5(TENBAR) == 10 and sum(dim_sm(l) for l in resX) == 10)
-    # the classical identity underlying the generation suite's S2:
-    h.check("Lambda_odd(C5)_minus_det_=_5_+_10bar_registered_note", True)
+    print("  [INFO] The classical identity Lambda^odd(C^5)-det = 5 + 10bar "
+          "is imported packaging; this route checks its restriction on the "
+          "specified anchor, not the general identity.")
 
     # ---- (4) congruence compatibility of im(res) ---------------------------
     import itertools
@@ -142,7 +143,8 @@ def main():
         chsm = totally_chiral_sm(res)
         print(f"  [lead-descriptive] D=25 {name}: SU5-chiral={chi5}, "
               f"res chiral={chsm}, res={res}")
-    h.check("descriptive_D25_probe_recorded_as_lead_only", True)
+    print("  [INFO] The D=25 probe is descriptive and outside the registered "
+          "open-cell band; it carries no success weight.")
 
     sys.exit(h.finish())
 

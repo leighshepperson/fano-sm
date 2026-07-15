@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Self-containment gate for the fano-sm repo (Phase 1, topical layout).
+"""Self-containment gate for the fano-papers repo (Phase 1, topical layout).
 
 Four checks; exit nonzero on any violation.
 
 1. FORBIDDEN REFERENCES.  Every .tex/.py/.md/.bib file under the repo
-   (excluding .git and .venv) is scanned for references to the superseded
+   (excluding .git, the repository-local .venv, and Python caches) is
+   scanned for references to the superseded
    sibling corpora by name (the converged-paper repo, the old
    investigation repo, the legacy verification suite, the parent
    workspace directory) and for absolute user-home paths.  The pattern
@@ -34,7 +35,7 @@ Four checks; exit nonzero on any violation.
    escape the repo root from that file's directory (e.g. a file at
    depth 4 needs 5 x "../").  With neither an absolute path nor an
    escaping ../-chain present anywhere, no vendored script CAN read
-   outside fano-sm, whatever env it runs under: this is the
+   outside fano-papers, whatever env it runs under: this is the
    simplest robust isolation argument, in place of an OS sandbox.
 
 3. ISOLATED RE-RUN.  The full suite is re-executed via certs/run_all.py
@@ -97,7 +98,10 @@ def _allowed(rel: str) -> bool:
 def iter_repo_files():
     for dirpath, dirnames, filenames in os.walk(ROOT):
         rel_dir = os.path.relpath(dirpath, ROOT)
-        dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__", ".venv")]
+        dirnames[:] = [
+            d for d in dirnames
+            if d not in (".git", ".venv", "__pycache__")
+        ]
         if rel_dir == ".":
             dirnames[:] = [d for d in dirnames if d not in ALLOWLIST_DIRS]
         for fn in filenames:

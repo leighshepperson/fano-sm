@@ -1,5 +1,5 @@
-"""t6: margin scan — full exact enumeration extended to D <= 12 (beyond the
-claims) to locate the nearest competitor completions above the minimum."""
+"""t6: certified margin — full exact enumeration through D <= 12, including
+the stated D=11--12 margin beyond the minimum conclusion."""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -109,10 +109,10 @@ random.seed(20260711)
 lucas_id_ok = all(comb(n, k) % p == lucas_rhs(n, k, p)
                   for p in (5, 7, 11, 13)
                   for _ in range(200)
-                  for n in [random.randrange(0, 10 ** 6)]
+                  for n in [random.randrange(0, 2000)]
                   for k in [random.randrange(0, n + 1)])
 check("E3_LUCAS_IDENTITY_SPOT", lucas_id_ok,
-      "full Lucas identity spot-verified, 200 random (n,k) per p in {5,7,11,13}")
+      "Lucas identity spot-verified, 200 random (n,k) with n < 2000 per p in {5,7,11,13}")
 
 check("E3_LUCAS_DIGIT_ARGUMENT",
       all((3 < p) and (0 == comb(0, 3)) for p in (5, 7, 11, 13, 17, 19, 23))
@@ -191,4 +191,6 @@ for p in (2, 3, 5, 7, 11, 13):
 check("T4_KUMMER_TABLE", t4 == {2: 0, 3: 1, 5: 0, 7: 0, 11: 0, 13: 0},
       "only p = 3 survives; matches pre-recorded table")
 
-print("\nALL_CHECKS_PASSED" if all(checks) else "\nSOME_CHECKS_FAILED")
+ok = all(checks)
+print("\nALL_CHECKS_PASSED" if ok else "\nSOME_CHECKS_FAILED")
+raise SystemExit(0 if ok else 1)

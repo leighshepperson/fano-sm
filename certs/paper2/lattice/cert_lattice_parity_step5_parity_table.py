@@ -21,7 +21,7 @@ Atoms recomputed here:
 
 Then prints THE PARITY TABLE with the two computation-forced corrections
 to the registered column assignment (H^3(C;St) class: ODD, not even; the
-anomaly map Phi: ODD weight, not even) and the per-arrow equivariance
+fixed-character anomaly map Phi_vartheta: ODD weight, not even) and the per-arrow equivariance
 verdicts.  All arrows in the CORRECTED table are parity-equivariant; the
 registered table breaks exactly at the two H^3-side entries (recorded as
 the honest FAIL in step 4).
@@ -123,7 +123,7 @@ colour character (mu_3 = Z(SU(U)))           |  odd       |  ODD     | step5 iot
 dictionary D (H^6 home via x_col)            |  odd       |  ODD     | step4 H6 sign -1 + step5 A antisymmetry (B2 E2 cited)
 c_3 (conjugate bundle)                       |  odd       |  ODD     | step5 symbolic + classical Whitney [IMPORTED]
 H^3(C;St) anomaly class (integral)           |  EVEN      |  ODD  -1 | step4 PARITY_c_H3_integral_sign_is_minus1  ** REGISTERED CLAUSE REFUTED **
-anomaly map Phi (H^3 -> H^3(BGal;U(1)))      |  EVEN      |  ODD wt  | step4 PARITY_c_FINDING_Phi_transforms_with_weight_minus1  ** REFUTED **
+anomaly map Phi_vartheta (H^3 -> H^3(BGal;U(1))) | EVEN      | ODD wt  | step4 PARITY_c_FINDING_Phi_vartheta_transforms_with_weight_minus1 ** REFUTED **
 Phitilde = y^2 SPT avatar (constructed)      |  even      |  EVEN    | step4 inversion_pullback_H4_plus1 + x cup beta x atom
 Gal(F8/F2) itself (the symmetry group)       |  (new)     |  FIXED   | steps 2-3: 21 transports fix Frobenius coset, 0 invert
 Clifford centre Z[zeta_3] of free layer      |  even      |  EVEN    | step3 det +1 both transports + B3(Q) volume-element [CITED]
@@ -132,7 +132,7 @@ free layer Z^4 (det +1, balanced 2+2)        |  even      |  EVEN    | step3 PAR
 ARROWS (all equivariant in the CORRECTED grading; parities multiply):
   ext/res: H^1(Gal) <-> tors H^1(C)      odd<->odd   [step3 restriction_arrow_equivariant]
   W o infl: tors H^1(C) -> H^1(G;St)_(3) odd->odd    [step2 res_equivariance_* + W_arrow_equivariant]
-  Phi: H^3(C;St) -> H^3(BGal;U(1))       odd->even, weight ODD (-1): odd*odd = even, coherent
+  Phi_vartheta: H^3(C;St) -> H^3(BGal;U(1)) odd->even, weight ODD (-1): odd*odd = even, coherent
   D = Phitilde cup beta(x_col)           even*odd = ODD, coherent  [step4/5 atoms]
   res c_3(R) = A(R) . D                  stable under the whole flip group [B2 E2, CITED]
   Clifford: free layer -> Z(C_0)         even->even (det +1 => centre fixed pointwise) [B3, CITED]

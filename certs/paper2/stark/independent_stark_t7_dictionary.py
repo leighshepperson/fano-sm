@@ -127,9 +127,9 @@ def cs_check(dps, parip):
     om = mp.mpf(str(pari('ellinit([1,-1,0,-2,-1]).omega[1]')))
     P = mp.gamma(mp.mpf(1) / 7) * mp.gamma(mp.mpf(2) / 7) * mp.gamma(mp.mpf(4) / 7)
     omega_cs = P / (2 * mp.pi * mp.sqrt(7))
-    # equivalent classical form: [ (2 pi / 7^(3/2)) * prod Gamma(a/7)^chi(a) ]^(1/2)
-    prod_chi = P / ((2 * mp.pi) ** 3 / P)  # Gamma(3/7)G(5/7)G(6/7) = (2pi)^3 / P
-    prod_chi = prod_chi / mp.sqrt(7) * mp.sqrt(7)  # P^2 sqrt7/(2pi)^3 ... recompute cleanly:
+    # Reflection gives Gamma(3/7)Gamma(5/7)Gamma(6/7)
+    # = (2pi)^3/(sqrt(7) P).  Thus the equivalent classical form is
+    # [ (2pi / 7^(3/2)) prod Gamma(a/7)^chi(a) ]^(1/2).
     prod_chi = P * P * mp.sqrt(7) / (2 * mp.pi) ** 3
     omega_cs2 = mp.sqrt(prod_chi * 2 * mp.pi / 7 ** mp.mpf(1.5))
     return om, omega_cs, omega_cs2

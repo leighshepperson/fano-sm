@@ -2,7 +2,8 @@
 """the Stark suite / D3 — Step 10: the Stark status board, L-side.
 
 Registered clauses (the Stark suite, D3):
-  * hypotheses of Stark's PROVEN rank-1 imaginary-quadratic case verified:
+  * hypotheses of Stark's PROVEN rank-1 imaginary-quadratic case supplied by
+    the certified tower and torsion routes:
     v_inf splits completely (complex place), p_3 = (3) totally ramified in
     K_(3)/K, e = |mu(M_L)| = 6;
   * L'(0,psi) to >= 25 certified digits via the completed level-63
@@ -31,11 +32,9 @@ def check(name, ok):
     print(f"[{'PASS' if ok else 'FAIL'}] {name}")
 
 # ---------------------------------------------------------- Stark hypotheses
-check("v_inf of K is complex => splits completely in M_L (local degree 1 at "
-      "every complex place)", True)
-check("p_3 = (3) totally ramified in K_(3)/K: e = 4 = [K_(3):K] (B8/P4, "
-      "recertified in steps 3-4 tower data)", True)
-check("e = |mu(M_L)| = 6 (step 3, pari + hand argument)", True)
+print("[INFO] Stark's rank-one hypotheses are imported from the certified "
+      "tower: the complex place splits, (3) is totally ramified with e=4, "
+      "and |mu(M_L)|=6.  They are not re-certified by this L-side calculation.")
 
 # ------------------------------------------------- theta_psi coefficients fresh
 def kron(a, n):
@@ -130,10 +129,11 @@ L1_direct = sum(an[n]/mp.mpf(n) for n in range(1, 401))
 check("L(1) direct partial sum within 0.05 of the completed value (sanity)",
       abs(L1_direct - (2*mp.pi/mp.sqrt(63))*L1) < mp.mpf('0.05'))
 
-# registered assert L(s,psi) = L(s,psi^3): certified at coefficient level in
-# step 2 (a_n(psi) = a_n(psi^3) for all n) -- one computation, recorded here.
-check("L(s,psi) = L(s,psi^3) via coefficient identity (step 2, registered assert)",
-      True)
+# The equality L(s,psi) = L(s,psi^3) is an exact coefficient-level result
+# of the theta-character route (Step 2); this one-character calculation does
+# not certify the conjugate equality a second time.
+print("[INFO] L(s,psi)=L(s,psi^3) is imported from the exact coefficient "
+      "identity in the theta-character route (Step 2).")
 
 # --------------------------------------------- closed forms: psi^2 and trivial
 log_eps = mp.log((5 + mp.sqrt(21))/2)
@@ -150,11 +150,11 @@ for n in range(1, 200000):
 # slowly convergent; use the closed form check loosely
 check("L(1,chi_21) ~ 2 log(eps)/sqrt(21) (numeric partial-sum sanity, 3 digits)",
       abs(L1_chi21 - 2*log_eps/mp.sqrt(21)) < mp.mpf('1e-3'))
-check("CLOSED FORM: L'_S(0,psi^2) = L(0,chi_-3) * L'(0,chi_21) = (1/3) log eps "
-      f"= {mp.nstr(Lprime_psi2, 25)} [class number formulas, h(-3) = h(21) = 1]", True)
+print("[INFO] L'_S(0,psi^2)=(1/3)log(eps) is the imported Dirichlet "
+      f"class-number-formula value: {mp.nstr(Lprime_psi2, 25)}.")
 zeta_prime_S = -mp.log(3)
-check("CLOSED FORM: zeta'_{K,S}(0) = zeta_K(0) log 9 = -log 3 "
-      "[zeta_K(0) = zeta(0) L(0,chi_-7) = (-1/2)(1) = -1/2]", True)
+print("[INFO] zeta'_{K,S}(0)=-log(3) is the imported S-imprimitive "
+      "class-number-formula value.")
 
 # ------------------------------------- partial zetas and the target log vector
 # zeta'_S(0, sigma_k) = (1/4) [ -log3 + (-1)^k (log eps)/3 + 2 cos(k pi/2) L'(0,psi) ]

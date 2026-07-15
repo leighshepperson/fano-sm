@@ -5,19 +5,21 @@ Written against the STATEMENT only (status_board.md claim 4.2); the primary inve
 scripts were NOT read.  Fresh exact linear algebra (Python ints/Fractions,
 own SNF); the paper core is imported read-only for group primitives only.
 
-AUDITED CLAIM: a natural map
-    Phi : H^3(C; St_Z) --> H^3(B Gal(F_8/F_2); U(1)) ~= Z/3
-built from three arrows,
-    (a) component projection (restriction to the isolated Singer component),
-    (b) coefficient reduction Z[zeta_3] -> Z[zeta_3]/p_3 = F_3 at the unique
-        prime over 3, C_3-equivariant BECAUSE zeta_3 == 1 (mod p_3), landing
-        in the TRIVIAL F_3-module,
-    (c) exponential F_3 = Z/3 -> U(1) plus the standard
-        H^3(B Z/3; U(1)) ~= Z/3,
-is canonical and nonzero on the colour class.  This twin reconstructs each
-arrow, hunts for hidden choices (generator of C_3? primitive character?
-identification A <-> zeta_3 vs zeta_3^2?), and tests whether the residual
-ambiguity matches the paper's inert-conjugation/duality orbit.
+AUDITED CLAIM: for either primitive character vartheta of the canonical
+residue line L = St^Sigma / p_3 St^Sigma, a natural map
+    Phi_vartheta : H^3(C; St_Z) --> H^3(B Gal(F_8/F_2); U(1)) ~= Z/3
+is built from three arrows: (a) component projection (restriction to the
+isolated Singer component); (b) coefficient reduction to L at the unique
+prime over 3; and (c) vartheta : L -> mu_3 subset U(1).  For exact computations this
+audit writes L in an F_3 residue-field coordinate, where zeta_3 == 1
+(mod p_3) and the action is trivial.  That coordinate is not an additional
+ingredient of the source statement.  This twin reconstructs each arrow,
+hunts for hidden choices (generator of C_3? primitive character?
+identification A <-> zeta_3 vs zeta_3^2?), and compares the residual
+ambiguity with a deliberately separate inert-conjugation model.  That
+semilinear, group-inverting model is not the paper's realised
+geometric duality: the latter fixes the Galois quotient and is
+Z[zeta_3]-linear (verified by the parity suite indexed as I-LATTICE-1).
 
 Run:  python3 independent_anomaly_dictionary_audit.py    (cwd = this directory)
 """
@@ -525,9 +527,10 @@ def arrow_b(A, checks):
             stable_lines.add(line)
     checks["unique_prime_over_3"] = len(stable_lines) == 1
 
-    # explicit canonical reduction r: M -> F_3 with kernel p = (A-I)M,
-    # normalised by r(1_M) = 1 (a RING map; no residual automorphism since
-    # Aut(F_3) = 1).  Basis convention: e0 = 1, e1 = zeta (i.e. A e0 = e1).
+    # A concrete F_3 coordinate r for the canonical quotient L = M/pM, with
+    # kernel p = (A-I)M.  The coordinate is normalised by r(1_M) = 1 and is
+    # used only for calculation; the paper's arrow is the quotient pi to L.
+    # Basis convention: e0 = 1, e1 = zeta (i.e. A e0 = e1).
     U, S, V = snf_with_transforms(AmI)
     assert [S[0][0], S[1][1]] == [1, 3]
     r_raw = U[1]                                   # functional mod 3
@@ -644,11 +647,11 @@ def main():
     # ---------------- arrow (a) ----------------
     A = arrow_a(checks)
 
-    # ---------------- arrow (b): module-level ----------------
+    # ---------------- arrow (b): quotient to L, computed in an F_3 coordinate
     r_func = arrow_b(A, checks)
     conjs = semilinear_involutions(A, checks)
 
-    # bar complexes: M (rank 2, action A) and F_3 (rank 1, trivial)
+    # bar complexes: M (rank 2, action A) and L in its F_3 coordinate
     rhoM = {0: eye(2), 1: A, 2: mat_mul(A, A)}
     Ds_M = bar_differentials(rhoM, 2, 4)
     triv1 = {0: [[1]], 1: [[1]], 2: [[1]]}
@@ -680,7 +683,7 @@ def main():
     checks["r_star_nonzero_on_H1_generator"] = (
         cls1 is not None and cls1 % 3 != 0)
 
-    # ---------------- arrow (c): exponential + standard iso ----------------
+    # ---------------- arrow (c): a primitive character of L (F_3 coordinate)
     # H^3(BZ/3; U(1)):  U(1)-coefficients (trivial action) = Q/Z-coefficients
     # for finite-group cohomology in degree >= 1 (R is acyclic: standard hand
     # lemma), and Q/Z = colim (1/n)Z/Z.  Compute the 3-power tower and the
@@ -826,7 +829,7 @@ def main():
     checks["u_invariant_under_group_inversion"] = cuinv == cu
 
     # ---------------- composite ----------------
-    # Phi(generator of H^3(C;St)) traced through (a),(b),(c):
+    # Phi_vartheta(generator of H^3(C;St)) traced through (a),(b),(c):
     # (a) iso by claim 4.1 forcing (restriction to the Singer component),
     # (b) r_* iso (checked above), (c) chi_* injective (tower above).
     checks["composite_nonzero_on_colour_class"] = (
@@ -844,31 +847,31 @@ def main():
     print("THE COMMUTING SQUARES (verified above, exact):")
     print("""\
    (composite)
-   H^3(C; St_Z) --(a) res--> H^3(BC_3; St^Sigma) --(b) r_*--> H^3(BC_3; F_3)
-        Z/3         iso            Z/3               iso           Z/3
-                                                  --(c) chi_*--> H^3(B Gal(F_8/F_2); U(1))
+   H^3(C; St_Z) --(a) res--> H^3(BC_3; St^Sigma) --(b) pi_*--> H^3(BC_3; L)
+        Z/3         iso            Z/3                iso          Z/3
+                                                  --(c) vartheta_*--> H^3(B Gal(F_8/F_2); U(1))
                                                        inj (iso)       Z/3
 
    (equivariance making (b) exist; BECAUSE zeta_3 == 1 mod p_3)
         St^Sigma --A(=zeta_3)--> St^Sigma
-           |r                       |r
+           |pi                      |pi
            v                        v
-          F_3 -----identity------> F_3          (target = TRIVIAL F_3-module)
+          L  -----identity------> L           (trivial; computed in F_3 coordinate)
 
    (inert conjugation c: zeta -> zeta^2, semilinear over inv on C_3; any
     module lift C = u*c, u in {+-zeta^k}, residue sign s_r = u mod p_3)
-        H^3(BC_3; St^Sigma) --r_*--> H^3(BC_3; F_3)
+        H^3(BC_3; St^Sigma) --pi_*--> H^3(BC_3; L)
            |(inv,C)_* = s_r            |s_r * (inv,id)_* = s_r
            v                           v
-        H^3(BC_3; St^Sigma) --r_*--> H^3(BC_3; F_3)
+        H^3(BC_3; St^Sigma) --pi_*--> H^3(BC_3; L)
     while on H^1 the SAME lift acts by -s_r: sign(H^1)*sign(H^3) = -1
     for every lift (convention-free).
 
-   (character swap chi <-> chi-bar)
-        H^3(BC_3; F_3) --chi_*-->    H^3(BC_3; U(1))
+   (primitive-character swap vartheta <-> vartheta-bar)
+        H^3(BC_3; L) --vartheta_*--> H^3(BC_3; U(1))
            |-1 (coefficient negation)   |complex conjugation
            v                            v
-        H^3(BC_3; F_3) --chibar_*--> H^3(BC_3; U(1))""")
+        H^3(BC_3; L) --vartheta-bar_*--> H^3(BC_3; U(1))""")
     print()
     print("VERDICT NOTES (canonicity audit):")
     print("""\
@@ -876,53 +879,47 @@ def main():
     isolated (fresh transporter enumeration); the projection is restriction
     to a full subcategory -- no basis or generator choice.  It is an iso on
     H^3 by the H4.1 forcing (7-object component contributes 0).
-  Arrow (b): CANONICAL.  (3) = p_3^2 with p_3 = (1 - zeta_3) the UNIQUE
-    prime over 3 (verified: exactly one A-stable line in M/3M); the residue
-    field F_3 has trivial automorphism group; the reduction is a ring map
-    pinned by r(1) = 1; and the ideal (1 - zeta_3) = (1 - zeta_3^2), so the
-    arrow does not even depend on which primitive root the Frobenius is
-    identified with (the inert-conjugation ambiguity dies here).  The
+  Arrow (b): CANONICAL.  It is the quotient pi: M -> L = M/p_3M.  Here
+    (3) = p_3^2 with p_3 = (1 - zeta_3) the UNIQUE prime over 3 (verified:
+    exactly one A-stable line in M/3M); and the ideal
+    (1 - zeta_3) = (1 - zeta_3^2), so the quotient does not depend on which
+    primitive root represents Frobenius.  For the calculation only, L is
+    written in an F_3 coordinate r, normalised by r(1_M) = 1.  The
     C_3-equivariance holds precisely because zeta_3 == 1 (mod p_3): verified
-    r o A = r, so the induced action on the target IS trivial -- the target
-    is the genuine trivial F_3-module required for SPT coefficients.  (The
-    full reduction M/3M is NOT trivial -- the primality of the reduction is
-    load-bearing.)
+    r o A = r, so L has trivial action.  (The full reduction M/3M is NOT
+    trivial -- the primality of the reduction is load-bearing.)
   Arrow (c): CANONICAL UP TO Aut(Z/3) = {+-1}, and NOT more.  The single
     hidden choice in the whole composite is the primitive character
-    chi: F_3 -> U(1) (chi(x) = e^{2 pi i x/3} vs its conjugate).  The swap
+    vartheta: L -> mu_3 subset U(1) (or its conjugate).  The swap
     acts by -1 on H^3 (verified nontrivial).  NO generator of C_3 is chosen
     anywhere: the bar complexes never pick one, and the group-inversion
     relabelling acts by +1 on H^3 (verified; contrast: -1 on H^1, so a
     degree-1 version of the dictionary WOULD need the canonical Frobenius
-    generator, but the degree-3 map does not).  Moreover H^3(BC_3;F_3) has a
-    CANONICAL generator u = x cup beta(x) (verified independent of x and of
-    the generator), so 'the standard iso H^3(BZ/3;U(1)) = Z/3' can be made
-    choice-free on the group side; only the U(1)-orientation (chi) remains.
-  Does the residual +-1 match the paper's inert-conjugation orbit?  NO --
-    and this is the twin's sharpest annotation.  On the module St^Sigma the
-    inert conjugation (zeta -> zeta^2, semilinear over inversion; the
-    paper's duality at the Galois component) has SIX lifts C = u*c
-    (u = +-zeta^k a unit; all computed).  Every lift satisfies
+    generator, but the degree-3 map does not).  The calculation identifies
+    H^3(BC_3;L) with its F_3 coordinate and verifies that its degree-three
+    class is nonzero; it does not promote a residue-line basis to a
+    canonical datum.  Only the U(1)-orientation (vartheta) remains.
+  Relation to the inert-conjugation model: this model is distinct from the
+    paper's realised geometric duality, so its orbit cannot supply the
+    residual +-1 in Phi_vartheta.  On the module St^Sigma inert conjugation
+    (zeta -> zeta^2, semilinear over inversion) has SIX lifts C = u*c
+    (u = +-zeta^k a unit; all computed).  Every such model lift satisfies
        sign on H^1 = -s_r,  sign on H^3 = +s_r   (s_r = u mod p_3 = +-1),
-    so the convention-free invariant is sign(H^1) * sign(H^3) = -1: the
-    duality acts OPPOSITELY in degrees 1 and 3.  In particular, in the
-    normalisation where the duality inverts the H^1 colour class (the
-    paper's group-level fact -- outer inverts the colour character; the
-    oriented-chain torsion sign of cert_3_5), the SAME involution FIXES the
-    degree-3 class.  The inert-conjugation orbit of the H^3 class is then a
-    singleton and cannot absorb the character choice: the +-1 in Phi is a
-    NEW convention -- the orientation of U(1) (complex conjugation of the
-    target), the same convention every H^3(BG;U(1)) SPT classification
-    carries.  (A global coefficient sign -1, cert_3_5's transport
-    ambiguity, flips H^1 and H^3 simultaneously -- verified -- which is
-    exactly the u = -1 twist above.)  The convention-free statements are
-    'Phi is an isomorphism onto H^3(B Gal(F_8/F_2); U(1))' and
-    'Phi(colour class) != 0', both of which hold for BOTH choices.
+    so the convention-free invariant for this counterfactual
+    semilinear family is sign(H^1) * sign(H^3) = -1.  By contrast, the
+    realised duality fixes Gal(F_8/F_2) pointwise and acts linearly by a
+    unit -zeta_3^j; it has sign -1 in both degrees (the independent and
+    primary checks indexed by I-LATTICE-1).  Thus the semilinear family
+    neither supplies nor constrains the primitive-character choice.  The
+    +-1 in Phi_vartheta is the independent U(1)-orientation convention
+    (complex conjugation of the target).  The convention-free statements
+    are 'Phi_vartheta is an isomorphism onto H^3(B Gal(F_8/F_2); U(1))' and
+    'Phi_vartheta(colour class) != 0', both of which hold for BOTH choices.
   VERDICT: H4.2's naturality claim CONFIRMED with the annotation above:
     every arrow reconstructed, each canonical except one global +-1 =
     Aut(Z/3) from the primitive-character (U(1)-orientation) choice, which
     is NOT the inert-conjugation ambiguity (that acts trivially in degree 3)
-    but a standard new convention; nonzero-ness of Phi on the colour class
+    but a standard new convention; nonzero-ness of Phi_vartheta on the colour class
     is choice-independent.""")
     ok = all(checks.values())
     print(f"ALL_CHECKS_PASSED = {ok}")

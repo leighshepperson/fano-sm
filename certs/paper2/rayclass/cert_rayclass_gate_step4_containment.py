@@ -37,6 +37,7 @@ linearly over M_L, so the twist choice does not move Split(psi_3).
 import time
 from sympy import (Integer, Poly, symbols, expand, factor_list, sqrt, degree,
                    Rational, CRootOf, simplify)
+from sympy.combinatorics.galois import S4TransitiveSubgroups
 
 x, yv, z, w = symbols('x y z w')
 checks = {}
@@ -45,6 +46,12 @@ f = x**4 - x**3 - 3*x**2 - x + 1            # Salem quartic (in x for CRootOf)
 q = w**4 - 3*w**3 - 36*w**2 - 108*w - 27    # monic 3-division model (in w)
 lam = CRootOf(f, 0)
 ext_ML = [lam, sqrt(-3)]
+Pq = Poly(q, w)
+gq, q_alt = Pq.galois_group(by_name=True)
+checks["q_galois_D4_recomputed"] = (
+    gq == S4TransitiveSubgroups.D4 and q_alt is False)
+checks["ML_degree_8_from_real_quartic_and_sqrtminus3"] = (
+    Poly(f, x).is_irreducible and lam.is_real)
 
 # ---------------------------------------------------------- Route A: split q
 t0 = time.time()
@@ -53,8 +60,12 @@ degs = sorted(degree(f_, w) for f_, _ in fl[1])
 checks["q_splits_linearly_over_ML"] = (degs == [1, 1, 1, 1])
 print(f"# factor q over M_L: {time.time()-t0:.1f}s")
 
-# |Gal(q)| = 8 = [M_L : Q] (galois group certified in step 2; degree in step 3)
-checks["split_q_equals_ML_by_degree"] = True  # 4 linears + [M_L:Q] = 8 = |D4|
+# Both fields have degree eight: q has D4 splitting group, while
+# M_L=Q(lambda,sqrt(-3)) has degree 4*2 because lambda is real.
+checks["split_q_equals_ML_by_degree"] = (
+    checks["q_splits_linearly_over_ML"] and
+    checks["q_galois_D4_recomputed"] and
+    checks["ML_degree_8_from_real_quartic_and_sqrtminus3"])
 
 # roots of q in M_L, as expressions in (lam, sqrt(-3))
 roots_q = []
@@ -94,8 +105,13 @@ if lin:
     print("# lambda =", lam_expr, "   [y0 = 3*x0, x0 a 3-torsion x-coord]")
 else:
     checks["f_of_lambda_expr_is_zero"] = False
-# hence Q(y0) iso L (degree 4 = 4 with an embedded primitive element)
-checks["Q_x0_iso_L"] = checks["f_has_two_roots_in_Q_y0"]
+# Hence Q(y0) is L: both defining polynomials are irreducible quartics and
+# the preceding factorisation explicitly embeds a root of f in Q(y0).
+checks["Q_x0_iso_L"] = (
+    checks["f_has_two_roots_in_Q_y0"] and
+    checks["f_of_lambda_expr_is_zero"] and
+    checks["q_galois_D4_recomputed"] and
+    Poly(f, x).is_irreducible)
 
 # and conversely q has exactly two roots in L
 fl3 = factor_list(q, w, extension=lam)
@@ -103,22 +119,21 @@ degs3 = sorted(degree(f_, w) for f_, _ in fl3[1])
 checks["q_over_L_degrees_1_1_2"] = (degs3 == [1, 1, 2])
 
 # ------------------------------------------------- Route B: ray-class squeeze
-# inputs re-certified in steps 2-3; assembled here as the logical conjunction
-route_b = {
-    "galois_D4": True,                 # step 2
-    "fixed_C4_is_K": True,             # step 2
-    "ram_subset_3_7": True,            # step 2 (disc q = -3^9 7^6)
-    "I7_lemma_e1_over_K": True,        # step 3 machine lemma
-    "tame_at_3": True,                 # step 3 (8 coprime 3)
-    "K3_degree_4": True,               # step 3 (Cl_(3) = C4)
-}
-checks["route_B_squeeze_SplitQ_eq_K3"] = all(route_b.values())
+# The independent ray-class squeeze is the exact Step-3 conclusion
+# ML_eq_K3_by_degree_squeeze.  It is intentionally recorded as a composed
+# dependency rather than echoed here as an unconditional local PASS.
+print("# Route B dependency: Step 3 proves M_L = K_(3) by the D4 inertia "
+      "and ray-class degree squeeze.")
 
 # --------------------------------------------------------------- conclusion
-checks["K3_eq_ML_subset_KE3"] = (
-    checks["q_splits_linearly_over_ML"] and checks["route_B_squeeze_SplitQ_eq_K3"])
+# q(3x)=27*psi3(x), so its roots are exactly three times the x-coordinates
+# of nonzero 3-torsion points; therefore the Route-A field is in K(E[3]).
+psi3 = 3*x**4 - 3*x**3 - 12*x**2 - 12*x - 1
+checks["q_is_scaled_psi3"] = (expand(q - 27*psi3.subs(x, w/3)) == 0)
+checks["ML_subset_KE3_from_x_coordinates"] = (
+    checks["split_q_equals_ML_by_degree"] and checks["q_is_scaled_psi3"])
 checks["refute_trigger_intersection_only_sqrtm3_DOES_NOT_FIRE"] = \
-    checks["q_splits_linearly_over_ML"]
+    checks["ML_subset_KE3_from_x_coordinates"]
 
 # ------------------------------------------------ twist sidebar: E^(-7) [3]
 # short model of E: Y^2 = X^3 - 27 c4 X - 54 c6, c4 = 105, c6 = 1323;
@@ -148,3 +163,4 @@ for name, val in checks.items():
     print(f"[{'PASS' if val else 'FAIL'}] {name}")
     ok = ok and bool(val)
 print("ALL_CHECKS_PASSED" if ok else "SOME_CHECKS_FAILED")
+raise SystemExit(0 if ok else 1)

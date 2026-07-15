@@ -77,7 +77,8 @@ check("card-1 case: A3*d2 = -1 has NO solution with dim3*d2 > 18 either: "
       all(abs(A3(a, b)) != 1 or dim3(a, b) == 3 for (a, b) in
           colour_irreps(60)))
 # colour-trivial single member: su3cube = 0 != -1
-check("card-1 case: colour-trivial single member has su3cube 0 != -1", True)
+check("card-1 case: colour-trivial single member has su3cube 0 != -1",
+      A3(0, 0) == 0 and A3(0, 0) != TGT[0])
 print("   card 1: IMPOSSIBLE (exact, any D)")
 
 # ---------------------------------------------------------------- card 2, A
@@ -168,8 +169,8 @@ for s1 in cands:
 check("card-2 case B3: complete finite check kills every candidate pair "
       "(no consistent chiral pair at any D)", not survivors,
       [fmt_multiset(X) for X in survivors])
-check("card-2 same-member-twice: falls in B1/B3 with d1 = d2 (identity "
-      "0 = 18) or case A/B1 — impossible", True)
+print("[INFO] The same-member-twice case is covered by the preceding "
+      "B1/B3 split: in B3 the symbolic identity gives 0=18 when d1=d2.")
 print("   card 2: IMPOSSIBLE (exact, any D)")
 
 # ---------------------------------------------------------------- conclusion

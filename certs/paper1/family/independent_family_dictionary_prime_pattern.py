@@ -98,8 +98,10 @@ def main():
     check("contrast SU(3) fund: A = C(3,3) = 1, NOT divisible by 3 (why 3 is special)",
           A3 == 1 and comb(3, 3) % 3 != 0)
 
-    print("ALL_CHECKS_PASSED" if not failures else f"CHECKS_FAILED: {len(failures)}")
+    ok = not failures
+    print("ALL_CHECKS_PASSED" if ok else f"CHECKS_FAILED: {len(failures)}")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -79,3 +79,4 @@ for name, val in checks.items():
     print(f"[{'PASS' if val else 'FAIL'}] {name}")
     ok = ok and bool(val)
 print("ALL_CHECKS_PASSED" if ok else "SOME_CHECKS_FAILED")
+raise SystemExit(0 if ok else 1)

@@ -3,9 +3,11 @@
 
 FROZEN STATEMENT (THEOREMS.md, Thm 7.1): As verified: unique affine A2 form
 (diag 2, kills (1,1,1)); three unit attachments (det -3); 72 ordered Coxeter
-returns (36 distinct, each twice) preserving their Cartans with charpoly
-f(t) = t^4 - t^3 - 3t^2 - t + 1 and SNF(M-I) = (1,1,1,3); free actions with
-denominators {1,3}; unique stable sublattice of index <= 9 (index 9, quotient
+returns (36 distinct: twelve from each attachment, with no overlap; globally
+twelve occur once, twelve twice, and twelve three times) preserving their
+Cartans with charpoly f(t) = t^4 - t^3 - 3t^2 - t + 1 and
+SNF(M-I) = (1,1,1,3); free actions with exact denominator set {1,3}; unique
+stable sublattice of index <= 9 (index 9, quotient
 (Z/3)^2, regular unipotent mod 3, order 9); conductor pullback =
 <2c15*+c17*, 2c12*+c13*> (+) <tau>, dim W/C_cond = 2 = the quotient line.
 
@@ -26,12 +28,6 @@ documented open provenance item, not a correctness gap.
 Migrated from: v8_deck_conductor.py (complete) + v4_weak_sector.py (the
 mod-3 quotient-line checks: rank_3 G_Z = 15, dim W = 5).
 
-DISCREPANCY FLAG (for the editor; review/ status board): the frozen parenthesis
-"(36 distinct, each twice)" is HALF right.  Computed: the 72 ordered returns
-give exactly 36 distinct matrices, but with multiplicity profile
-{once: 12, twice: 12, three times: 12} (sum 72), not "each twice".  The
-certificate checks the computed fact; the legacy v8 suite never asserted the
-"each twice" clause.  THEOREMS.md wording needs an editor decision.
 """
 from __future__ import annotations
 
@@ -94,14 +90,17 @@ def run():
     checks["three_attachments_det_minus3"] = all(int(C.det()) == -3 for C in carts)
 
     returns = []
+    returns_by_attachment = []
     ok_form = ok_poly = ok_snf = True
     for C in carts:
         refs = simple_reflections(C)
+        attachment_returns = []
         for order in itertools.permutations(range(4)):
             M = sp.eye(4)
             for i in order:
                 M = M * refs[i]
             returns.append(M)
+            attachment_returns.append(M)
             if not (M.T * C * M - C).is_zero_matrix:
                 ok_form = False
             if sp.Poly(M.charpoly(t).as_expr(), t) != SALEM:
@@ -110,16 +109,20 @@ def run():
             fac = [abs(int(S[i, i])) for i in range(4) if S[i, i] != 0]
             if fac != [1, 1, 1, 3]:
                 ok_snf = False
+        returns_by_attachment.append(attachment_returns)
     checks["72_returns"] = len(returns) == 72
     checks["returns_preserve_cartan"] = ok_form
     checks["returns_have_salem_charpoly"] = ok_poly
     checks["returns_SNF_M_minus_I_1113"] = ok_snf
-    # 36 distinct matrices; the true multiplicity profile is 12/12/12 at
-    # multiplicities 1/2/3 (see DISCREPANCY FLAG in the module docstring:
-    # THEOREMS.md currently says "each twice", which is not what computation
-    # gives — flagged for an editor decision, statement side)
     from collections import Counter
-    cnt = Counter(tuple(int(v) for v in M) for M in returns)
+    key = lambda M: tuple(int(v) for v in M)
+    attachment_sets = [{key(M) for M in Rs} for Rs in returns_by_attachment]
+    checks["returns_12_distinct_per_attachment"] = (
+        len(attachment_sets) == 3 and all(len(S) == 12 for S in attachment_sets))
+    checks["returns_have_disjoint_attachment_sources"] = (
+        all(attachment_sets[i].isdisjoint(attachment_sets[j])
+            for i in range(3) for j in range(i + 1, 3)))
+    cnt = Counter(key(M) for M in returns)
     checks["returns_36_distinct"] = len(cnt) == 36
     checks["returns_multiplicity_profile_12x1_12x2_12x3"] = (
         dict(Counter(cnt.values())) == {1: 12, 2: 12, 3: 12})
@@ -152,7 +155,7 @@ def run():
         for i in range(4):
             for j in range(4):
                 dens.add(sp.Rational(A[i, j]).q)
-    checks["free_action_denominators_1_3"] = dens <= {1, 3}
+    checks["free_action_denominator_set_1_3"] = dens == {1, 3}
 
     # ---- universal integrality domain (the forced deck) ----
     rows = []

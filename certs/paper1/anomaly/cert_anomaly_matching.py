@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """claim 4.3 (stretch) — what anomaly matching would demand, and where it blocks.
 
-claim 4.2 produced a genuine natural map: Phi : H^3(C; St_Z) -~-> H^3(B Gal; U(1))
-(canonical up to the +-1 the paper already declares), landing in the
+for either primitive character vartheta, claim 4.2 produces a natural map:
+Phi_vartheta : H^3(C; St_Z) -~-> H^3(B Gal; U(1)).  The fixed character
+is the sole orientation choice; swapping it changes the map by +-1.  It lands in the
 group-cohomology classification of (2+1)d bosonic Z/3 SPT phases /
 't Hooft anomalies of a (1+1)d on-site Z/3 symmetry.  So per registration
 we (a) state the matching demand IN THE DIMENSION THE MAP LANDS IN, and
-(b) locate exactly why the 4d colour reading is blocked.
+(b) locate exactly why the $(3+1)$d colour reading is not canonically
+    supplied by this degree-three class.
 
 (a) is prose (NOTES.md): a nontrivial class in H^3(BZ/3;U(1)) obstructs a
 symmetric trivially-gapped realization — any (1+1)d system on which
@@ -21,18 +23,19 @@ vacua (anomaly-enforced non-triviality).
   and hence (U(1) = Q/Z shift, H^n(-;U(1)) ~= H^{n+1}(-;Z) for finite groups)
   H^n(C_3; U(1)) for n = 1..5  =  Z/3, 0, Z/3, 0, Z/3.
 
-  In particular the (3+1)d group-cohomology anomaly/SPT group for a 0-form
-  Z/3 symmetry, H^4(BZ/3;U(1)) ~= H^5(BZ/3;Z), is ZERO: there is NO
-  four-dimensional 0-form group-cohomology target for our class at all.
-  Any 4d reading must therefore pass through the ONE-form classification
-  for mu_3 = Z(SU(3)) — 4d Z_N 1-form 't Hooft anomalies are labelled by
-  p in Z_N via the Pontryagin square of the background 2-form (Hsin-Lam-
-  Seiberg 1812.04716), i.e. live on H^5(B^2 Z_3; U(1)), cohomology of the
-  Eilenberg-MacLane space K(Z_3, 2), NOT of BZ_3.  The canonical map
-  between the two settings (loop-space transgression) goes the WRONG way:
-  looping gives H^{n+1}(B^2 A) -> H^n(BA), and it has no natural section.
+  The adjacent $(2+1)$d 0-form group-cohomology target
+  H^4(BZ/3;U(1)) ~= H^5(BZ/3;Z) is ZERO.  The actual $(3+1)$d 0-form
+  target H^5(BZ/3;U(1)) ~= H^6(BZ/3;Z) is Z/3, but its periodic
+  identification with H^3(BZ/3;U(1)) uses a CHOSEN degree-two generator;
+  it therefore supplies no canonical degree-raising map for our class.
+  A 4d one-form reading for mu_3 = Z(SU(3)) instead lives on
+  H^5(B^2 Z_3; U(1)), the cohomology of K(Z_3,2), with the Pontryagin-
+  square label of Hsin--Lam--Seiberg.  The canonical map between the
+  0-form and one-form settings (loop-space transgression) goes the WRONG
+  way: looping gives H^{n+1}(B^2 A) -> H^n(BA), and it has no natural
+  section.
 
-VERDICT ENCODED HERE: BLOCKED for the 4d/colour form.  Missing ingredient:
+VERDICT ENCODED HERE: BLOCKED for a canonical 4d/colour reading.  Missing ingredient:
 a canonical (functorial in A) degree-raising map
 H^3(BA; U(1)) -> H^5(B^2 A; U(1)) that de-transgresses our class, or an
 independent derivation tying the degree-3 St-cohomology class to a
@@ -62,14 +65,15 @@ def run():
     checks["H_C3_Z_degrees_0_to_6"] = H == expect
     # U(1) shift: H^n(-;U(1)) ~= H^{n+1}(-;Z) for finite groups
     checks["H3_BZ3_U1_is_Z3_target_of_H4_2"] = H[4] == ([3], 0)
-    checks["H4_BZ3_U1_is_ZERO_no_4d_0form_target"] = H[5] == ([], 0)
+    checks["H4_BZ3_U1_is_ZERO_adjacent_2plus1d_0form_target"] = H[5] == ([], 0)
+    checks["H5_BZ3_U1_is_Z3_3plus1d_0form_target"] = H[6] == ([3], 0)
     checks["H1_BZ3_U1_is_Z3"] = H[2] == ([3], 0)
     return checks
 
 
 def main():
     checks = run()
-    print("=== inv4 / H4.3: matching bookkeeping; 4d colour form BLOCKED ===")
+    print("=== inv4 / H4.3: matching bookkeeping; canonical 4d colour reading BLOCKED ===")
     for k, v in checks.items():
         print(f"  [{'PASS' if v else 'FAIL'}] {k}")
     ok = all(checks.values())

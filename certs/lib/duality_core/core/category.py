@@ -34,7 +34,7 @@ from intlinalg import saturated_kernel, to_int_rows, int_matmul
 
 _CORE_DIR = os.path.dirname(os.path.abspath(__file__))
 # Vendored: cache pickles live inside the vendored heawood/ subtree
-# (heawood/data), never outside the fano-sm tree.
+# (heawood/data), never outside the fano-papers tree.
 _DATA_DIR = os.path.normpath(os.path.join(_CORE_DIR, "..", "data"))
 _MEMO = {}
 

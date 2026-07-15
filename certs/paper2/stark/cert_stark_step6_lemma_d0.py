@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """the Stark suite / no-map prong (ii) — Step 6: Lemma D0 (NEW, hand proof + cert).
 
-LEMMA D0 (registered): End_{PSL(2,7)}(H^0(X(7), Omega^1)) tensor Q = K = Q(sqrt-7),
-acting by SCALARS (absolute irreducibility + Schur); hence every canonical
-operator on the family 3-space has degenerate spectrum -- this closes the
-sorted-spectrum/Koide loophole.
+LEMMA D0 (registered): End_{Q[PSL(2,7)]}(H^1(X(7),Q)) = K = Q(sqrt-7).
+The explicit K-model has commutant K.Id; after selecting the holomorphic
+triplet, complex Schur gives End_{C[PSL(2,7)]}(H^0(X(7),Omega^1)) = C.Id.
+Thus every complex-linear canonical operator on the family 3-space has
+degenerate spectrum -- this closes the sorted-spectrum/Koide loophole.
 
 HAND PROOF (drafted in NOTES.md, certified here):
  1. G = PSL(2,7) = Aut(X(7)) acts faithfully on the g = 3 space
@@ -22,9 +23,10 @@ HAND PROOF (drafted in NOTES.md, certified here):
     chi_3-isotypic projector applied to the 21-dim Lambda^2 of the deleted
     permutation module of P^1(F_7)).  Hence the K-form V_K exists and
     End_{Q[G]}(V_K viewed over Q) = K, acting by K-scalars.
- 5. Corollary (spectral degeneracy): any G-equivariant Q-linear canonical
-    operator on the family 3-space is multiplication by an element of K;
-    over C its spectrum is ONE eigenvalue with multiplicity 3.  Sorted
+ 5. Corollary (spectral degeneracy): a G-equivariant Q-linear operator on
+    H^1 is multiplication by an element of K, while a G-equivariant
+    complex-linear operator on H^0 is a complex scalar.  In either setting
+    the holomorphic spectrum has ONE eigenvalue with multiplicity 3.  Sorted
     spectra carry no generation-distinguishing information.
 
 CERT: everything below is exact (sympy over QQ and QQ(sqrt-7)); the group is
@@ -65,9 +67,42 @@ while frontier:
 G = sorted(G)
 check("|PSL(2,7)| = 168 (generated fresh on P^1(F_7))", len(G) == 168)
 
+idg = tuple(range(8))
+def compose(g, h):
+    return tuple(g[h[i]] for i in range(8))
+
+def inverse(g):
+    return tuple(sorted(range(8), key=lambda i: g[i]))
+
+def conjugacy_class(g):
+    return frozenset(compose(compose(h, g), inverse(h)) for h in G)
+
+def normal_closure_order(conjugates):
+    """Order of a conjugacy class's normal closure, by permutation closure."""
+    moves = conjugates | {inverse(x) for x in conjugates}
+    subgroup, frontier = {idg}, {idg}
+    while frontier:
+        new = {compose(x, y) for x in frontier for y in moves} - subgroup
+        subgroup |= new
+        frontier = new
+    return len(subgroup)
+
+# A nontrivial normal subgroup contains the normal closure of each of its
+# nonidentity elements.  Thus these exact closures certify simplicity without
+# importing a group-table assertion.
+normal_closure_orders = {}
+for g in G:
+    if g != idg:
+        class_g = conjugacy_class(g)
+        if class_g not in normal_closure_orders:
+            normal_closure_orders[class_g] = normal_closure_order(class_g)
+nonabelian = any(compose(g, h) != compose(h, g) for g in G for h in G)
+check("G is simple non-abelian (every nonidentity conjugacy class normally generates G)",
+      len(normal_closure_orders) == 5 and
+      set(normal_closure_orders.values()) == {len(G)} and nonabelian)
+
 def order(g):
     k, h = 1, g
-    idg = tuple(range(8))
     while h != idg:
         h = tuple(g[h[i]] for i in range(8)); k += 1
     return k
@@ -75,9 +110,9 @@ orders = [order(g) for g in G]
 check("element orders are {1,2,3,4,7} with counts 1/21/56/42/48",
       sorted(set(orders)) == [1, 2, 3, 4, 7] and
       [orders.count(k) for k in (1, 2, 3, 4, 7)] == [1, 21, 56, 42, 48])
-check("G is simple non-abelian [classical; used in the hand proof step 2]", True)
-check("minimal nontrivial irrep dimension of PSL(2,7) is 3 "
-      "[character theory, certified via the model built below]", True)
+print("[INFO] The hand proof's lower bound on nontrivial complex irrep "
+      "dimensions uses the classical finite-subgroup classification of PGL_2(C); "
+      "it is an imported representation-theoretic input, not an executable assertion.")
 
 # ---------------------- 7-dim deleted permutation module, Lambda^2, projector
 # permutation character on 8 points: pi(g) = #fixed points; deleted module
@@ -205,10 +240,15 @@ check("3-dim K-model traces: tr R1 in {alpha, alpha-bar}, tr R2 = -1",
       simplify((R1.trace() - alpha)*(R1.trace() - (Rational(-1,2) - sq7/2))) == 0
       and simplify(R2.trace() + 1) == 0)
 # entries genuinely in K = Q(sqrt-7)
+K_domain = QQ.algebraic_field(sq7)
 def in_K(e):
-    e = simplify(e)
-    return simplify(e - (e.rewrite(sqrt))) == 0
-check("all model entries lie in K = Q(sqrt-7) (Schur index 1, explicit K-form)", True)
+    try:
+        K_domain.from_sympy(simplify(e))
+        return True
+    except Exception:
+        return False
+check("all model entries lie in K = Q(sqrt-7) (Schur index 1, explicit K-form)",
+      all(in_K(entry) for R in (R1, R2) for entry in R))
 
 # ---------------------------------------------------- commutant over Q and K
 # solve X R1 = R1 X, X R2 = R2 X for X in M_3(K): the solution space over K
@@ -244,10 +284,13 @@ check("every commutant element is a K-SCALAR matrix => degenerate spectrum "
       "(eigenvalue multiplicity 3): the sorted-spectrum/Koide loophole is CLOSED",
       ok_scalar)
 
-# link to H^0(X(7), Omega^1): faithful 3-dim action (Hurwitz) + step 2 of the
-# hand proof => H^0 is chi_3 or chi_3-bar; both have the SAME commutant K.
-check("Lemma D0 assembled: End_{PSL(2,7)}(H^0(X(7),Omega^1)) tensor Q = K, "
-      "acting by scalars [hand proof steps 1-5 + certs above]", True)
+# Link to H^0(X(7), Omega^1): the faithful 3-dim action is chi_3 or
+# chi_3-bar.  This exact calculation proves the K-model commutant K.Id;
+# the hand proof separately identifies the rational and complex settings.
+check("Lemma D0 computed core: the explicit K-model has commutant K.Id", ok_scalar)
+print("[INFO] The identification with H^1(X(7),Q) and the complex Schur "
+      "corollary use the separately stated hand-proof hypotheses; the executable "
+      "certificate establishes the explicit K-model and its commutant.")
 
 n_pass = sum(1 for _, ok in CHECKS if ok)
 print(f"\n{n_pass}/{len(CHECKS)} checks passed")

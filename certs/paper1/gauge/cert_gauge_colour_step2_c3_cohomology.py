@@ -17,6 +17,10 @@ Registered content (slate the colour unit):
     predicted H^1(G;St)_(3) = 0 (fusion KILLS colour),
     H^3(G;St)_(3) = Z/3 (anomaly SURVIVES).
 
+This is an expected-refutation record: the registered sign predictions are
+kept as named failing checks, while the computed mirror outcome is printed
+explicitly below.  The suite runner verifies the pinned failure signature.
+
 Periodic resolution of Z over Z[C3] (left modules):
   ... -> Z[C3] --N--> Z[C3] --(g-1)--> Z[C3] --eps--> Z -> 0,
   d_odd = (g-1)*, d_even = N*.  Cochains C^n(C3; M) ~ M via f -> f(1);
@@ -256,9 +260,11 @@ def main():
     ck.check("stable_hyp_NmodC_order_2", len(D["N3"]) // len(D["Cg"]) == 2)
 
     print()
-    print("CONCLUSION (stable elements, cited):")
-    print("  H^1(G; St)_(3) = (Z/3)^{t=-1} = 0      -- fusion KILLS colour")
-    print("  H^3(G; St)_(3) = (Z/3)^{t=+1} = Z/3    -- anomaly SURVIVES")
+    print("REFUTATION RECORD (stable elements, cited; expected nonzero exit):")
+    print("  preregistered outcome (REFUTED): H^1=0 (fusion kills colour), "
+          "H^3=Z/3 (anomaly survives)")
+    print("  computed mirror: H^1(G; St)_(3) = (Z/3)^{t=+1} = Z/3; "
+          "H^3(G; St)_(3) = (Z/3)^{t=-1} = 0")
 
     ok = ck.finish()
     sys.exit(0 if ok else 1)

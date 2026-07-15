@@ -8,7 +8,7 @@ classified as RUNNABLE (top-level executable code or an
 imported by other scripts, nothing to execute), and every runnable
 script is executed with:
 
-    * interpreter: .venv/bin/python (repo-local) (override: --python)
+    * interpreter: repository/.venv/bin/python (override: --python)
     * cwd = the script's own directory (suite convention)
     * timeout 5400 s per script
 
@@ -224,28 +224,6 @@ def run_suite(python: str = DEFAULT_PY, env: dict | None = None,
                  f"(create it: python3 -m venv .venv && "
                  f".venv/bin/pip install -r requirements.txt)")
 
-    # Forbid the parallel workers from writing byte-compiled .pyc files. On a
-    # fresh environment, concurrent first-imports otherwise race on writing a
-    # dependency's .pyc (one worker reading a half-written file raises a
-    # spurious ModuleNotFoundError -- e.g. deep inside sympy.polys). With this
-    # set, the only writer is the single-threaded compileall pass below, so a
-    # truncated .pyc can never exist; workers read the complete cache (or, if a
-    # file is missing, the source) but never write. This removes the race
-    # entirely, including for certificates that spawn their own subprocesses.
-    env = dict(env)
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-
-    # Pre-compile every installed package single-threaded (compileall writes
-    # explicitly, so it is unaffected by the flag above) and import the heavy
-    # extensions once, so the parallel run has a warm, complete cache.
-    subprocess.run(
-        [python, "-c",
-         "import compileall, sysconfig; "
-         "[compileall.compile_dir(sysconfig.get_paths()[k], quiet=1) "
-         "for k in ('purelib', 'platlib')]; "
-         "import sympy, sympy.polys, numpy, mpmath, cypari2"],
-        env=env, capture_output=True)
-
     pub, excluded, _refuted = inventory()
     libs, runnable = [], []
     for p in pub:
@@ -287,10 +265,18 @@ def run_suite(python: str = DEFAULT_PY, env: dict | None = None,
     n_ref = sum(r["status"] == "PASS(refutation-record)" for r in results)
     n_pass = len(results) - n_fail - n_ref
 
+    python_abs = os.path.abspath(python)
+    try:
+        python_in_repo = os.path.commonpath([python_abs, ROOT]) == ROOT
+    except ValueError:
+        python_in_repo = False
+    interpreter_id = (os.path.relpath(python_abs, ROOT) if python_in_repo
+                      else f"{os.path.basename(python_abs)} (--python override)")
+
     with open(report_path, "w", encoding="utf-8") as fh:
         fh.write("certs/run_all.py summary "
                  f"({time.strftime('%Y-%m-%d %H:%M:%S')})\n")
-        fh.write(f"interpreter: {python}\n")
+        fh.write(f"interpreter: {interpreter_id}\n")
         fh.write(f"published .py files: {len(pub) + len(excluded)}; runnable: "
                  f"{len(runnable)}; libraries (import-only, skipped): "
                  f"{len(libs)}; excluded exploratory probes: {len(excluded)}\n")

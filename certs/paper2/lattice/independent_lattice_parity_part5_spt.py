@@ -3,8 +3,8 @@ the parity suite twin -- Part 5: the composed SPT class in H^3(BGal; U(1)) is du
 
 Chain (all explicit, normalized bar cochains for C3 = Gal):
   xi  in H^1(C3; Z[zeta_3]) = Z/3            (Part 4 module M, generator)
-  Phi = reduction at the unique prime over 3: lambda = 1 - zeta_3,
-        M/lambda M = F_3 (trivial C3-action);  x := Phi(xi) in H^1(C3; F_3)
+  pi = reduction at the unique prime over 3: lambda = 1 - zeta_3,
+       M/lambda M = F_3 (trivial C3-action);  x := pi(xi) in H^1(C3; F_3)
   beta = Bockstein of 0 -> Z/3 -> Z/9 -> Z/3 -> 0:  beta(x) in H^2(C3; F_3)
   omega = x U beta(x) in H^3(C3; F_3) -> H^3(C3; U(1)) = Z/3 (nontrivial SPT).
 
@@ -137,7 +137,7 @@ def solve_mod(A, b, n):
     return y
 
 # ------------------------------------------------------------------
-# generator xi of H^1(C3;M) and its reduction x = Phi(xi)
+# generator xi of H^1(C3;M) and its reduction x = pi(xi)
 # ------------------------------------------------------------------
 d1M = deltas_M[1]
 Kcols = kernel_int(d1M, 4)
@@ -159,10 +159,10 @@ check("xi_generates_H1", clsM(z0) % 3 != 0)
 # reduction to F3 cochain: x(g) = red(xi(g))
 x = [red(xi[0:2]), red(xi[2:4])]            # values at t, t^2 in F3
 # x must be a nonzero hom C3 -> F3
-check("Phi_xi_nonzero_hom", (x[0] * 2) % 3 == x[1] and x[0] % 3 != 0,
+check("pi_xi_nonzero_hom", (x[0] * 2) % 3 == x[1] and x[0] % 3 != 0,
       f"x(t)={x[0]}, x(t^2)={x[1]}: reduction is an isomorphism on H^1 (generator -> generator)")
 
-# duality on x: xi -> u xi with u = -zeta^j; verify class of Phi(u xi) = -[x]
+# duality on x: xi -> u xi with u = -zeta^j; verify class of pi(u xi) = -[x]
 sign_A_ok = True
 for u in minus_units:
     uxi = mat_vec([[u[0][0],u[0][1],0,0],[u[1][0],u[1][1],0,0],
@@ -276,7 +276,7 @@ check("U1_class_duality_fixed", solve_int(deltas_T[3], diff4) is not None,
 # ------------------------------------------------------------------
 print()
 print("        sign ledger (tracked separately):")
-print("          coefficient-class sign on x = Phi(xi):     -1   (u = -zeta^j == -1 mod lambda)")
+print("          coefficient-class sign on x = pi(xi):      -1   (u = -zeta^j == -1 mod lambda)")
 print("          Bockstein-factor sign on beta(x):          -1   (beta is additive)")
 print("          composed SPT class x U beta(x):        (-1)^2 = +1  -> duality-FIXED")
 print("          [a single -1 would NOT fix the class: -omega !~ omega, checked]")

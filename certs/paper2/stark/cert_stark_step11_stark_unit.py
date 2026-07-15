@@ -98,19 +98,21 @@ check(f"pre-registered bounds honored: degree 8 <= 16, height = {height} <= 1e30
 # ------------------------------------------------------- EXACT verification
 Ppol = pari(str(P_coeffs[0]) + "*x^8 + " + " + ".join(
     f"({P_coeffs[i]})*x^{8-i}" for i in range(1, 9)))
-check("minpoly monic integral irreducible over Q (exact)",
-      P_coeffs[0] == 1 and pari.polisirreducible(Ppol) == 1)
+minpoly_irreducible = P_coeffs[0] == 1 and pari.polisirreducible(Ppol) == 1
+check("minpoly monic integral irreducible over Q (exact)", minpoly_irreducible)
 # root in M_L: factor over the certified octic (base in y, poly in x)
 comp1 = pari.polcompositum('x^4 - x^3 - 3*x^2 - x + 1', 'x^2 + 3', 1)[0]
 g8 = comp1[0]; lam_pm8 = comp1[1]; s3_pm8 = comp1[2]
 yv = pari.varlower('y', 'x')
 g8y = pari.subst(g8, 'x', yv)
 ML = pari.nfinit(g8y)
+ML_is_octic = int(pari.poldegree(g8y)) == 8
+check("M_L defining polynomial has degree 8 (exact)", ML_is_octic)
 fac = pari.nffactor(ML, Ppol)
 degs = sorted(int(pari.poldegree(fac[0][i])) for i in range(len(fac[0])))
 check("minpoly splits into LINEAR factors over M_L => eps_S in M_L and "
       "Q(eps_S) = M_L (degree 8) => K(eps_S) = K_(3) GENERATION certified",
-      degs == [1]*8)
+      minpoly_irreducible and ML_is_octic and degs == [1]*8)
 # pick a root as polmod, verify S-unit structure
 root0 = -pari.polcoef(fac[0][0], 0)/pari.polcoef(fac[0][0], 1)
 eps_S = pari.Mod(pari.lift(root0), g8y)
@@ -124,7 +126,7 @@ check("(eps_S) = P3^3 EXACTLY (P3 the norm-9 prime above 3; v_P3 = 3, no other "
       "primes): eps_S is an S-unit with the PREDICTED p_3-part",
       sup == [(3, 9, 3)] or sup == [(3, 9, -3)])
 Nrm = pari.nfeltnorm(ML, eps_S)
-check(f"N_{{M_L/Q}}(eps_S) = 3^6 = 729 up to sign (got {Nrm})", abs(int(Nrm)) == 729)
+check(f"N_{{M_L/Q}}(eps_S) = 729 exactly (got {Nrm})", int(Nrm) == 729)
 
 # Galois action: the four C4-conjugates have the target absolute values
 autos = pari.nfgaloisconj(ML)
@@ -142,6 +144,9 @@ for _ in range(3):
     orbit.append(apply_auto(sigma, orbit[-1]))
 check("sigma has order 4 on eps_S (full orbit)",
       apply_auto(sigma, orbit[-1]) == eps_S and len(set(str(o) for o in orbit)) == 4)
+relative_norm = pari.lift(orbit[0] * orbit[1] * orbit[2] * orbit[3])
+check(f"N_{{M_L/K}}(eps_S) = -27 exactly (got {relative_norm})",
+      relative_norm == -27)
 
 # numeric embeddings of the exact orbit at the fixed place w; compare to t_k
 mp.mp.dps = 60

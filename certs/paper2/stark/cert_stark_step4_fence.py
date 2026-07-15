@@ -53,9 +53,12 @@ def dedekind_index_free(fpoly, p):
 
 check("disc f = -1323 = -3^3*7^2: only possible index primes are 3, 7",
       factorint(-1323) == {-1: 1, 3: 3, 7: 2})
-check("Dedekind at 3: 3 does not divide [O_L : Z[lambda]]", dedekind_index_free(fexpr, 3))
-check("Dedekind at 7: 7 does not divide [O_L : Z[lambda]]", dedekind_index_free(fexpr, 7))
-check("=> O_L = Z[lambda] and d_L = disc f = -1323 (ramified exactly at {3,7})", True)
+index_free_3 = dedekind_index_free(fexpr, 3)
+index_free_7 = dedekind_index_free(fexpr, 7)
+check("Dedekind at 3: 3 does not divide [O_L : Z[lambda]]", index_free_3)
+check("Dedekind at 7: 7 does not divide [O_L : Z[lambda]]", index_free_7)
+check("=> O_L = Z[lambda] and d_L = disc f = -1323 (ramified exactly at {3,7})",
+      factorint(-1323) == {-1: 1, 3: 3, 7: 2} and index_free_3 and index_free_7)
 
 # factorization shapes (tower data for the tame computation)
 f3 = Poly(fexpr, t, domain=GF(3)).factor_list()[1]
@@ -137,9 +140,13 @@ check("Delta(49a1) = -343 = -7^3, c4 = 105, 1728*Delta = c4^3 - c6^2",
 check("v_7(Delta) = 3 < 12 (minimal), 7 | c4 (additive), p = 7 >= 5 tame "
       "=> f_7 = 2 => N_E = 49 exactly",
       factorint(-disc_E) == {7: 3} and c4 % 7 == 0)
-check("NOS: K(E[3])/K unramified outside {primes above 3, bad reduction (7)}; "
-      "K/Q ramified only at 7 => K(E[3])/Q unramified outside {3,7} "
-      "[Neron-Ogg-Shafarevich, cited]", True)
+nos_hypotheses = (
+    disc_E == -343 and factorint(-disc_E) == {7: 3} and c4 % 7 == 0 and
+    3 != 7)
+check("NOS hypotheses: E has good reduction away from 7, ell=3 differs from "
+      "every p outside {3,7}, and K is ramified only at 7", nos_hypotheses)
+print("[INFO] Neron--Ogg--Shafarevich (cited) then gives "
+      "K(E[3])/Q unramified outside {3,7}.")
 # Groessencharakter conductor: N_E = |d_K| * N(cond phi) => N(cond phi) = 7
 # => cond phi = (sqrt(-7)), the unique norm-7 ideal (7 ramified in K).
 check("Groessencharakter of E has conductor (sqrt-7): 49 = |d_K|*N(f) => N(f) = 7 "
@@ -229,24 +236,26 @@ for m in [-1, 3, -3, 7, -7, 21, -21]:
     if m % 4 == 1 or m % 4 == -3:
         fundamental.append(m)
 # (disc 4m for m = 2,3 mod 4 would be divisible by 2 -> ramified at 2 -> excluded)
+fundamental_exact = sorted([d for d in fundamental if d != -1 and d != 1]) == [-7, -3, 21]
 check("fundamental discriminants supported on {3,7} are EXACTLY {-3, -7, 21}",
-      sorted([d for d in fundamental if d != -1 and d != 1]) == [-7, -3, 21])
+      fundamental_exact)
 # all three occur in the tower:
 s21 = 2*(lam8 + lam8**(-1)) - 1
-check("sqrt(21) in L: (2z-1)^2 = 21", s21**2 == 21)
-check("sqrt(-3) in M_L", pari(s3_pm8y)**2 == -3)
+sqrt21_in_ML = s21**2 == 21
+sqrtm3_in_ML = pari(s3_pm8y)**2 == -3
+check("sqrt(21) in L: (2z-1)^2 = 21", sqrt21_in_ML)
+check("sqrt(-3) in M_L", sqrtm3_in_ML)
 s7 = pari(s3_pm8y) * s21 / 3
-check("sqrt(-7) in M_L: (sqrt(-3)*sqrt(21)/3)^2 = -7", s7**2 == -7)
+sqrtm7_in_ML = s7**2 == -7
+check("sqrt(-7) in M_L: (sqrt(-3)*sqrt(21)/3)^2 = -7", sqrtm7_in_ML)
 check("CENSUS: quadratic fields anywhere in the canonical tower = "
-      "{Q(sqrt-3), Q(sqrt-7), Q(sqrt21)} (fence theorem + census + occurrence)", True)
+      "{Q(sqrt-3), Q(sqrt-7), Q(sqrt21)} (fence theorem + census + occurrence)",
+      fundamental_exact and sqrt21_in_ML and sqrtm3_in_ML and sqrtm7_in_ML)
 
 # --------------------------------------------------- D1-trans fence (recorded)
-check("D1-trans fence [Lindemann-Weierstrass, cited]: log(alpha) is "
-      "transcendental for algebraic alpha != 0,1 => no regulator/log entry "
-      "of D1-trans equals ANY algebraic number (17+12sqrt2 included)", True)
-check("D1-trans fence [Gelfond-Schneider, cited]: log(alpha)/log(beta) is "
-      "rational or transcendental => the log-RATIO channel cannot produce the "
-      "irrational algebraic 17+12sqrt2", True)
+print("[INFO] D1-trans fence invokes the cited Lindemann--Weierstrass and "
+      "Gelfond--Schneider theorems; these are imported hand-proof inputs, not "
+      "finite certificate checks.")
 
 n_pass = sum(1 for _, ok in CHECKS if ok)
 print(f"\n{n_pass}/{len(CHECKS)} checks passed")

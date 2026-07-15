@@ -2,10 +2,12 @@
 """Certificate for Thm 3.3 (splitting; the Galois component).
 
 FROZEN STATEMENT (THEOREMS.md, Thm 3.3): The Singer object C7 is isolated in
-the category (Lagrange), so C = B(N_G(Sigma)/Sigma) |_| C_7 with
-N_G(Sigma)/Sigma = Gal(F_8/F_2) canonically (|N| = 21, C_G(Sigma) = Sigma;
-conjugation acts by field automorphisms r -> r^{2^k}, identically for every
-choice of Singer generator).  St^Sigma is the rank-one Z[zeta_3]-module
+the category (Lagrange), so C = B(N_G(Sigma)/Sigma) |_| C_7.  Its intrinsic
+field F = F_2[Sigma] has eight elements, and the canonical quotient is
+N_G(Sigma)/Sigma = Aut_{F_2}(F) (|N| = 21, C_G(Sigma) = Sigma).  Under any
+F_2-coordinate F ~= F_8 this is Gal(F_8/F_2); conjugation acts by field
+automorphisms r -> r^{2^k}, identically for every choice of Singer generator.
+St^Sigma is the rank-one Z[zeta_3]-module
 Z[zeta_3] with Frobenius acting as zeta_3 (A^2 + A + I = 0).
 
 PROOF STATUS: hand-proved-in-paper.  This certificate is corroboration.

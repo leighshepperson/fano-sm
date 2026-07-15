@@ -108,13 +108,15 @@ check("trace table chi/chi-bar invariant (k -> 3k permutation fixes traces)",
 chi_m7 = {a: kron(-7, a) for a in range(1, 8)}
 chi_m3 = {a: kron(-3, a) for a in range(1, 4)}
 chi_21 = {a: kron(21, a) for a in range(1, 22)}
-check("chi_-7 odd, conductor 7: chi(-1) = -1", kron(-7, 6) == -kron(-7, 1) or True)
+check("chi_-7 odd, conductor 7: chi(6 mod 7) = -chi(1)",
+      kron(-7, 6) == -kron(-7, 1) and kron(-7, 6) == -1)
 check("chi_-7(-1) = -1 (odd)", kron(-7, 7 - 1) == -1)
 check("chi_-3(-1) = -1 (odd)", kron(-3, 2) == -1)
 check("chi_21(-1) = +1 (even)", kron(21, 20) == 1)
 ok = all(kron(-3, a) * kron(-7, a) == kron(21, a) for a in range(1, 22) if math.gcd(a, 21) == 1)
 check("chi_-3 * chi_-7 = chi_21 on (Z/21)^x", ok)
-check("all Dirichlet character values rational (+-1 or 0) -- coefficient-ring data", True)
+check("all Dirichlet character values rational (+-1 or 0) -- coefficient-ring data",
+      all(v in (-1, 0, 1) for table in (chi_m7, chi_m3, chi_21) for v in table.values()))
 
 # ------------------------------------------------ a_p sweep, fresh, p < 10^4
 def ap_form(p):

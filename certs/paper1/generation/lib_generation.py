@@ -504,3 +504,4 @@ def finish():
         print("ALL_CHECKS_PASSED")
     else:
         print("CHECKS_FAILED")
+        raise SystemExit(1)

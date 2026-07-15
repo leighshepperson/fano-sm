@@ -36,11 +36,26 @@ check("(1+sqrt2)^4 = 17+12sqrt2 (Pell-unit fourth power)",
 sols = [(a, b) for b in range(1, 3) for a in range(1, 4) if abs(a*a - 2*b*b) == 1]
 check("1+sqrt2 fundamental (minimal Pell solution (1,1), norm -1)",
       sols[0] == (1, 1))
-check("D2 census admits exactly {-3,-7,21}; disc 8 NOT in census => "
-      "17+12sqrt2 lies in NO field of the canonical tower (fence theorem, step 4)",
-      8 not in {-3, -7, 21})
-check("transcendental stratum closed: Gelfond-Schneider/Lindemann exclusions "
-      "recorded in the D2 cert (step 4)", True)
+# Recompute the possible quadratic discriminants supported away from 2.  For
+# a square-free m, disc(Q(sqrt(m))) is m for m = 1 mod 4 and 4m otherwise.
+# Thus a quadratic field unramified outside {3,7} must occur in this finite
+# enumeration; 1 and -1 are the trivial/rational and Q(i) cases respectively.
+squarefree_m = [sgn * d for sgn in (-1, 1) for d in (1, 3, 7, 21)]
+def fundamental_disc(m):
+    return m if m % 4 == 1 else 4*m
+fundamental_37 = sorted(
+    D for m in squarefree_m
+    for D in [fundamental_disc(m)]
+    if abs(D) != 1 and set(factorint(abs(D))) <= {3, 7})
+check("quadratic fundamental discriminants unramified outside {3,7} are "
+      "exactly {-7,-3,21}; discriminant 8 is absent",
+      fundamental_37 == [-7, -3, 21] and 8 not in fundamental_37)
+print("[INFO] The step-4 ramification fence supplies the separate theorem that "
+      "every quadratic subfield of the canonical tower is unramified outside "
+      "{3,7}; with the exact enumeration above it excludes Q(sqrt2).")
+print("[INFO] Lindemann--Weierstrass and Gelfond--Schneider are cited "
+      "transcendence inputs delimiting the separate D1-trans stratum, not "
+      "finite checks performed by this certificate.")
 
 # --------------------------------- claim 2.4 reconfirmed FROM SCRATCH (fresh code)
 # canonical invariants of E = 49a1 and X(7), recomputed:
@@ -199,9 +214,11 @@ check("every near-hit is exactly unequal (chance proximity only)",
           for _, expr in near) if near else True)
 
 # ------------------------------------------------ against the completed D1
-check("17+12sqrt2 not in L (x^2-2 irreducible over L, step 1) and not in any "
-      "tower field (census); nearest D4-alphabet word at rel log-distance "
-      "1.190e-4 (step 5) is EXACTLY unequal (it lies in L)", True)
+print("[INFO] The x^2-2 irreducibility over L, the tower exclusion obtained "
+      "by combining the step-4 fence with the discriminant enumeration above, "
+      "and the D4 nearest-word calculation are separately certified in their "
+      "named routes.  This D5 route does not re-label those imports as local "
+      "checks.")
 check("E5 record: (1+|tau|)^4 = 17+12sqrt2 verified as an identity of the "
       "CONSTRUCTED expression; two unforced moves (|.| of tau; 4th power) -- "
       "NOT canonical output; recorded so nobody rediscovers it",

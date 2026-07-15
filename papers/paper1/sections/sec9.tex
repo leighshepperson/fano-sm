@@ -235,9 +235,10 @@ Definition~\textup{\ref{def:twist-structure}}, with the three pinned
 torsion legs imposed (the $\Z_4$ leg deferred to
 Theorem~\textup{\ref{thm:twist-singlet}}).  Among decorated multisets
 $X'$ over $\Irr(G)\times\{1,3\}$ with $W\cup X'$ totally chiral in the
-twisted sense and anomaly-consistent, the minimum of $D$ is $11$,
+twisted sense and satisfying the stated L0, integer, and three pinned
+torsion conditions, the minimum of $D$ is $11$,
 valid against the full decorated census (every node at $D\le12$
-decided), and it is attained by
+decided), and its unique underlying undecorated node is
 \[
 X_{\mathrm{tw}}
 =\bigl\{(\bar{\mathbf3},\mathbf2)_{1},\ (\mathbf3,\mathbf1)_{-4},\
@@ -245,13 +246,14 @@ X_{\mathrm{tw}}
 = X\cup\{(\mathbf1,\mathbf1)_0\},
 \]
 the completion of Theorem~\textup{\ref{thm:generation}} with the
-singlet slot restored.  This statement is existence and minimality
-only: the three pinned legs admit two charge decorations of this node
-(Theorem~\textup{\ref{thm:twist-singlet}}\,(iii)), and
-\emph{uniqueness} of the minimiser at $D=11$ arrives only with the
-derived $\Z_4$ leg, in Theorem~\textup{\ref{thm:twist-singlet}}\,(i),
-at the lower evidential status recorded in
-Remark~\textup{\ref{rem:sixteenth-verification}}.  Moreover
+singlet slot restored.  The three pinned legs admit exactly two charge
+decorations of this node, $(1,1,1,1)$ and $(3,1,3,3)$ in the displayed
+member order.  Thus this statement is existence and minimality of the
+underlying node only: \emph{decorated} uniqueness at $D=11$ arrives only
+with the derived $\Z_4$ leg, in
+Theorem~\textup{\ref{thm:twist-singlet}}\,(i), at the lower evidential
+status recorded in Remark~\textup{\ref{rem:sixteenth-verification}}.
+Moreover
 \[
 W\cup X_{\mathrm{tw}}=\Lodd W ,
 \]
@@ -261,13 +263,13 @@ literally the restored slot (see the exterior computation in the
 proof of Theorem~\textup{\ref{thm:generation}}).  The theory
 $W\cup X_{\mathrm{tw}}$ has $16$ states and the $\SO(10)$-spinor
 shape --- it matches the decomposition of the spinor $\mathbf{16}$ of
-$\Spin(10)$ \cite{baezhuerta2010} --- and the canonical charges
-\eqref{eq:twist-charge} give every member the uniform decoration
-$q=1$.  (The decorated sweep, with an independent re-implementation;
-verified by \certref{I-ANOMALY-5}.)
+$\Spin(10)$ \cite{baezhuerta2010} --- and, under the canonical charge
+assignment \eqref{eq:twist-charge}, it is the first pinned-leg decoration:
+every member has the uniform charge $q=1$.  (The decorated sweep, with an
+independent re-implementation; verified by \certref{I-ANOMALY-5}.)
 \end{theorem}
 
-\subsection{The $\Z_4$ leg and the singlet sentences}
+\subsection{The \texorpdfstring{$\Z_4$}{Z4} leg and the singlet sentences}
 \label{sec:sixteenth-eta}
 
 What remains open above is a single piece of unpublished mathematics:
@@ -276,16 +278,12 @@ $\nu_4\colon\Irr(G)\times\{1,3\}\to\Z_4$ of the cobordism invariant
 $c_1(\UU(3))^2\eta'$ in \eqref{eq:twist-bordism} on this exact global
 form.  (A literature audit confirmed the gap; the analogue for the
 unquotiented form is $\sum_{\text{states}}(\text{charge})^2\bmod4$
-\cite[\S4.2.4]{wang2021}.)  We derived the reduction.  It is the only
-mathematics this paper claims as new, so it is set out in the claim
-structure used for every other result --- the proposed generator, the
-pre-frozen evaluation protocol, and the derived reduction as numbered
-statements, the last carrying its verification grade in the body ---
-rather than discharged in prose; its evidential status is one notch
-below the independently reproduced computations of this paper,
-exactly as recorded in
-Remark~\ref{rem:sixteenth-verification}, and nothing below exceeds
-that status.
+\cite[\S4.2.4]{wang2021}.)  We derive the reduction.  As the paper's
+only new mathematical result, it is stated through the proposed
+generator, the fixed evaluation protocol, and the derived reduction
+rather than folded into prose.  Its independent reproduction remains
+incomplete, as detailed in Remark~\ref{rem:sixteenth-verification}, and
+every later use states that hypothesis explicitly.
 
 \begin{construction}[the proposed generator manifold and its bundle
 menu]
@@ -298,16 +296,15 @@ Q\;=\;S^5/\langle(iI_4,u)\rangle
 $G$-bundles.
 \end{construction}
 
-\begin{record}[the frozen evaluation protocol]
+\begin{record}[the fixed evaluation protocol]
 \label{rec:twist-protocol}
-The evaluation protocol was frozen before any route was run: the
-decision set --- the anchor, the minimiser node of
+The decision set comprises the anchor, the minimiser node of
 Theorem~\textup{\ref{thm:twist-minimum}}, one further exact node, and
 the five infinite hypercharge families at $D=11$, each decided at
-family level by an exact residue closed form (the frozen conditions
-depend on $y$ only through $y\bmod24$, so a family's verdict is
-decided on finitely many residue classes, never by sampling) --- and
-all conventions were fixed in advance.
+family level by an exact residue closed form.  The conditions depend on
+$y$ only through $y\bmod24$, so each family verdict is decided on finitely
+many residue classes rather than by sampling; all convention choices used
+in this evaluation are stated explicitly.
 \end{record}
 
 \begin{gradedresult}[the derived $\Z_4$ reduction; conditional on the
@@ -325,9 +322,8 @@ A(R,q;g)\;=\;\tfrac1{16}\,\varepsilon(q)\,\chi_R(g)\pmod 1 ,
 and evaluation over the bundle menu computes the per-multiplet
 coordinate $\nu_4$ on the decision set of
 Record~\textup{\ref{rec:twist-protocol}}.  (Primary certificate suite
-\certref{I-ANOMALY-6}; the grade records that the primary suite
-passes in full while the mandatory independent re-implementation did
-not complete --- verification status in full in
+\certref{I-ANOMALY-6}; an independent reproduction of this novel
+calculation remains incomplete, with the resulting limitation stated in
 Remark~\textup{\ref{rem:sixteenth-verification}}.)
 \end{gradedresult}
 
@@ -336,27 +332,24 @@ The closed form is an Atiyah--Patodi--Singer defect computation on
 $Q$ \cite{atiyahpatodisinger1975,gilkey1995}, with oddness of the
 generator detected by the linking form.  Two structurally independent
 evaluation routes (the even and odd parts of the equivariant eta
-invariant) agree exactly on the frozen decision set; a control route
+invariant) agree exactly on the decision set; a control route
 shows zero leakage into the other summands of
-\eqref{eq:twist-bordism}; all pre-armed benchmarks pass, including
-the published reduction for the unquotiented global form
-\cite[\S4.2.4]{wang2021}; and two candidate closed forms for $\nu_4$,
-recorded as labelled hypotheses before the derivation, were both
-\emph{refuted} by it --- the true discriminator takes a value outside
-the menu either candidate allowed.
+\eqref{eq:twist-bordism}; the calibration benchmarks, including the
+published reduction for the unquotiented global form
+\cite[\S4.2.4]{wang2021}, agree; and two candidate closed forms for
+$\nu_4$ are retained as labelled refutations --- the derived discriminator
+takes a value outside the menu either candidate allows.
 \end{proof}
 
 Evaluating the derived functional of
-Result~\ref{res:twist-reduction} on the frozen decision set yields:
+Result~\ref{res:twist-reduction} on the fixed decision set yields:
 
 \begin{theorem}[the singlet sentences; conditional on the imported
 structure and on the derived $\Z_4$ reduction]
 \label{thm:twist-singlet}
 Assume the imported twisted structure, with the derived $\Z_4$ leg of
-Result~\textup{\ref{res:twist-reduction}} --- a
-\grade{COMPUTED-SUPPORTED} ingredient, one evidential notch below the
-independently reproduced computations of this paper --- included in
-the condition list of
+Result~\textup{\ref{res:twist-reduction}} included as a stated
+condition in
 Definition~\textup{\ref{def:twist-structure}}(iv).  Then:
 \begin{enumerate}
 \item[\textup{(i)}] the minimiser $X_{\mathrm{tw}}$ of
@@ -367,15 +360,16 @@ $G$-singlet: the singlet slot is forced \emph{under the imported
 twisted structure};
 \item[\textup{(iii)}] the unique surviving charge decoration of the
 minimiser node is $(1,1,1,1)$ (in the displayed member order of
-$X_{\mathrm{tw}}$); of the two decorations admitted by the pinned
-legs, $(1,1,1,1)$ and $(3,1,3,3)$, only the first survives the
+$X_{\mathrm{tw}}$); of the two pinned-leg decorations listed in
+Theorem~\textup{\ref{thm:twist-minimum}}, only the first survives the
 $\Z_4$ leg.  Together with $q_W=(1,1)$ this gives every member of
 $W\cup X_{\mathrm{tw}}$ the same odd charge $q=1$ --- exactly the
 $\Z_4$-charge pattern of the spinor $\mathbf{16}$ of $\Spin(10)$
 under \eqref{eq:twist-charge}.
 \end{enumerate}
-(Primary certificate suite \certref{I-ANOMALY-6}; verification status
-in Remark~\textup{\ref{rem:sixteenth-verification}}.)
+(Primary certificate suite \certref{I-ANOMALY-6}; the limitation caused
+by the incomplete independent reproduction is stated in
+Remark~\textup{\ref{rem:sixteenth-verification}}.)
 \end{theorem}
 
 In sentence (ii) the subject is deliberately narrow: at the level of
@@ -386,56 +380,42 @@ right-handed neutrino is supplied by the imported $\SO(10)/\SU(5)$
 charge \eqref{eq:twist-charge}, not by the frame; the sentence ``the
 frame forces $\nu_R$'' is not asserted, here or anywhere.
 
-\begin{remark}[verification status]
+\begin{remark}[scope of the $\Z_4$ reduction]
 \label{rem:sixteenth-verification}
-Theorems~\ref{thm:twist-minimum} and~\ref{thm:twist-singlet} rest on
-different evidence, and the difference is part of their statements as
-used.  The twisted minimum rests on the primary enumeration plus a
-completed independent re-implementation.  The $\Z_4$ reduction behind
+Theorems~\ref{thm:twist-minimum} and~\ref{thm:twist-singlet} do not have
+the same evidential basis.  The twisted minimum rests on the primary
+enumeration plus a completed independent re-implementation.  The $\Z_4$
+reduction behind
 Theorem~\ref{thm:twist-singlet}
-(Result~\ref{res:twist-reduction}) is novel unpublished mathematics:
-its primary suite passes in full and is re-runnable, but the mandatory
-independent re-implementation did not complete --- four attempts
-failed on infrastructure grounds without producing artefacts, and a
-fifth, run under a restricted-information protocol --- like every
-independent re-implementation of this suite, a project-internal
-session working from a claims-only specification
-(\S\ref{sec:intro-verification}), so its verdict is that of an
-information-isolated verifier, not an outside party --- returned an
-honest \emph{blocked} verdict: the material legitimately available to
-it does not pin the six-generator menu of the construction, precisely
-because that menu is novel (where it could read the recorded
-candidate functional, its assessment agrees with the primary
-derivation's refutation of that candidate).
-Theorem~\ref{thm:twist-singlet} is therefore reported one evidential
-notch below the independently reproduced computations of this paper
---- the third of the three sites of
-\S\ref{sec:intro-verification} --- and the appropriate instrument for
-it is expert review: a self-contained problem statement (the
-structure and global form, the published input being reduced, the
-proposed generator manifold with its six flat bundles and claimed
-closed form, the fixed conventions, and the finite decision set on
-which any candidate reduction can be tested) accompanies this article
-as an ancillary file, and independent verification is invited.
-Refuting the proposed generator or the closed form refutes
-Result~\ref{res:twist-reduction} and with it
-Theorem~\ref{thm:twist-singlet}\,(i)--(iii) as stated; confirming
-them completes their verification; neither outcome affects any other
-result of this paper.  Finally, the boundaries: $16=15+1$ is imported
-arithmetic and proves nothing about the frame; the frame's own proven
-two-torsion layer (Witten's condition) is invisible at depth $2^4$,
-so this section may not be read as the frame predicting sixteen; the
-$D=11$ numerical collision with
+(Result~\ref{res:twist-reduction}) is a novel, re-runnable primary
+calculation, but an independent derivation of its six-bundle menu has
+not been completed.  The restricted-information audit establishes the
+precise obstacle: the claims-only specification does not determine the
+menu or the required family closed forms, so that audit neither
+confirms nor refutes the primary reduction.  Accordingly,
+Theorem~\ref{thm:twist-singlet} is reported at the
+COMPUTED-SUPPORTED grade stated in Result~\ref{res:twist-reduction}.
+The accompanying ancillary problem statement specifies the structure
+and global form, the published input being reduced, the proposed
+generator manifold and its six flat bundles, the claimed closed form,
+the conventions, and the finite decision set for an independent
+assessment.  A proof or disproof of the proposed generator or closed
+form affects Result~\ref{res:twist-reduction} and
+Theorem~\ref{thm:twist-singlet}\,(i)--(iii), but no other result of
+this paper.  Finally, the boundaries: $16=15+1$ is imported arithmetic
+and proves nothing about the frame; the frame's own proven two-torsion
+layer (Witten's condition) is invisible at depth $2^4$, so this section
+may not be read as the frame predicting sixteen; the $D=11$ numerical
+collision with
 Proposition~\ref{prop:gen-exotic} is meaningless
 (Remark~\ref{rem:gen-caps}(6)); and no generation counting --- in
 particular no ``three $\nu_R$'' --- is implied
 (Remark~\ref{rem:gen-caps}(1)).
 \end{remark}
 
-What survives these boundaries is modest and worth stating: the
-frame's minimal completion problem, posed on the one twisted structure
-published as detecting the sixteenth state, selects --- uniquely, at
-the evidential status stated --- the one completion that turns the
-generation theorem's exterior identity subtraction-free.  The
-subtraction the plain-Spin answer required is exactly the slot the
-twisted answer restores.
+What survives these boundaries is modest and worth stating: subject to the
+imported twisted structure and the qualification in
+Remark~\ref{rem:sixteenth-verification}, the frame's minimal completion
+problem selects the unique completion that turns the generation theorem's
+exterior identity subtraction-free.  The subtraction the plain-Spin answer
+required is exactly the slot the twisted answer restores.

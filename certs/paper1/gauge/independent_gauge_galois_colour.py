@@ -52,7 +52,7 @@ checks["R_closed_under_addition"] = all(madd(x, y) in R for x in R for y in R)
 checks["R_contains_identity"] = ID in R
 checks["R_commutative"] = all(matmul(x, y) == matmul(y, x) for x in Sigma for y in Sigma)
 # so R is a commutative ring with 8 elements in which every nonzero elt is
-# invertible (Sigma is a group) => field F_8, canonically F_2[Sigma].
+# invertible (Sigma is a group) => the intrinsic field F_2[Sigma] of order 8.
 
 # Frobenius of R as squaring
 def frob(r):

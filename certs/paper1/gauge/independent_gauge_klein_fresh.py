@@ -438,8 +438,9 @@ print(f"  non-symmetric hits: {len(nonsym_hits)}")
 for M in sorted(nonsym_hits):
     print(f"    {M}  all24={all24_status[M]}")
 RESULTS["nonsym_hits_exist"] = len(nonsym_hits) > 0
-check("v10 symmetric-only scope: no NON-symmetric GCM (entries >= -3) realises f "
-      "-- record outcome", True,
+check("full-range correction: exactly 24 non-symmetric Salem realisers occur "
+      "in the entry range (their path shape is checked below)",
+      len(nonsym_hits) == 24,
       f"{len(nonsym_hits)} non-symmetric hits found")
 
 # characterise the non-symmetric hits: expect 4-vertex PATHS with edge
@@ -656,3 +657,6 @@ nfail = sum(1 for v in RESULTS.values() if not v)
 print(f"TOTAL: {len(RESULTS)} checks, {nfail} failures. ALL_OK = {allok}")
 print(f"non-symmetric Salem hits: {len(nonsym_hits)}")
 print(f"total time {time.time()-T0:.1f}s")
+if not allok:
+    raise SystemExit(1)
+print("ALL_CHECKS_PASSED")

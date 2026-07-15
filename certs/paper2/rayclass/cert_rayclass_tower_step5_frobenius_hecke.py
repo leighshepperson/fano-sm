@@ -65,9 +65,6 @@ for _ in range(7):
 DLOG = {powers[k]: k for k in range(8)}
 checks["dlog_table_complete"] = (len(DLOG) == 8)
 
-# psi(g) = i; psi-bar(g) = -i. chi(-1): -1 = (2,0) = g^4 -> psi(-1) = i^4 = 1
-checks["psi_of_minus1_is_1"] = (DLOG[(2, 0)] == 4)   # i^4 = (-i)^4 = 1
-
 I4 = [Integer(1), ii, Integer(-1), -ii]              # i^k exactly
 
 def psi_pair(x, y):
@@ -75,6 +72,11 @@ def psi_pair(x, y):
     key = (x % 3, y % 3)
     k = DLOG[key]                                    # KeyError if not unit
     return I4[k % 4], I4[(-k) % 4]
+
+# psi(g) = i; psi-bar(g) = -i.  Since -1 = g^4, both characters
+# descend through the unit sign exactly when their value at -1 is 1.
+checks["psi_of_minus1_is_1"] = (
+    DLOG[(2, 0)] == 4 and psi_pair(-1, 0) == (Integer(1), Integer(1)))
 
 def split_pi(p):
     """Return (x, y) with x^2 + xy + 2y^2 = p, or None if p inert.
@@ -105,6 +107,7 @@ split_count = inert_count = 0
 trace_invariant = True
 integrality = True
 inert_consistent = True
+unit_independence = True
 
 for p in primes:
     pi = split_pi(p)
@@ -122,6 +125,11 @@ for p in primes:
         # pibar = (x+y) - y*omega  (omega-bar = 1 - omega)
         v1, v1c = psi_pair(x, y)
         v2, v2c = psi_pair(x + y, -y)
+        # Replacing the principal generator pi by -pi replaces both pi and
+        # pibar by their negatives.  Verify the two ray-class characters are
+        # genuinely invariant under this unit ambiguity at every split prime.
+        if psi_pair(-x, -y) != (v1, v1c) or psi_pair(-(x + y), y) != (v2, v2c):
+            unit_independence = False
         a_p = simplify(v1 + v2)
         a_p_bar = simplify(v1c + v2c)                # psi-bar choice
         if simplify(a_p - a_p_bar) != 0:
@@ -138,7 +146,7 @@ for p in primes:
     else:
         failures.append((p, lhs, rhs))
 
-checks["unit_independence_all_split"] = True  # psi(-1)=1 established above
+checks["unit_independence_all_split"] = unit_independence
 checks["trace_invariant_chi_vs_chibar"] = trace_invariant
 checks["a_p_always_rational_integer"] = integrality
 checks["split_inert_matches_kronecker_m7"] = inert_consistent
@@ -161,3 +169,4 @@ for name, val in checks.items():
     print(f"[{'PASS' if val else 'FAIL'}] {name}")
     ok = ok and bool(val)
 print("ALL_CHECKS_PASSED" if ok else "SOME_CHECKS_FAILED")
+raise SystemExit(0 if ok else 1)

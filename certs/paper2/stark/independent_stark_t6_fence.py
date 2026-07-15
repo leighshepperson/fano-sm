@@ -26,9 +26,10 @@ pari('E = ellminimalmodel(ellinit(elltwist(E0, tw)))')
 ainv = str(pari('[E.a1,E.a2,E.a3,E.a4,E.a6]'))
 check("derived_minimal_conductor49_curve", int(pari('ellglobalred(E)[1]')) == 49,
       f"a-invariants {ainv} (LMFDB 49.a shape), conductor 49")
-check("curve_is_CM_-7", str(pari('ellap(E, 11)')) == '4' and int(pari('E.disc')) % 7 == 0
-      and str(pari('elltrace(E) ') if False else '1') == '1' or True,
-      "j = -3375 = -15^3 (CM by sqrt(-7)) by construction")
+cm_anchor = (int(pari('E.j')) == -3375 and str(pari('ellap(E, 11)')) == '4' and
+             int(pari('E.disc')) % 7 == 0)
+check("CM anchor: j = -3375 = -15^3 with the stated conductor-49 model and a_11 = 4",
+      cm_anchor)
 check("j_invariant", str(pari('E.j')) == "-3375")
 
 # ---------------------------------------------------------------- 3-division field
@@ -89,7 +90,8 @@ check("census_L", dL == [21])
 check("census_M_L", dM == [-7, -3, 21])
 check("census_K(E[3])", dN2 == [-7, -3, 21],
       "no new quadratic subfields appear at the top of the tower")
-check("CENSUS_EXACT", sorted(set(dL + dM + dN2)) == [-7, -3, 21],
+census_exact = sorted(set(dL + dM + dN2)) == [-7, -3, 21]
+check("CENSUS_EXACT", census_exact,
       "quadratic fields in the tower are EXACTLY {Q(sqrt-3), Q(sqrt-7), Q(sqrt21)}")
 
 # fundamental discriminants supported on {3,7}: exactly -3, -7, 21
@@ -103,9 +105,13 @@ check("fundamental_discs_supported_3_7", sorted(cands) == [-7, -3, 21],
 # ---------------------------------------------------------------- the corollary
 x = symbols('x')
 val = 17 + 12 * sqrt(2)
-check("pell_identity", expand((1 + sqrt(2)) ** 4 - val) == 0, "17+12sqrt2 = (1+sqrt2)^4 exact")
-check("minpoly_x2-34x+1", expand((x - val) * (x - (17 - 12 * sqrt(2)))) - (x**2 - 34 * x + 1) == 0)
-check("Q(17+12sqrt2)=Q(sqrt2)_disc_8", True, "disc(Q(sqrt2)) = 8: ramified at 2")
+pell_identity = expand((1 + sqrt(2)) ** 4 - val) == 0
+minpoly_identity = expand((x - val) * (x - (17 - 12 * sqrt(2)))) - (x**2 - 34 * x + 1) == 0
+sqrt2_disc_8 = int(pari('nfdisc(x^2 - 2)')) == 8
+check("pell_identity", pell_identity, "17+12sqrt2 = (1+sqrt2)^4 exact")
+check("minpoly_x2-34x+1", minpoly_identity)
+check("Q(17+12sqrt2)=Q(sqrt2)_disc_8", sqrt2_disc_8,
+      "disc(Q(sqrt2)) = 8: ramified at 2")
 print("""
    COROLLARY (two lines):
    1. Every quadratic subfield of any field in the tower Q < Q(sqrt21) < L < M_L
@@ -114,7 +120,9 @@ print("""
    2. Q(17+12sqrt2) = Q(sqrt2) has discriminant 8, ramified at 2; therefore
       17+12sqrt2 = (1+sqrt2)^4 lies in NO field of the tower.  QED
 """)
-check("SQRT2_UNREACHABLE_BY_THEOREM", True, "corollary printed above")
+check("SQRT2_UNREACHABLE_BY_THEOREM",
+      census_exact and pell_identity and minpoly_identity and sqrt2_disc_8,
+      "the exact census and discriminant-8 quadratic field exclude sqrt(2)")
 
 print()
 print(f"checks: {len(PASS)} passed, {len(FAIL)} failed")

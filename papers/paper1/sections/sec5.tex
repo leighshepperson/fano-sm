@@ -18,14 +18,17 @@ arithmetic of the pair $(\F_8,\F_9)$.
 
 \subsection{The doublet}\label{sec:weak-doublet}
 
-At the level of the point stabiliser itself there is no doublet to
-speak of: $A_4$ has no faithful two-dimensional representation (its
-irreducible degrees are $1,1,1,3$), so a doublet can only live on the
-double cover.  There the situation is rigid in exactly the right way:
-the cover $\Gamma_p\cong\SL_2(\F_3)$ has three doublets, and demanding
-a trivial determinant --- the same normalisation imposed on every
-constituent in \S\ref{sec:dichotomy} --- selects one of them
-canonically.
+The quotient stabilisers do not already supply the faithful doublet
+needed below.  The even subgroup $A_p\cong A_4$ has irreducible degrees
+$1,1,1,3$; any reducible two-dimensional representation is a sum of
+linear characters and kills its derived $V_4$.  The full point
+stabiliser $G_p\cong S_4$ does have a two-dimensional irreducible, but
+it factors through $S_4/V_4\cong S_3$ and is likewise not faithful.
+Thus the required faithful doublet lives on the double cover.  There
+the situation is rigid: the cover $\Gamma_p\cong\SL_2(\F_3)$ has three
+doublets, and demanding a trivial determinant --- the same
+normalisation imposed on every constituent in \S\ref{sec:dichotomy} ---
+selects one of them canonically.
 
 \begin{theorem}[the doublet]\label{thm:weak-doublet}
 $\SL_2(\F_3)$ has exactly three two-dimensional irreducibles; they
@@ -34,13 +37,13 @@ characters are pairwise distinct and exactly one is trivial: the
 \emph{weak doublet} $H$.  $H$ is faithful, $H\subset\SU(2)$ after a
 choice of invariant inner product, and $-1\mapsto-I_H$; its
 Frobenius--Schur indicator is $FS(H)=-1$.  The binary octahedral cover
-$\tGamma_p$ has exactly two determinant-trivial doublets; they differ
+$\tGamma_p$ has exactly two determinant-trivial two-dimensional
+irreducibles; they differ
 by the sign character of $S_4$, trivial on $A_4$, so both restrict to
 the same $H$ on $2\cdot A_4$.  Hence the doublet becomes unambiguous
 precisely on the double cover of the \emph{even} subgroup --- this is
 why the weak sector is attached to $A_p$ rather than $G_p$ --- and the
-twist interchanging the two octahedral doublets is one more inert
-convention.
+remaining sign twist is trivial on $A_p$ and does not alter $H$.
 \end{theorem}
 
 \begin{proof}
@@ -75,7 +78,7 @@ $-I$, contributing $\chi_H(-I)=-2$ each --- gives
 $\frac1{24}(2+2-8-8-12)=-1$: $H$ is quaternionic.  For the binary
 octahedral cover: $\tGamma_p$ has exactly two linear characters ($1$
 and the sign character $\sgn$ inflated from $S_4$); a doublet with
-$\rho(-1)=I$ inflates a doublet of $S_4$, whose determinant is
+$\rho(-1)=I$ inflates the two-dimensional irreducible of $S_4$, whose determinant is
 $\sgn$, not trivial; a doublet with $\rho(-1)=-I$ restricts to
 $\Gamma_p$ with $-I\mapsto-\mathrm{id}$, and since every linear
 character of $\Gamma_p$ kills $-I$ (they factor through
@@ -146,7 +149,10 @@ embeds $N(T)/T$ into $\Aut(C_4)\cong C_2$, and $w$ realises the
 nontrivial element: $N(T)=T\sqcup wT$, and
 $N(T)/T\to\Gal(\F_9/\F_3)$ is a canonical isomorphism (the coset is
 determined by its action on $T$).  The centre of $\SL_2(\F_3)$
-centralises $T$ and commutes with $w$, so
+centralises $T$, hence lies in $T$, and it commutes with $w$, hence is
+Frobenius-fixed.  Conversely, within
+$T=\{\pm1,\pm u\}$ the Frobenius fixes exactly $\{\pm1\}$, and these
+scalar matrices are central.  Thus
 $Z(\SL_2(\F_3))=T^{\Gal}=\{\pm1\}=\{\pm I\}$.  On $T$
 the norm is $t\mapsto t\,t^3=t^4=1$, identically trivial, so
 $\widehat H^0=T^{\Gal}/1=T^{\Gal}$ literally, and
@@ -182,15 +188,15 @@ characteristic, so the equality is identification-independent).  Its
 identification with the $2$-part of the central kernel constructed in
 \S\ref{sec:dichotomy} passes through the doublet $H$.
 
-\begin{remark}[the pair $(\F_8,\F_9)$]\label{rem:weak-catalan-pair}
+\begin{remark}[the pair $(\F_8,\F_9)$]\label{rem:weak-field-pair}
 Theorem~\ref{thm:weak-centre-galois} is the weak counterpart of the
 colour identity: there,
 $\mu_3\cong H^1(\Gal(\F_8/\F_2);\Z[\zeta_3])$, with coefficients the
 module the geometry attaches to the Galois group; here,
 $\mu_2=\widehat H^0(\Gal(\F_9/\F_3);\F_9^{(1)})$.  The two central
-invariants of the construction are thus Galois cohomology of the pair
-$(\F_8,\F_9)$, with extension degrees $(3,2)=(\dim U,\dim H)$.  The
-parallel involves a selection, made here once and used verbatim
+invariants of the construction are thus expressed by Galois
+cohomology attached to the pair $(\F_8,\F_9)$.  The parallel involves
+a selection, made here once and used verbatim
 wherever the pair is quoted: the colour side is \emph{additive}
 cohomology (coefficients the lattice $\Z[\zeta_3]$) quoted in degree
 one, the weak side \emph{multiplicative} Tate cohomology
@@ -206,7 +212,5 @@ duality-exchanged inversion
 (Remark~\ref{rem:colour-identity-usage}).  The assembly of
 $(\mu_3,\mu_2)$ into the covering kernel $\mu_6=\mu_3\times\mu_2$ is
 stated once, at the theorem that consumes it (Theorem~A,
-\S\ref{sec:dichotomy}); the uniqueness of the pair $(8,9)$ among
-consecutive perfect powers is recorded beside that theorem
-(Remark~\ref{rem:arithmetic-usage}).
+\S\ref{sec:dichotomy}).
 \end{remark}

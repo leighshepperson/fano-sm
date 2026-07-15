@@ -11,10 +11,13 @@ Independently re-derives the regulator status board from L-functions:
        = L'(0,psi) * L'(0,psi^3) * 3 * L'_S(0,psi^2)  (constant EXACTLY 1
        because h(M_L) = 1);  Reg_S(M_L) = 2 * log3 * (log lambda)^2 log(eps).
 
-The Artin/Brauer factorizations are certified EULER-FACTOR-EXACTLY for all
-p < 500 (exact mu_4 arithmetic via chareval; no floats); the analytic layer
-(orders, derivative values) is numeric with stated margins; the assembly
-algebra is exact and reproduced by hand in NOTES.md.
+The global Artin/Brauer factorisations follow from the ray-class
+identification M_L=K_(3) and Artin formalism.  This script verifies their
+concrete Euler factors EULER-FACTOR-EXACTLY for all p < 500 (exact mu_4
+arithmetic via chareval; no floats); that bounded check corroborates the
+realisation but does not replace the formal global identity.  The analytic
+layer (orders, derivative values) is numeric with stated margins; the
+assembly algebra is exact and reproduced by hand in NOTES.md.
 the dictionary unit (the named bookkeeping blocker, log9-vs-log3 at the inert-then-totally-
 ramified 3) is discharged explicitly: N(p3,K) = 9 = N(P_3,M_L), both f = 2.
 """

@@ -147,12 +147,10 @@ Theorem~\ref{thm:deck-conductor} shows there are exactly $36$ of
 these, one source Cartan per distinct return.
 
 The adjective \emph{charged}, used occasionally from here on, is a
-sector label and nothing more: the programme of the companion paper
-splits into two sectors, and everything minted from the free-layer
-Coxeter--Salem tower belongs to the \emph{charged} sector (it feeds
-the charged-lepton comparison of Appendix~\ref{app:flavour}), as
-against the \emph{neutral} sector of the incidence route defined
-there.  \certref{II-LATTICE-1}
+historical sector label and nothing more.  It carries no physical
+content into any definition, theorem, or proof in this paper; the
+exploratory use of the label is documented separately in
+Paper~III~\cite{companionIII}.  \certref{II-LATTICE-1}
 \end{definition}
 
 \begin{lemma}[reflections preserve Cartan forms]\label{lem:reflections}
@@ -188,10 +186,11 @@ Definitions~\textup{\ref{def:cap-presentation}--\ref{def:coxeter-returns}}:
 symmetric $3\times3$ form with diagonal $2$ annihilating $(1,1,1)$.
 \item[(ii)] The three unit broad attachments each have determinant
 $-3$.
-\item[(iii)] The $72$ ordered Coxeter returns --- realising $36$
-distinct matrices, twelve per attachment, none shared, with
-multiplicity profile $1\times$/$2\times$/$3\times$ twelve each ---
-preserve their Cartan forms, and every one has characteristic
+\item[(iii)] The $72$ ordered Coxeter returns realise $36$ distinct
+matrices: each attachment contributes twelve, and no matrix is shared
+between attachments.  Globally, twelve distinct matrices occur once
+among the ordered returns, twelve occur twice, and twelve occur three
+times.  Every return preserves its Cartan form and has characteristic
 polynomial $f(t)=t^4-t^3-3t^2-t+1$ and $\SNF(M-I)=(1,1,1,3)$.
 \item[(iv)] The returns are integral on $F_{\mathrm{rep}}$;
 transported to the free layer $F$ through $qR$ --- that is,
@@ -208,11 +207,13 @@ on $L^\sharp$, with mod-$3$ reduction regular unipotent, of order $9$.
 return on $L^\sharp$ has infinite order, its characteristic polynomial
 being Salem.  $F$ itself is not stable: denominator $3$ genuinely
 occurs.)
-\item[(vi)] The \emph{mod-$3$ annihilator plane} of $L^\sharp$ ---
-the plane
-$\{\bar y\in\Hom(F,\F_3):\bar y(L^\sharp)=0\}
-\cong\Hom(F/L^\sharp,\F_3)\cong\F_3^{\,2}$
-of mod-$3$ functionals on $F$ vanishing on $L^\sharp$ --- pulls back
+\item[(vi)] The \emph{mod-$3$ annihilator plane} of $L^\sharp$ is
+\[
+\{\bar y\in\Hom(F,\F_3):\bar y(L^\sharp)=0\}
+\cong\Hom(F/L^\sharp,\F_3)\cong\F_3^{\,2}.
+\]
+It is the plane of mod-$3$ functionals on $F$ vanishing on $L^\sharp$;
+it pulls back
 along $q$ to $\langle2c_{15}^*+c_{17}^*,\;2c_{12}^*+c_{13}^*\rangle$
 (the transverse- and rooted-$V_4$ rows); together with the Singer row
 $\tau=c_{18}^*+2c_{19}^*$ it forms the conductor subspace $\Ccond$,
@@ -243,9 +244,10 @@ The remaining finite facts are direct computations, verified by the
 certificate suite and by its adversarial re-implementation (two
 genuinely different unimodular Smith transforms)
 \certref{II-LATTICE-3}: that \emph{all} $72$ ordered returns share the
-characteristic polynomial $f$; the $36$-matrix count with its
-multiplicity profile; the Smith form of $M-I$; the denominators in
-(iv); the index enumeration behind (v) (an independent
+characteristic polynomial $f$; the $36$-matrix incidence count (twelve
+per attachment, with no overlap) and global multiplicity profile; the
+Smith form of $M-I$; the precise denominator set in (iv), including the
+genuine occurrence of $3$; the index enumeration behind (v) (an independent
 Hermite-normal-form enumeration of sublattices of index $1,3,9$ finds
 $0,0,1$ stable ones) with the regular-unipotency and order-$9$
 statements; and the mod-$3$ linear algebra of (vi), including that the
@@ -280,10 +282,12 @@ unit circle.  Thus $f$ is a Salem polynomial, with trace field
 $\Q(\sqrt{21})$.
 \item[(ii)] $f$ is the Coxeter characteristic polynomial of
 $A_2^{++}$ for \emph{all} $24$ orderings of its simple reflections ---
-a genuine finite fact: the paw diagram contains a cycle, so the
-tree-conjugacy theorem for Coxeter elements (Humphreys
-\cite[\S3.16]{humphreys1990} in the finite case, Shi~\cite{shi1997} in
-general) does not apply.
+a direct finite fact, not a conjugacy shortcut.  The finite-system
+conjugacy result of Humphreys \cite[\S3.16]{humphreys1990} is
+inapplicable to this indefinite system, while Shi's general
+acyclic-orientation description \cite[Thm.~1.5]{shi1997} does not
+force common characteristic polynomial.  Since the paw diagram has a
+cycle, the $24$ products are enumerated explicitly.
 \item[(iii)] Among the $3834$ connected \emph{symmetric} rank-$4$
 generalised Cartan matrices with off-diagonal entries in
 $\{0,-1,-2,-3\}$, exactly the twelve labellings of the $A_2^{++}$
@@ -322,10 +326,8 @@ among the $995814$ connected matrices --- the path-diagram matrices,
 none supported on the paw.  (The primary module sweeps the symmetric
 class and the two relevant supports exhaustively --- $78732=12\cdot9^4$
 matrices on the paw support, $8748=12\cdot9^3$ on the path support;
-the full-range count $995814\to36$ is the adversarial
-re-implementation's sweep.  The
-path-diagram caveat replaces an earlier incorrect one and was verified
-by three independent exhaustive enumerations.)
+an independent full-range sweep gives $995814\to36$, with all
+non-symmetric realisers of the stated path form.)
 \end{proof}
 
 The fields attached to $f$ will be used throughout the paper; we fix
@@ -391,7 +393,8 @@ The order $\Z[\lambda]$ has discriminant $\disc f=-3^3\cdot7^2$, so it
 can fail to be maximal only at $3$ and $7$.  At $3$:
 $f\equiv(t-1)^4\pmod 3$, and
 $\bigl(f-(t-1)^4\bigr)/3=t^3-3t^2+t\equiv t(t^2+1)\pmod 3$ does not
-vanish at $t=1$; by Dedekind's criterion \cite{cohen1993},
+vanish at $t=1$; by Dedekind's $p$-maximality criterion
+\cite[Thm.~6.1.4]{cohen1993},
 $\Z[\lambda]$ is maximal at $3$ and $3\ringO L=P^4$ is totally
 ramified, tamely since $3\nmid4$.  At $7$:
 $f\equiv(t^2+3t+1)^2\pmod 7$ with $t^2+3t+1$ irreducible mod $7$ (its
@@ -432,7 +435,12 @@ $M^{-1}\in M_4(\Z)$.
 and $X^2=M^2+2I+M^{-2}$ gives $X^2-X-5I=0$.  If $X$ were scalar,
 $x^2-x-5$ would have a rational root; it does not, so the minimal
 polynomial is $x^2-x-5$ exactly.
-(c)~is immediate from (b).
+(c)~The relation in (b) gives a $\Z$-algebra map
+$O=\Z[(1+\sqrt{21})/2]\to\End_{\Z}(\Z^4)$ sending
+$(1+\sqrt{21})/2$ to $X$.  Since its minimal polynomial is the
+irreducible quadratic $x^2-x-5$, $\Q^4$ is two-dimensional over its
+fraction field $F_0$; and $\Z^4\subset\Q^4$ is torsion-free.  Thus
+$\Z^4$ is a torsion-free $O$-module of rank $2$.
 (d)~The Minkowski bound of $F_0$ is $\sqrt{21}/2<3$, so the class
 group is generated by primes above $2$; and $2$ is inert, because
 $x^2-x-5\equiv x^2+x+1\pmod 2$ is irreducible.  Hence $h(F_0)=1$.
@@ -458,8 +466,9 @@ Galois;
 \item[(c)] $L=F_0(\sqrt{z+1})$ with $\sqrt{z+1}=\lambda-\lambda^{-1}$,
 and $\Nm_{F_0/\Q}(z+1)=-3$, $\Tr_{F_0/\Q}(z+1)=3$;
 \item[(d)] $K=F_0(\sqrt{-3})$, of degree $4$, with $\disc K=441=21^2$;
-\item[(e)] $L\not\cong K$; equivalently, $-3(z+1)$ is not a square in
-$F_0$;
+\item[(e)] $L\not\cong_{\Q}K$.  In their common field $F_0$, the
+quadratic extensions $L=F_0(\sqrt{z+1})$ and
+$K=F_0(\sqrt{-3})$ are distinct: $-3(z+1)$ is not a square in $F_0$;
 \item[(f)] $\disc(L)=-1323=-3\cdot\disc(K)$;
 \item[(g)] the compositum $LK$ has degree $8$ and equals the Galois
 closure $M_L$ of $L$; and $K$ is the unique $V_4$-Galois quartic
@@ -497,11 +506,16 @@ since $K$ contains $F_0$, $\Q(\sqrt{-3})$, $\Q(\sqrt{-7})$.
 identification from data visible in $f$ alone.)
 (d)~$K/\Q$ is biquadratic with quadratic subfields of discriminants
 $-3$, $-7$, $21$, so $\disc K=(-3)(-7)(21)=441$.
-(e)~$K$ is totally imaginary; $L$ has a real embedding.  (The suite
-records the same verdict twice more:
-$\Nm_{F_0/\Q}(-3(z+1))=-27<0$ cannot be the norm of a square, and the
-real-embedding signs of $-3(z+1)$ are $(-,+)$, not totally positive
-\certref{II-LATTICE-7}.)
+(e)~The signatures show $L\not\cong_{\Q}K$: $K$ is totally imaginary,
+whereas $L$ has a real embedding.  Separately, for nonsquares $a,b\in
+F_0^\times$, the quadratic extensions $F_0(\sqrt a)$ and
+$F_0(\sqrt b)$ agree precisely when $a/b$ is a square in $F_0$.
+For $a=z+1$ and $b=-3$, this condition is equivalent (after
+multiplication by the square $9$) to $-3(z+1)$ being a square.  But
+$\Nm_{F_0/\Q}(-3(z+1))=-27<0$, whereas the norm of a square is a
+rational square.  Thus the two displayed quadratic extensions of
+$F_0$ are distinct.  The norm and real-place signs are also checked in
+\certref{II-LATTICE-7}.
 (f)~is Lemma~\ref{lem:dedekind} together with (d).
 \end{proof}
 
@@ -658,7 +672,9 @@ $u$ in the radical of $\theta$.  A non-constant polynomial of degree
 $\le2$ over the field $F_0$ takes the value $2\gamma$ at most twice,
 and $t=0$ (giving $Mv$) and the value of $t$ with $Mv+tu=M^{-1}v$
 (which lies on the line, since $\theta(v,M^{-1}v-Mv)=0$) are distinct
-solutions because $M^2\neq I$.  So the solutions are exactly
+solutions.  Indeed, if $Mv=M^{-1}v$, then $M^2v=v$; the relation
+$M^2-XM+I=0$ gives $zMv=XMv=2v$, contradicting that
+$\{v,Mv\}$ is an $F_0$-basis.  So the solutions are exactly
 $\{Mv,M^{-1}v\}$.
 
 (iv)~is a finite computation over the $36$ incidences, verified by the
@@ -764,9 +780,17 @@ $\Tr_{F_0/\Q}\circ\Tr_{L/F_0}=\Tr_{L/\Q}$,
 \]
 which is \eqref{eq:ideal-lattice}.
 
-\emph{The explicit clauses.}  Composing $T_0$ with the unimodular
-change from the tower basis $(1,z,\lambda,z\lambda)$ to the power
-basis realises the isomorphism as the matrix
+\emph{The explicit clauses.}  Express $\ringO L$ in the power basis
+and take the inverse coordinate map
+$T_0^{-1}\colon\ringO L\to\Z^4$.  Its values on the power basis are
+\[
+  \begin{gathered}
+    1\longmapsto v,\qquad \lambda\longmapsto Mv,\\
+    \lambda^2=z\lambda-1\longmapsto XMv-v=M^2v,\\
+    \lambda^3=(z+4)\lambda-z\longmapsto (X+4I)Mv-Xv=M^3v.
+  \end{gathered}
+\]
+Thus its matrix is
 $T=[\,v\mid Mv\mid M^2v\mid M^3v\,]$, with $T\Lambda=MT$ (the
 intertwining rewritten in the power basis), $\det T=\pm1$, and
 $T^{\mathsf T}CT=G$; $\det G=\det C=-3$.  The entries of $G$ are

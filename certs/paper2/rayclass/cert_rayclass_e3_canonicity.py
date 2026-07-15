@@ -4,9 +4,10 @@ claim 2.3 (investigation 2, round 2): canonicity of the E^3 splitting of Jac(X(7
 
 Pre-registered question (status_board.md): does the isogeny decomposition
 Jac(X(7)) ~ E^3 admit a CANONICAL choice of the three factors (from
-cusps / level structure / Atkin-Lehner), or is it a torsor (like the
-marked point)?  Pre-registered interpretation rule: torsor => deflation
-(joins the inert-convention list); canonical => genuine
+cusps / level structure / Atkin-Lehner), or do its V4-defined choices
+form a noncanonical G-set with no G-fixed point?  Pre-registered
+interpretation rule: no canonical choice => deflation (joins the
+inert-convention list); canonical => genuine
 generation-candidate structure.
 
 Inputs read from the literature (FLS = Fite--Lorenzo Garcia--Sutherland,
@@ -42,8 +43,9 @@ This script verifies from scratch everything decidable by computation.
     A3. S_3-subgroups: exactly 28, ONE G-class; N_G(S3) = S3,
         C_G(S3) = 1; the inner action permutes the three involutions
         of S3 as the full S_3.
-    A4. G simple => no nontrivial hom G -> S_3 => no G-stable
-        3-labelling of anything (factors, cusps, ...).
+    A4. G simple and |G|>6 force a trivial action on every
+        three-label set; an equivariant map from a transitive G-set
+        is then constant, so no surjective 3-labelling exists.
     A5. PGL(2,7)-conjugation (= the Galois/outer action for the FLS
         model, their Def. 3.4) FUSES the two V4-classes and preserves
         the single S3-class.
@@ -270,8 +272,9 @@ check("A3d: N_G(S3) = S3 (self-normalizing), C_G(S3) = 1", ok_selfnorm and ok_tr
 check("A3e: S3 permutes its own 3 involutions as the FULL S3 (faithful labels)",
       ok_faithful)
 
-check("A4: G simple => no nontrivial hom G -> S3 => no G-stable 3-labelling",
-      not normal_found)
+trivial_three_label_action = not normal_found and len(psl) > 6
+check("A4: any 3-label action is trivial; no transitive G-set admits a "
+      "G-equivariant surjective 3-labelling", trivial_three_label_action)
 
 g_out = next(g for g in pgl if g not in psl_set)
 fusedV = {frozenset(pmul(g_out, pmul(v, pinv(g_out))) for v in V) for V in v4orbits[0]}
@@ -678,7 +681,7 @@ n_pass = sum(1 for _, ok in CHECKS if ok)
 print(f"TOTAL: {n_pass}/{len(CHECKS)} checks pass")
 print("=" * 72)
 print("""
-VERDICT (H2.3, per the pre-registered rule): TORSOR — deflation.
+VERDICT (H2.3, per the pre-registered rule): NO CANONICAL CHOICE — deflation.
 
 Exact structural statement:
 
@@ -688,8 +691,9 @@ Exact structural statement:
    V4-character eigenspaces of H^1 are the factors (each = H^1 of
    the deg-2 quotient X/v_i by one of the three COMMUTING
    involutions).  There are 14 such V4, in TWO G-classes of 7, and
-   G acts transitively on each class: the splitting is a torsor,
-   exactly like the marked point.  Non-commuting involution triples
+   G acts transitively on each class, so the splitting choices form a
+   14-element G-set with two orbits, not a torsor.  Non-commuting
+   involution triples
    do NOT split: for the rational S3 of the FLS model the three
    fixed lines are coplanar (U|_S3 = sign + std), so the three
    rational elliptic quotients span only an abelian surface.
@@ -706,9 +710,10 @@ Exact structural statement:
    choice of Omega^1 (Lemma 3.18, (3.10)-(3.11)) — a convention.
 3. No canonical choice exists, and none can: U = H^1 is
    G-irreducible over M (<chi,chi> = 1), so no line — a fortiori no
-   splitting — is G-stable; G is simple, so it has no nontrivial
-   map to S3 and no transitive G-set involved (24 cusps, 14 V4's)
-   admits a G-equivariant 3-labelling.  Aut(X(7)) = G exactly
+   splitting — is G-stable; G is simple and has order greater than
+   6, so its action on a three-label set is trivial; an equivariant
+   map from a transitive G-set (24 cusps or 14 V4's) is then
+   constant and cannot be a surjective 3-labelling.  Aut(X(7)) = G exactly
    (Hurwitz bound attained), so there is no extra Atkin-Lehner-type
    symmetry outside G to canonicalize with.
 4. Generation labels are maximally G-incompatible: the stabilizer of
@@ -718,8 +723,8 @@ Exact structural statement:
    any factor.
 => "generations from the three E-factors" joins the inert-convention
    list: the isogeny Jac ~ E^3 exists over Q, but the three factors
-   are unordered, isomorphic, chosen from a G-torsor of splittings
-   that is not even Galois-stable, and every surviving symmetry
+   are unordered, isomorphic, chosen from a 14-element G-set of
+   splittings that is not even Galois-stable, and every surviving symmetry
    mixes the labels completely.
 """)
 sys.exit(0 if n_pass == len(CHECKS) else 1)

@@ -83,6 +83,8 @@ nu4 = eps(q) sum_s w_s^2 mod 4.  COARSE twin: eps(q) dim y^2 mod 4.
 Truth values decided by the frozen conditions above; matching = outcome.
 ==============================================================================
 """
+import sys
+
 from fractions import Fraction
 from itertools import product as iproduct
 
@@ -100,7 +102,10 @@ def record(name, detail=""):
 
 def finish():
     print("checks: %d passed, %d failed" % (CHECKS["pass"], CHECKS["fail"]))
-    print("ALL_CHECKS_PASSED" if CHECKS["fail"] == 0 else "CHECKS_FAILED")
+    if CHECKS["fail"]:
+        print("CHECKS_FAILED")
+        raise SystemExit(1)
+    print("ALL_CHECKS_PASSED")
 
 # ------------------------------------------------------------- basic irrep
 def dim3(a, b):

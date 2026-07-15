@@ -79,9 +79,9 @@ def main():
         frontier = new
     h.check("peter_weyl_instance_closure_covers_box_0..1^4",
             all(a in reached for a in box01))
-    h.check("L0'_trivial_no_congruence_layer_exists_ambently_(recorded)",
-            True)  # structural: Irr(SU(5)) has no residue constraint; the
-    #                 C-c analogue is vacuous by construction (NOTES 2.1).
+    print("  [INFO] Lemma gen-global-lift supplies the structural fact that "
+          "no ambient descent-congruence layer exists; this finite C-Z' "
+          "enumeration uses that scope but does not prove it.")
 
     # ---- anchor fact -------------------------------------------------------
     h.check("anchor_anomaly_A(W')=+1_nonzero_frame_demands_completion",

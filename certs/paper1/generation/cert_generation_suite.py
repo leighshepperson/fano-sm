@@ -17,8 +17,8 @@ dimension is 10, attained by EXACTLY ONE X in the fixed anchor:
 whose hypercharges are pinned by the LINEAR conditions alone (rank drop
 to 0) with the cubic automatic. W u X is precisely one Standard-Model
 generation: 15 left Weyl states, 6Y = (2,-3,1,-4,6) = (d^c, L, Q, u^c,
-e^c), no nu_R (definitional: nu_R = (1,1)_0 is vector-like-invisible to
-every layer; the chirality predicate cannot see it). Moreover
+e^c), no nu_R (definitional: nu_R = (1,1)_0 is anomaly-invisible to
+every anomaly layer but self-conjugate, so the chirality predicate excludes it). Moreover
 W u X = Lambda^odd(W) minus det W, literally as label multisets.
 
 PROOF MATERIAL (hand components; full versions in

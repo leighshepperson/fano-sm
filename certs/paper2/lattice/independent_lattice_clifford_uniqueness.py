@@ -2,8 +2,9 @@
 """the Clifford unit twin - claim 4: uniqueness / forcing of f by minpoly(trd^2) = Phi_3.
 
 CLAIM: solving minpoly(trd(gamma)^2) = Phi_3 over monic reciprocal quartics
-t^4 - a t^3 + b t^2 - a t + 1 forces (a,b) = (1,-5) or (-1,-5), i.e. f(t)
-and f(-t); both are Salem; positivity N = a > 0 selects f.
+t^4 - a t^3 + b t^2 - a t + 1 forces the pair f(t), f(-t).  The former is
+Salem and the latter is its negative non-Salem companion.  The norm relation
+is sign-blind; Salem membership supplies the tie-break.
 
 METHOD (independent of the primary):
   For a rotation R in SO(q) of a rank-4 form with discriminant field
@@ -93,10 +94,10 @@ check(CHECKS, "literal_quartic_b_minus5_is_not_f",
 n_real = sp.Poly(lit_quartic, t).count_roots(-sp.oo, sp.oo)
 check(CHECKS, "literal_quartic_b_minus5_totally_real_not_salem", n_real == 4)
 
-print("--- step C: both forced quartics are Salem ---")
+print("--- step C: the forced pair has one Salem and one negative non-Salem member ---")
 
 
-def salem_quartic_checks(poly_expr, tag):
+def reciprocal_pair_checks(poly_expr, tag, is_salem):
     P = sp.Poly(poly_expr, t, domain=sp.QQ)
     fl = sp.factor_list(poly_expr)[1]
     irred = len(fl) == 1 and fl[0][1] == 1 and sp.Poly(fl[0][0], t).degree() == 4
@@ -107,9 +108,13 @@ def salem_quartic_checks(poly_expr, tag):
     # exactly 2 real roots, one > 1, one in (0,1) or (-1,0); other two on |t|=1
     n_real = P.count_roots(-sp.oo, sp.oo)
     check(CHECKS, f"exactly_two_real_roots[{tag}]", n_real == 2)
-    n_big = P.count_roots(1, sp.oo) + P.count_roots(-sp.oo, -1)
-    check(CHECKS, f"exactly_one_real_root_outside_unit_interval[{tag}]",
-          n_big == 1)
+    if is_salem:
+        check(CHECKS, f"positive_salem_root[{tag}]",
+              P.count_roots(1, sp.oo) == 1)
+    else:
+        real_roots = P.real_roots()
+        check(CHECKS, f"negative_real_pair_not_salem[{tag}]",
+              len(real_roots) == 2 and all(r < 0 for r in real_roots))
     # the complex pair lies ON the unit circle: for the reciprocal quartic
     # t^4-a t^3+b t^2-a t+1 = t^2 (s^2 - a s + (b-2)), complex-pair factor
     # t^2 - s2 t + 1 with s2 real, |s2| < 2 => roots on the unit circle.
@@ -127,13 +132,13 @@ def salem_quartic_checks(poly_expr, tag):
     check(CHECKS, f"real_pair_from_s_branch[{tag}]", big_branch)
 
 
-salem_quartic_checks(f_expr, "f")
-salem_quartic_checks(f_neg, "f(-t)")
+reciprocal_pair_checks(f_expr, "f", True)
+reciprocal_pair_checks(f_neg, "f(-t)", False)
 
-print("--- step D: positivity N = a > 0 selects f ---")
-# a = N_{K/Q}(trd gamma) with K = Q(sqrt(-3)) imaginary quadratic:
-# the norm form N(p + q*sqrt(-3)) = p^2 + 3 q^2 is positive definite,
-# so a > 0 is forced whenever the norm-1 lift exists; a = -1 is impossible.
+print("--- step D: the norm is positive but does not select a sign ---")
+# With K = Q(sqrt(-3)), the norm form N(p + q*sqrt(-3)) = p^2 + 3q^2 is
+# positive definite.  The half-spin equation gives N(trd)^2 = a^2, hence
+# N(trd) = |a|; it cannot distinguish the forced signs a = +/-1.
 Nform = p**2 + 3 * q**2
 check(CHECKS, "norm_form_positive_definite",
       sp.ask(sp.Q.positive(Nform), sp.Q.real(p) & sp.Q.real(q) & ~sp.Q.zero(p))
@@ -141,13 +146,13 @@ check(CHECKS, "norm_form_positive_definite",
       and all(Nform.subs([(p, pp), (q, qq)]) > 0
               for pp in range(-3, 4) for qq in range(-3, 4)
               if (pp, qq) != (0, 0)))
-check(CHECKS, "positivity_selects_a_plus1_i_e_f",
-      [(av, bv) for (av, bv) in sorted(sol_set) if av > 0] == [(1, -3)])
-# concrete confirmation from independent_lattice_clifford_claims_1_2_3.py: M (charpoly f) has
-# spinor norm +1 and N(trd gamma) = 1 = a; -M (charpoly f(-t)) has spinor
-# norm class -3, hence NO norm-1 lift and no trd in K at norm 1.
-print("      (concrete side: see independent_lattice_clifford_claims_1_2_3.py: N(gamma_0)=1 for M,")
-print("       square class -3 for -M -- the a=-1 branch is obstructed.)")
+check(CHECKS, "forced_signs_have_equal_absolute_norm",
+      sorted(abs(av) for av, _ in sol_set) == [1, 1])
+# The selected realised return M has N(trd gamma) = 1.  The separate lifting
+# obstruction for -M is a fact about that realised return, not a deduction of
+# the sign from positivity of the norm.
+print("      (concrete side: M has N(gamma_0)=1; the -M lifting obstruction is")
+print("       separate realised-pair data, not a norm-based sign selection.)")
 
 print()
 ok = all(CHECKS.values())

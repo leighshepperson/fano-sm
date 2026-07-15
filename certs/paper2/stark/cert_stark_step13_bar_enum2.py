@@ -87,6 +87,7 @@ check(f"exponent classes: {len(A)} x {len(B)} = {len(A)*len(B)} = 9*5^8 "
 
 LO, HI = 0.0, math.log(1000.0)
 MARGIN = 1e-9
+EXPECTED_COUNTS = {"1_1000": 906286, "10_100": 315706, "25_45": 80358}
 hits = []       # (logvalue_float, class tuple)
 for av, parity, akey in A:
     if parity == 1:
@@ -159,15 +160,17 @@ check("no value within 1e-9 (log) of a window endpoint EXCEPT the trivial word "
       "1 = empty product (exactly on the closed [1,1000] endpoint, included -- "
       f"same as enum 1); risk list = {boundary_risk[:5]}",
       boundary_risk == [0.0])
-check("second-enumeration counts COMMITTED (the period-side null constants): "
-      f"{counts['1_1000']} / {counts['10_100']} / {counts['25_45']}", True)
+check("second-enumeration frozen count contract (the period-side null constants): "
+      f"{counts['1_1000']} / {counts['10_100']} / {counts['25_45']}",
+      counts == EXPECTED_COUNTS)
 
 # nearest word to 17+12sqrt2 among the window-[25,45] values (record only)
 T1_log = float(mp.log(17 + 12*mp.sqrt(2)))
 best = min((abs(h[0] - T1_log), h) for h in hits)
 print(f"   nearest period-side word to 17+12sqrt2: rel log-distance "
       f"{best[0]:.6e} (class {best[1][1]})")
-check("nearest-word distance recorded (no match claim; D5 governs)", True)
+print("   [INFO] nearest-word distance is a recorded period-side diagnostic; "
+      "the D5 route, not this enumeration, governs the no-match exclusion.")
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "enum2_constants.json"), "w") as fh:
     json.dump({"generators": {n: mp.nstr(g, 45) for n, g in zip(NAMES, GENS)},

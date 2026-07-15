@@ -8,11 +8,13 @@ each $n\ge3$, $\PP^{n-1}(\F_2)$ has an ambient group
 $G_n=\GL(n,\F_2)$, a Singer cycle of order $2^n-1$ with canonical
 Galois action of $\Gal(\F_{2^n}/\F_2)\cong C_n$, a point--hyperplane
 incidence graph with its cycle lattice, and a point stabiliser, so
-every mechanism of \S\S\ref{sec:colour}--\ref{sec:weak} can be
-evaluated at every member.  This section performs that evaluation ---
-the control experiment the construction owes its reader.  The outcome
-is a uniqueness statement with four independent supports: the colour
-mint can only produce groups of \emph{prime} order
+every mechanism of \S\S\ref{sec:colour}--\ref{sec:weak} has a
+defined family analogue.  This section treats the structural
+mechanisms in closed form and evaluates the colour output at the
+stated control members.  The outcome
+is a uniqueness statement with four independent supports: the
+cyclotomic mechanism underlying the Fano colour calculation can yield
+only groups of \emph{prime} order
 (Theorem~\ref{thm:colour-prime-rigidity}); the Fano plane is the
 unique member whose Singer normaliser is not a fixed sector --- the
 unique member at which the isolated Galois domain of the anomaly map
@@ -21,13 +23,13 @@ canonical order-two quotient that seeded the weak sector
 (Theorem~\ref{thm:family-selector},
 Corollary~\ref{cor:family-weakhook}); a coprime weak partner exists
 exactly at $n=3$ (Theorem~\ref{thm:family-schur}); and among the
-prime centres the family can mint, only $p=3$ is visible in the
+prime centres arising in the family, only $p=3$ is visible in the
 four-dimensional anomaly degree
-(Theorem~\ref{thm:family-degree2p}).  Four predictions fixed in
-advance of computation held at the untouched member $\PP^6(\F_2)$
-(Remark~\ref{rem:family-pg62}).
+(Theorem~\ref{thm:family-degree2p}).  Four out-of-sample checks at the
+untouched member $\PP^6(\F_2)$ have the
+stated values (Remark~\ref{rem:family-pg62}).
 
-\subsection{The family and its machinery}\label{sec:family-machinery}
+\subsection{The family framework}\label{sec:family-machinery}
 
 Throughout this section $M$ denotes the cycle lattice of the relevant
 incidence graph; at $n=3$ it is the Steinberg lattice $\St$.  Symbol
@@ -65,14 +67,14 @@ sublattice.
 \S\ref{sec:category}: a nontrivial subgroup $A\le G_n$ is an
 \emph{object} iff $M^A\neq0$.
 \end{enumerate}
-The machinery is implemented by a library built from scratch,
+The constructions are implemented by a library built from scratch,
 instantiated at $\GL(5,2)$ and $\PP^{3}(\F_2)$ \certref{I-FAMILY-2};
 cyclic cohomology is computed by the norm/difference convention of
 \S\ref{sec:colour-rigidity}.
 \end{definition}
 
-Two mechanisms are evaluated at every member.  The \emph{colour mint}
-of $\PP^{n-1}(\F_2)$ is $H^1(\Gal;M^{\Sigma})$, with $\Gal=C_n$ acting
+Two constructions are evaluated at every member.  The \emph{colour
+cohomology} of $\PP^{n-1}(\F_2)$ is $H^1(\Gal;M^{\Sigma})$, with $\Gal=C_n$ acting
 through the Frobenius: at $n=3$ this is the Galois colour identity of
 \S\ref{sec:colour}.  The \emph{partner question} asks whether the
 ambient group's nontrivial central extension (when one exists)
@@ -84,10 +86,13 @@ coprime to the colour prime: at $n=3$ the answer was
 \label{sec:family-rigidity}
 
 The first uniqueness input is Theorem~\ref{thm:colour-prime-rigidity}:
-whatever the family mints is $\Z/p$ or $0$ --- it cannot produce the
-centre $\Z/4$ of an $\SU(4)$ reading or the centre $\Z/6$ of an
-$\SU(6)$ reading; the only candidate centres are the primes attached
-to the members' Galois groups.
+with its cyclotomic coefficient module $\Z[\zeta_n]$, the mechanism
+has cohomology $\Z/p$ or $0$ --- it cannot produce the centre $\Z/4$
+of an $\SU(4)$ reading or the centre $\Z/6$ of an $\SU(6)$ reading.
+This is a statement about that cyclotomic mechanism, not a
+family-wide identification of every
+$H^1(\Gal;M^\Sigma)$ with it; the member-specific outputs below are
+their own exact computations.
 
 The second input concerns the arithmetic of the Singer orders $2^n-1$
 themselves.  Isolation of the Singer object is a primitive-divisor
@@ -133,7 +138,7 @@ the number $2^n-1$ is itself prime, so the data cannot separate ``$n$
 prime'' from ``$2^n-1$ prime'' as the operative hypothesis (the first
 discriminating case, $n=11$ with $2047=23\cdot89$, lies outside the
 range of exact integral computation performed here); accordingly no
-law relating the colour mint to the primality of $n$ is claimed
+law relating the colour cohomology to the primality of $n$ is claimed
 anywhere in this paper.
 \end{remark}
 
@@ -252,9 +257,9 @@ $[P,U]=U$ for the unipotent radical $U$; hence $[P,P]=P$), with the
 contrasting Fano computation ($S_4$, derived subgroup $A_4$,
 abelianisation $\Z/2$) recomputed from scratch \certref{I-FAMILY-3}.
 
-\subsection{The family scan: what each member mints}\label{sec:family-scan}
+\subsection{The family scan: cohomological outputs}\label{sec:family-scan}
 
-We now run the colour mechanism itself at the members within exact
+We now compute the colour cohomology at the members within exact
 integral range.  The statements of this subsection are exact finite
 computations, each with an independent re-implementation; the
 mathematical content of each is the computed value.
@@ -275,26 +280,28 @@ $C_{15}$ by an explicit conjugator.  (b)~The incidence graph ($15+15$
 vertices, $105$ edges) has cycle lattice of rank $76$; $\Sigma=C_{15}$
 acts freely on edges with $7$ orbits; $M^{\Sigma}$ is the sum-zero
 lattice of rank $6$; and $H^1(C_4;M^{\Sigma})=0$ by exact integer
-Smith normal form.  $\PP^3(\F_2)$ mints nothing.  (Direct computation;
+Smith normal form.  Thus $\PP^3(\F_2)$ has trivial colour cohomology.
+(Direct computation;
 verified by \certref{I-FAMILY-6}.)
 \end{proposition}
 
-\begin{remark}\label{rem:family-pg32-history}
-The expectation fixed in advance of this computation was a torsion
-group $\Z/2$ (through $\Z[i]/(1-i)$); the computed outcome --- $0$,
-together with isolation failure --- superseded it, and is reported
-exactly, not retrofitted (the third designed refutation-record of
-\S\ref{sec:intro-verification}).  Note that a failure to mint $\Z/4$
+\begin{remark}[scope of the composite-member refutation record]
+\label{rem:family-pg32-history}
+The primary certificate retains a named refutation record: the proposed
+torsion group $\Z/2$ (through $\Z[i]/(1-i)$) does not occur.  The exact
+outcome is $0$, and Singer isolation fails as Proposition~\ref{prop:family-pg32}
+states (the third designed refutation record of
+\S\ref{sec:intro-verification}).  Note that the absence of $\Z/4$
 --- the composite centre an $\SU(4)$ reading would require --- is
 exactly what Theorem~\ref{thm:colour-prime-rigidity} demands: the
-mechanism cannot mint composite groups.
+construction cannot yield composite groups.
 \end{remark}
 
 The next member, $\PP^4(\F_2)$, has prime data on both sides:
 $2^5-1=31$ is prime, and the Galois group is $C_5$.  Here the
-mechanism does mint.
+cohomology group is nonzero.
 
-\begin{proposition}[$\PP^4(\F_2)$: the Singer sector mints $\Z/5$]
+\begin{proposition}[$\PP^4(\F_2)$: the Singer sector yields $\Z/5$]
 \label{prop:family-pg42}
 In $G_5=\GL(5,\F_2)$ (order $9999360$), with
 $\F_{32}=\F_2[x]/(x^5+x^2+1)$ and $S$ the multiplication-by-$x$ Singer
@@ -335,7 +342,7 @@ explicit conjugator carries $C_5$ into the fixed sector $C_{15}$
 therefore connects to the bulk through the chain
 $C_{31}\to N(C_{31})\leftarrow C_5\to C_{15}$: $\PP^4(\F_2)$ has
 \emph{no} isolated Singer component, and the first of the three
-arrows in the construction of $\Phi$
+arrows in the construction of $\Phi_{\vartheta}$
 (Theorem~\textup{\ref{thm:anomaly-map}}) has no analogue at $n=5$.
 (The inventory of intermediate overgroups is closed using parabolic
 order counts together with the classification of linear groups
@@ -356,10 +363,10 @@ verified by \certref{I-FAMILY-5}.)
 
 \begin{remark}[scope of the $\PP^4(\F_2)$ statements]
 \label{rem:family-phi5-scope}
-The isolation hypothesis under which the three-arrow construction of
-$\Phi$ would port to $n=5$ --- fixed in advance as the expected
-outcome --- is \emph{refuted} by part (i); part (ii) is what
-survives.  Three qualifications bound part (ii): the map $\Phi_5$ is
+Part~(i) refutes the isolation prerequisite needed to port the
+three-arrow construction of $\Phi_{\vartheta}$ to $n=5$; part~(ii)
+records the remaining group-level calculation.  Three qualifications
+bound part~(ii): the map $\Phi_5$ is
 not category-canonical at $n=5$ (there is no isolated component);
 $M^{\Sigma}$ is not $\Z[\zeta_5]$-free, and the construction passes
 through the isotypic quotient (a documented design decision); and the
@@ -375,7 +382,7 @@ such reading is used anywhere in this paper.
 \end{remark}
 
 \subsection{Schur rigidity: the coprime partner exists only at
-$n=3$}\label{sec:family-schur}
+\texorpdfstring{$n=3$}{n=3}}\label{sec:family-schur}
 
 Whether any other member can imitate the weak sector's coprime cover
 is a question about Schur multipliers, with a clean answer.  Write
@@ -389,21 +396,24 @@ with kernel coprime to the colour prime.
 If a finite group $\Gamma$ is perfect and $H_2(\Gamma;\Z)=1$, then for
 every abelian group $\mu$,
 \[
-H^2(\Gamma;\mu)\;\cong\;
-\mathrm{Ext}^1(\Gamma^{\mathrm{ab}},\mu)\oplus
-\Hom\bigl(H_2(\Gamma;\Z),\mu\bigr)\;=\;0 :
+H^2(\Gamma;\mu)=0:
 \]
 every central extension of $\Gamma$ by $\mu$ splits.
 \end{lemma}
 
 \begin{proof}
 The universal coefficient theorem for group cohomology
-\cite{brown1982} gives the displayed decomposition (with trivial
-coefficients, $H^2(\Gamma;\mu)\cong
-\mathrm{Ext}^1(H_1(\Gamma;\Z),\mu)\oplus\Hom(H_2(\Gamma;\Z),\mu)$ and
-$H_1=\Gamma^{\mathrm{ab}}$); perfectness kills the $\mathrm{Ext}$
-term and triviality of the multiplier kills the $\Hom$ term.  Central
-extensions by $\mu$ are classified by $H^2(\Gamma;\mu)$.
+\cite{brown1982} gives the natural short exact sequence
+\[
+0\longrightarrow\mathrm{Ext}^1(H_1(\Gamma;\Z),\mu)
+\longrightarrow H^2(\Gamma;\mu)
+\longrightarrow\Hom(H_2(\Gamma;\Z),\mu)
+\longrightarrow0 .
+\]
+Here $H_1(\Gamma;\Z)=\Gamma^{\mathrm{ab}}=0$ by perfectness and
+$H_2(\Gamma;\Z)=1$ by hypothesis, so both outer terms vanish and hence
+$H^2(\Gamma;\mu)=0$.  Central extensions by $\mu$ are classified by
+$H^2(\Gamma;\mu)$.
 \end{proof}
 
 \begin{theorem}[Schur-multiplier family rigidity]\label{thm:family-schur}
@@ -474,7 +484,7 @@ Remark~\ref{rem:family-witnesses}, no clause of the form ``colour is
 nonzero iff $n$ is prime'' is claimed or used.
 \end{remark}
 
-\subsection{The degree-$2p$ lemma: the GUT-adjacent centre is
+\subsection{Degree-\texorpdfstring{$2p$}{2p} lemma: GUT-adjacent centres are
 invisible to four-dimensional anomalies}\label{sec:family-invisibility}
 
 Could the $\Z/5$ member support a matter dictionary of the kind
@@ -496,22 +506,31 @@ $R$: a nonzero central charge forces $2\mid\dim R$, and
 $\binom{n}{3}$ is odd only for $n\equiv3\bmod4$.  Consequently
 degree-$2p$ centre detection lands
 in the four-dimensional anomaly degree $6$ if and only if $p=3$: the
-family can mint GUT-adjacent centres, but the $\Z/5$ of
+family yields groups that occur as GUT-adjacent centres, but the $\Z/5$ of
 $\PP^4(\F_2)$ is invisible to four-dimensional anomalies --- its
 first visible class is $c_5$, in degree $10$.
 \end{theorem}
 
 \begin{proof}
-Restricted to the centre $\mu_p\subset\SU(p)$, all weights of $R$
-carry the same charge $t\in\Z/p$, so the restriction of $R$ to
+Choose the dominant highest weight of $R$ in its partition
+normalisation
+$\lambda=(\lambda_1\ge\cdots\ge\lambda_p=0)$.  Thus $R$ is the
+restriction of the polynomial $\GL(p)$-module of highest weight
+$\lambda$; this is no extra choice on $\SU(p)$, since determinant
+twists restrict trivially.  Every weight
+$w=(w_1,\ldots,w_p)$ of this model has
+$\sum_iw_i=|\lambda|$, so restricted to the centre
+$\mu_p\subset\SU(p)$ all weights carry the same charge
+$t=|\lambda|\bmod p$.  Hence the restriction of $R$ to
 $B\mu_p$ is $\dim R$ copies of the character $\chi^t$, and the
 Whitney formula gives
 $\res_{B\mu_p}c_3(R)=\binom{\dim R}{3}\,t^3\,u^3$, with $u$ the
 degree-$2$ generator of $H^{*}(B\mu_p;\Z)$.  If $t=0$ the class
 vanishes.  If $t\neq0$, no weight of $R$ is fixed by the cyclic
 permutation subgroup $C_p$ of the Weyl group $S_p$ (a fixed weight is
-constant on coordinates and has central charge $\equiv0\bmod p$), so
-the weight multiset is a union of free $C_p$-orbits and
+constant on coordinates, hence has total weight divisible by $p$ and
+central charge $\equiv0\bmod p$), so the Weyl-invariant weight
+multiset is a union of free $C_p$-orbits and
 $p\mid\dim R$; Lucas's congruence \cite{lucas1878} at $k=3$, for
 $p>3$, then gives $\binom{\dim R}{3}\equiv\binom{0}{3}=0\bmod p$.
 Either way the degree-$6$ restriction vanishes.  The same two steps
@@ -530,30 +549,31 @@ with an independent re-implementation of the prime pattern,
 \end{proof}
 
 At the colour prime the same computation is the reason
-\S\ref{sec:category}'s dictionary exists: $p=3$ is the only prime the
-family could mint whose centre four-dimensional anomalies can see.
+\S\ref{sec:category}'s dictionary exists: $p=3$ is the only prime for
+which a family group is detected by four-dimensional anomalies through
+its centre.
 
-\subsection{Out-of-sample validation at $\PP^6(\F_2)$, and summary}
+\subsection{Out-of-sample validation at \texorpdfstring{$\PP^6(\F_2)$}{P6(F2)}, and summary}
 \label{sec:family-pg62}
 
-\begin{remark}[$\PP^6(\F_2)$: four predictions, fixed in advance, all
-held]\label{rem:family-pg62}
+\begin{remark}[$\PP^6(\F_2)$: out-of-sample validation]
+\label{rem:family-pg62}
 Every mechanism above was developed on the members $n\le6$.  The
 member $n=7$ --- ambient $\GL(7,2)$, Singer $C_{127}$, Frobenius $C_7$
---- was untouched, and is a genuinely new regime in one respect:
+--- is an out-of-sample case with one genuinely new feature:
 $127$ is again a Mersenne prime, so the Singer side resembles the Fano
 case, while the selector bound $2^{6}-1=63>7$ says the carrier side
-must not.  Four predictions were fixed before computation.
-Predictions (ii)--(iv) instantiate the closed-form theorems above ---
+must not.  Four checks are assessed.  Checks (ii)--(iv) instantiate the
+closed-form theorems above ---
 (ii) $\rank M^{N(\Sigma)}=k-1\neq0$
 (Theorem~\ref{thm:family-selector}), (iii) four-dimensional
 invisibility, $\binom73=35\equiv0\bmod7$ and detection degree
 $2\cdot7=14\neq6$ (Theorem~\ref{thm:family-degree2p}), (iv)
 perfectness of $2^7{:}\GL(7,2)$ (Lemma~\ref{lem:family-perfect}) with
 the citation-grade multiplier row $H_2(L_7(2);\Z)=1$, so no partner
---- while the genuine out-of-sample risk was carried by (i), the
-value of the mint, which no closed-form theorem entailed.  All four
-held: $H^1(C_7;M^{\Sigma})\cong\Z/7$, a single copy, with the
+--- while the genuinely out-of-sample check is (i), the cohomology
+output, which no closed-form theorem entails.  The run returns
+$H^1(C_7;M^{\Sigma})\cong\Z/7$, a single copy, with the
 independent re-implementation identifying $M^{\Sigma}$, of rank $62$,
 as $\Z[C_7]^8\oplus\Z[\zeta_7]$; $\rank M^{N(\Sigma)}=8$, computed
 independently in two ways, so the isolation fails and the Fano plane
@@ -570,7 +590,7 @@ Table~\ref{tab:family-scan} assembles the computed rows.
 \small
 \begin{tabular}{cccccc}
 \hline
-$n$ & mint $H^1(\Gal;M^{\Sigma})$ & $\rank M^{N(\Sigma)}$ &
+$n$ & $H^1(\Gal;M^{\Sigma})$ & $\rank M^{N(\Sigma)}$ &
 stabiliser $2^{n-1}{:}\GL(n{-}1,2)$ & $H_2(L_n(2);\Z)$ & coprime partner\\
 \hline
 $3$ & $\Z/3$ & $0$ & $S_4$; abelianisation $\Z/2$ & $\Z/2$ & yes ($\mu_2$)\\
@@ -580,10 +600,10 @@ $6$ & --- & $6$ & perfect & $1$ & no\\
 $7$ & $\Z/7$ & $8$ & perfect & $1$ & no\\
 \hline
 \end{tabular}
-\caption{The family scan.  Mint and normaliser-rank rows for $n\le6$
+\caption{The family scan.  Cohomology and normaliser-rank rows for $n\le6$
 are exact computations (\certref{I-FAMILY-3}, \certref{I-FAMILY-4},
 \certref{I-FAMILY-6}); the $n=7$ row is the out-of-sample run
-(\certref{I-FAMILY-9}); the $n=6$ mint was not computed (only the
+(\certref{I-FAMILY-9}); the $n=6$ cohomology row was not computed (only the
 non-isolation witness of Remark~\ref{rem:family-witnesses} is
 recorded there).  Stabiliser perfectness for $n\ge4$ is
 Lemma~\ref{lem:family-perfect}; multiplier rows for $n\ge5$ are
@@ -599,7 +619,7 @@ Each column of the table is governed by a closed-form statement
 and~\ref{thm:family-degree2p}), and the one member that imitates part
 of the Fano behaviour, $\PP^4(\F_2)$, fails all three of the other
 tests.  Within the binary projective family, the Standard-Model shape
---- a prime colour mint carried by an isolated Galois component,
+--- a prime-order colour class carried by an isolated Galois component,
 paired with a coprime weak partner from inside the same stabiliser ---
 occurs exactly once, at the Fano plane; and the family's GUT-adjacent
 alternative is invisible to four-dimensional anomalies.

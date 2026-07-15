@@ -683,8 +683,6 @@ conj_ok = all(
     for k in range(len(tlist)))
 ck("tori_of_all_models_conjugate_in_SL23", conj_ok)
 
-# Catalan numerology (trivial but claimed)
-ck("catalan_8_9", 2 ** 3 == 8 and 3 ** 2 == 9 and 9 - 8 == 1)
 
 # =====================================================================
 print()

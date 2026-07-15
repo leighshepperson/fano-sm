@@ -3,31 +3,31 @@
 
 \section{The no-map theorem}\label{sec:nomap}
 
-This section proves what the tower does \emph{not} mint.  The
-physics-facing words that follow --- \emph{generation},
-\emph{flavour}, \emph{mass ratio}, \emph{Yukawa} --- are names for
-external targets and nothing more: no physical input enters any
-statement or proof.  Three propositions close the three natural
-routes from this arithmetic to flavour observables; the main theorem
-is their conjunction, made falsifiable by a frozen admissibility bar
-(Remark~\ref{rem:nomap-bar}).  On the way we prove the negative
-results the theorem consumes --- each a piece of mathematics in its
-own right, and each delimiting what the earlier sections may be taken
-to say.
+This section identifies the routes from the established arithmetic to
+flavour observables that do not yield a map.  The terms
+\emph{generation}, \emph{flavour}, \emph{mass ratio}, and
+\emph{Yukawa} name external targets only; no physical assumption enters
+a statement or proof.  Three propositions rule out the three natural
+routes considered here, and the main theorem combines them.  Paper~III
+records the preregistered admissibility criterion and trials ledger
+\cite{companionIII}.  Each preliminary result is a mathematical
+statement in its own right and specifies the scope of the preceding
+sections.
 
-\subsection{The generation torsor}\label{sec:nomap-torsor}
+\subsection{The generation-choice obstruction}\label{sec:nomap-torsor}
 
-The one place the construction produces a three-fold family structure
-is the Klein-quartic Jacobian: $\Jac X(7)\sim E^3$.  If ``three
+The only three-fold family structure supplied by the construction is
+the Klein-quartic Jacobian: $\Jac X(7)\sim E^3$.  If ``three
 generations'' could be read off the present arithmetic anywhere, it
 would be here.
 
 \begin{proposition}[no canonical trivialisation of
 $\Jac X(7)\sim E^3$]\label{prop:nomap-torsor}
 The isogeny decomposition $\Jac X(7)\sim E^3$ admits \emph{no}
-canonical choice of the three factors: the set of splittings is a
-torsor under conjugation, with no distinguished point.  Precisely,
-with $G=\Aut(X(7))\cong\PSL(2,7)$ and $U$ the Klein triplet:
+canonical choice of the three factors.  The $V_4$-defined splitting
+choices form a $G$-set with two conjugacy orbits of seven, each with
+stabiliser $S_4$, and hence have no $G$-fixed choice.  Precisely, with
+$G=\Aut(X(7))\cong\PSL(2,7)$ and $U$ the Klein triplet:
 \begin{enumerate}
 \item[(i)] a triple of involutions of $G$ splits $H^1(X(7))$ into
 three two-dimensional pieces if and only if the involutions commute,
@@ -41,8 +41,8 @@ homomorphism to $S_3$, and $U$ is irreducible over
 $K=\Q(\sqrt{-7})$, so no line of the family $3$-space is $G$-stable;
 \item[(iii)] no auxiliary symmetry exists to canonicalise with:
 $\Aut(X(7))=G$ exactly, and the $24$ cusps form a single transitive
-$G$-set (stabiliser $C_7$) with no $G$-equivariant labelling by three
-classes;
+$G$-set (stabiliser $C_7$), so admit no $G$-equivariant surjection
+onto a three-element label set;
 \item[(iv)] over $\Q$ the situation is worse: for the $\Q$-model
 $C_7^0$, Galois acts on $\Aut((C_7^0)_{K})$ through an outer
 automorphism (the twisted automorphism group is $\PGL(2,7)$) whose
@@ -74,20 +74,29 @@ degree $2$, cf.\ \cite{elkies1999}), and the eigenline statement for
 the order-$7$ element in (v) are finite computations, certified
 \certref{II-RAYCLASS-6}.
 
-(ii)~A $G$-stable labelling of three factors is a homomorphism
-$G\to S_3$, trivial by simplicity; a $G$-stable line contradicts the
-$K$-irreducibility of $U$
+(ii)~If a splitting were $G$-stable, its action on the three factors
+would give a homomorphism $G\to S_3$.  Simplicity of $G$ and
+$|G|=168>6$ force that homomorphism to be trivial, so every factor,
+and hence its corresponding line in the family $K$-space, would be
+$G$-stable.  This contradicts the $K$-irreducibility of $U$
 (Proposition~\ref{prop:gate-cm-linearity}).
 
-(iii)~$\Aut(X(7))=G$ is Hurwitz's bound
-(Definition~\ref{def:klein-data}(a)); the cusp statement is a finite
-computation \certref{II-RAYCLASS-6}.
+(iii)~Definition~\ref{def:klein-data}(a) supplies the standard
+order-$168$ Klein action, hence an inclusion
+$G\leq\Aut(X(7))$.  Hurwitz's bound in genus $3$ gives
+$|\Aut(X(7))|\leq84(3-1)=168=|G|$, so that inclusion is an equality.
+The cusp statement is a finite computation \certref{II-RAYCLASS-6}.
+For the label claim, let $c$ be a $G$-equivariant surjection from the
+cusps onto a three-element label set.  Its $G$-action gives a
+homomorphism $G\to S_3$, which is trivial by the simplicity and order
+argument in (ii).  Equivariance then makes $c$ constant on the
+transitive cusp set, contradicting surjectivity.
 
 (iv)~The outer twist and the class swap are certified computations on
 the model $C_7^0$, with the isogeny over $\Q$ verified on point
-counts at $p=11,23,29,37$ \certref{II-RAYCLASS-6}; an erratum was
-recorded en route ($\Aut_\Q(C_7^0)=S_3$, not $S_4$;
-Remark~\ref{rem:klein-caveats}(b)).
+counts at $p=11,23,29,37$ \certref{II-RAYCLASS-6}; the relevant
+rational automorphism group is $\Aut_\Q(C_7^0)=S_3$
+(Remark~\ref{rem:klein-caveats}(b)).
 
 (v)~The stabiliser statement follows from (i), and the mechanism of
 \cite{fitelorenzosutherland2018} that produces the three copies is a
@@ -95,29 +104,36 @@ basis choice (their (3.10)--(3.11) and Lemma~3.18), like the marked
 point.
 \end{proof}
 
-\begin{remark}\label{rem:torsor-reading}
-The reading this proposition closes was fixed in advance of the
-computation: a torsor with no canonical trivialisation deflates any
-construction built on a choice of trivialisation.  ``Three
-generations from $\Jac X(7)\sim E^3$'' is such a construction, and it
-is closed.
+\begin{remark}\label{rem:choice-reading}
+A noncanonical $G$-set of factor choices with no $G$-fixed point
+prevents a construction from depending on a selected trivialisation.
+``Three generations from $\Jac X(7)\sim E^3$'' is such a construction.
 \end{remark}
 
 \subsection{The commutant lemma}\label{sec:nomap-commutant}
 
-The torsor blocks observables that require generation \emph{labels}.
+The absence of a canonical factor choice blocks observables that
+require generation \emph{labels}.
 A weaker hope would be label-free: a canonical operator on the family
 $3$-space whose \emph{sorted} spectrum could be matched against a
 sorted triple of masses, in the spirit of Koide \cite{koide1983}.
-Schur's lemma closes that route.
+Schur's lemma rules out that route.
 
-\begin{lemma}[the commutant is $K$, acting by scalars]
+\begin{lemma}[rational and holomorphic commutants]
 \label{lem:nomap-commutant}
-$\End_{\Q[\PSL(2,7)]}\bigl(H^1(X(7),\Q)\bigr)\cong K=\Q(\sqrt{-7})$,
-acting by \emph{scalars} through either $K$-structure; the statement
-transports to the complex realisation $H^0(X(7),\Omega^1)$ of the
-triplet through the same $K$-structure.  Call an operator on the
-family $3$-space \emph{canonical} if it commutes with the full
+On the rational space,
+\[
+  \End_{\Q[\PSL(2,7)]}\bigl(H^1(X(7),\Q)\bigr)
+  \cong K=\Q(\sqrt{-7}),
+\]
+acting by \emph{$K$-scalars} on either $K$-form.  For either embedding
+$\iota\colon K\hookrightarrow\C$, the associated holomorphic triplet
+receives $a\in K$ as the complex scalar $\iota(a)I$; moreover
+\[
+  \End_{\C[G]}\bigl(H^0(X(7),\Omega^1)\bigr)=\C.
+\]
+Call a complex-linear operator
+on the family $3$-space \emph{canonical} if it commutes with the full
 automorphism group $G=\Aut(X(7))$ and with the canonical CM action of
 $K$ --- the two symmetries that remain when no arbitrary choice is
 made.  Then every canonical operator is a scalar, with fully
@@ -129,9 +145,10 @@ is possible.
 \begin{proof}
 $G$ acts faithfully on $H^0(X(7),\Omega^1)$ (for $g\ge2$ an automorphism
 acting trivially on holomorphic differentials is the identity).  $G$
-is simple and non-abelian, so its only one-dimensional representation
-is trivial, and its smallest nontrivial irreducible has dimension
-$3$; a \emph{reducible} three-dimensional representation would be a
+is simple and non-abelian; its character table has only the trivial
+one-dimensional representation and has smallest nontrivial
+irreducible degree $3$ \cite{atlas1985}.  Thus a \emph{reducible}
+three-dimensional representation would be a
 sum of trivial characters, not faithful.  Hence $H^0(X(7),\Omega^1)$ is
 absolutely irreducible: one of the two conjugate triplets
 $U,\bar U$ (which one is the recorded $\chi/\bar\chi$ convention),
@@ -142,16 +159,24 @@ matrix model over $K$ is constructed), so the rational form is as
 described in Proposition~\ref{prop:gate-cm-linearity}(ii):
 $H^1(X(7),\Q)$ is the unique rational irreducible with
 complexification $U\oplus\bar U$, and its commutant is
-$\End_{\Q[G]}(H^1)\cong K$.  Applying Schur's lemma to the
-$K$-rational form: an endomorphism commuting with the $K$-linear
-$G$-action is a $K$-scalar; and by
+$\End_{\Q[G]}(H^1)\cong K$.  The two coefficient settings now have
+different, explicit roles.  On the rational space, an endomorphism
+commuting with the $K$-linear $G$-action is a $K$-scalar.  Under the
+embedding $\iota$ selecting the holomorphic triplet, multiplication by
+$a\in K$ becomes the complex scalar $\iota(a)$.  A general
+complex-linear endomorphism of $H^0$ need not descend to the rational
+space; it is instead controlled directly by
+$\End_{\C[G]}(H^0)=\C$ above.  Hence a canonical complex-linear
+operator, which in particular commutes with $G$, is a complex scalar.
+By
 Proposition~\ref{prop:gate-cm-linearity}(iii) the canonical CM action
-of $K$ coincides with this $K$-structure, so an operator commuting
-with $G$ and with the CM action lies in the commutant and is a
-scalar.  Its spectrum is a single eigenvalue of multiplicity three,
-and a scheme requiring distinct sorted eigenvalues requires at least
-two.  The commutant computation and its transport are additionally
-certified, with a blind independent re-implementation
+of $K$ is precisely this rational $K$-structure (up to the conjugate
+embedding), so the CM condition is compatible with both scalar
+descriptions; it is not an unspoken descent condition.  Its spectrum
+is a single eigenvalue of multiplicity three, and a scheme requiring
+distinct sorted eigenvalues requires at least two.  The commutant
+computation and its transport are additionally certified, with a
+blind independent re-implementation
 \certref{II-STARK-6}.
 \end{proof}
 
@@ -161,12 +186,10 @@ choices'' commutes with $G$ and with the CM action is the reading
 that motivates the defined term \emph{canonical}; it is a protocol
 stipulation, not a theorem, and operators produced through arbitrary
 choices are outside the lemma's scope --- they are governed by
-Proposition~\ref{prop:nomap-torsor} and by the bar of
-Remark~\ref{rem:nomap-bar}.  The lemma kills canonical-operator
-\emph{spectra}; it does not block dimensionless \emph{word}
-constructions, such as the determinant words of
-Appendix~\ref{app:flavour}, which are assessed there on their own
-statistical terms.
+Proposition~\ref{prop:nomap-torsor}.  The lemma excludes
+canonical-operator \emph{spectra}; it does not block dimensionless
+\emph{word} constructions, which are isolated and assessed on their
+own terms in exploratory Paper~III~\cite{companionIII}.
 \end{remark}
 
 \subsection{Three negative results}\label{sec:nomap-records}
@@ -175,7 +198,7 @@ The trace field of the forced Gram matrix is $F_0=\Q(\sqrt{21})$, and
 $21$ is also the order of the Singer normaliser $N_G(\Sigma)$ in the
 companion construction \cite{companionI} --- a coincidence that
 invites a ``compositum'' reading of the free layer.  The following
-proposition kills it.
+proposition rules it out.
 
 \begin{proposition}[no twisted-Hermitian refinement; the $\sqrt{21}$
 deflation]\label{prop:nomap-compositum}
@@ -190,9 +213,9 @@ condition) and $M^{\mathsf T}BM=B$, then $B=0$.  In particular no
 twisted form has trace form $C$.
 \item[(ii)] No $\Z[\zeta_3]$- or $\ringO{\Q(\sqrt{-7})}$-action
 commutes with the return $M$.  (An integral $Y$ with $Y^2=-3$
-commuting with $X$ --- but not with $M$ --- does exist: CM structures
-are available at the $X$-only level, but only as arbitrary choices,
-and $M$-equivariance excludes them.  Any future ``compositum''
+commuting with $X$ --- but not with $M$ --- does exist: an Eisenstein
+CM structure is available at the $X$-only level, but only as an
+arbitrary choice, and $M$-equivariance excludes it.  Any future ``compositum''
 hypothesis must weaken $M$-equivariance explicitly.)
 \end{enumerate}
 \end{proposition}
@@ -210,12 +233,17 @@ solution while the twist equation alone admits nonzero solutions ---
 the obstruction genuinely comes from combining twist with
 return-invariance \certref{II-LATTICE-15}.
 
-(ii)~Suppose $Y$ commutes with $M$ and $Y^2=-3$.  Over the real
-numbers, in the embedding where $\lambda$ is real, $M$ has a
-one-dimensional
-$\lambda$-eigenline, which $Y$ must preserve; on a real line $Y$ acts
-by a real scalar $y$ with $y^2=-3$, impossible.  The existence of the
-$X$-only $Y$ is exhibited in the suite \certref{II-LATTICE-15}.
+(ii)~An action of either ring extends to the rational and real
+spaces.  For $\Z[\zeta_3]$, take
+$Y=2\zeta_3+1$, so $Y^2=-3$; for
+$\ringO{\Q(\sqrt{-7})}=\Z[(1+\sqrt{-7})/2]$, take
+$Y=2\omega-1=\sqrt{-7}$, so $Y^2=-7$.  Thus in either case $Y$
+commutes with $M$ and satisfies $Y^2=-d$ for $d\in\{3,7\}$.  Over
+the real numbers, in the embedding where $\lambda$ is real, $M$ has a
+one-dimensional $\lambda$-eigenline, which $Y$ must preserve; on a
+real line $Y$ acts by a real scalar $y$ with $y^2=-d$, impossible.
+The existence of the $X$-only Eisenstein $Y$ is exhibited in the suite
+\certref{II-LATTICE-15}.
 \end{proof}
 
 \begin{remark}[where the $21$ comes from]\label{rem:sqrt21-deflation}
@@ -226,7 +254,7 @@ $a_1=-1,a_2=-3$ the coefficients of $f$
 $|N_G(\Sigma)|=21$ enters no step --- delete the group and the
 computation is unchanged --- and no map from $N_G(\Sigma)$ to the
 Coxeter arithmetic is constructed or suggested: the equality of the
-two $21$s is a cardinality coincidence.  The honest residual overlap
+two $21$s is a cardinality coincidence.  The remaining overlap
 is the factorisation $21=3\cdot7$ itself: $F_0$ is the real quadratic
 subfield of the CM compositum $\Q(\sqrt{-3},\sqrt{-7})$ and
 $\disc L=-3\cdot\disc\Q(\sqrt{-3},\sqrt{-7})$; but
@@ -237,7 +265,7 @@ the return, so the overlap carries no structural content beyond $F_0$
 itself.
 \end{remark}
 
-The second record is a same-number trap defused: the striking identity
+The second record removes a same-number ambiguity: the identity
 $\alpha\bar\alpha=2$ decomposes into two classical mechanisms and
 carries no flavour content.
 
@@ -267,90 +295,53 @@ The identity decomposes into two known mechanisms and carries no
 structural content beyond the certified character field: for
 \emph{any} prime $q\equiv3\pmod4$ the Gauss period
 $\eta_q=(-1+\sqrt{-q})/2$ has $\Nm(\eta_q)=(1+q)/4$ automatically, the
-only $7$-specific fact being $(1+7)/4=2$; and over a class-number-one
-CM field with unit group $\{\pm1\}$, Deuring's correspondence forces
-$a_2=\pm(\alpha+\bar\alpha)$, the sign pinned by $\#E(\F_2)=2$.  The
-Frobenius data of $E$ ``contain'' every split prime in the same way
+only $7$-specific fact being $(1+7)/4=2$.  The curve-theoretic identity
+is also specific to the present $q=7$ model: the direct count
+$\#E(\F_2)=2$ gives $a_2=1=-(\alpha+\bar\alpha)$, using
+$\alpha=-\bar\omega$ and $\Nm(\omega)=2$ from
+Proposition~\ref{prop:nomap-alpha}.  The CM trace formula explains the
+prime-element Frobenius eigenvalues, while this point count fixes their
+sign for the chosen $\Q$-model.  The Frobenius data of $E$ ``contain''
+every split prime in the same way
 ($a_{11}=4\leftrightarrow2+\sqrt{-7}$, and so on); $p=2$ is
 distinguished solely as the norm of the Gauss period.
 \end{remark}
 
-The third record is a strict-target search, with its target list
-fixed before it ran and with matches and non-matches equally
-reportable.
+The strict-target search, its exact non-matches, and every recorded
+near miss have been moved without deletion to exploratory
+Paper~III~\cite{companionIII}.  They are assessment history, not an
+input to the no-map theorem.
 
-\begin{proposition}[strict flavour targets on $(X(7),E)$: no match]
-\label{prop:nomap-targets}
-Against the pre-listed targets only --- the ratio $17+12\sqrt2$, the
-exponent multisets $(3,3)$ and $(9,5)$ of the determinant words of
-Appendix~\ref{app:flavour}, and the Cabibbo-like $3q^3$ (with
-$q=1/\lambda$ in the frozen Salem embedding) --- the canonical
-invariants of the pair $(X(7),E)$ (all $a_p$ for good $p\le50$ on
-\texttt{49a1}, cross-checked on \texttt{49a3}; the $j$-invariants,
-with $j=-3375=(-15)^3$ and minimal discriminant $-343$; the canonical
-isogeny degrees $2,7,14$ within the class \texttt{49a} \cite{lmfdb}
-and the mutual isogeny degree $1$ of the three $E^3$ factors; the CM
-lattice $\tau=(1+\sqrt{-7})/2$ with $\Nm(\tau)=2$,
-$|\tau|=\sqrt2$; the quotient degrees $\{2,3,4\}$; the conductor
-$49$) contain \emph{no admissible match} \certref{II-RAYCLASS-7}:
-\begin{enumerate}
-\item[(i)] $17+12\sqrt2$: no match --- all $2465$ canonical ratios lie
-in $\Q$, $\Q(\sqrt{-7})$, or $\Q$-multiples of $\sqrt2$, $\sqrt7$,
-$\sqrt{14}$, and every numeric candidate within $2\%$ is exact-tested
-unequal;
-\item[(ii)] the multiset $(3,3)$ occurs exactly once ($|j|=3^3\cdot
-5^3$) and is forced by classical CM theory ($3\nmid\disc K=-7$
-implies $j=\gamma_2^3$ with $\gamma_2\in\Z$), with no map to any
-charged chain; $(9,5)$: no match anywhere;
-\item[(iii)] $3q^3$: numeric $0.5\%$-hits exist, but the hit count
-equals the chance background (observed $3$ against a null median of
-$3$ and a $95$th percentile of $6$; for $3q^3$ specifically $1$
-against $1/3$), and every hit is a cross-type pairing with no
-constructed map.
-\end{enumerate}
-\end{proposition}
-
-\begin{remark}[near misses, recorded so they stay spent]
-\label{rem:targets-nearmiss}
-The nearest numeric accident is $\#E(\F_{47})/\sqrt2=24\sqrt2$,
-$0.087\%$ off the first target and a different algebraic number;
-$|\tau|=\sqrt2$ gives $17+12\sqrt2=(1+|\tau|)^4$, but that is a
-constructed expression outside the strict criterion, and
-$|\tau|=\sqrt2$ is the identity $\Nm(\tau)=2$ again
-(Proposition~\ref{prop:nomap-alpha});
-$|j(\texttt{49a2})/j(\texttt{49a1})|=4913=17^3$ was not on the target
-list and remains unexplored.  The search prior was recorded low in
-advance; this closes the flavour-target question for the canonical
-invariants of $(X(7),E)$.
-\end{remark}
-
-\subsection{Discreteness of the minted currency}
+\subsection{Discreteness of the derived dictionary}
 \label{sec:nomap-discrete}
 
 \begin{proposition}[discreteness]\label{prop:nomap-discrete}
-Every entry of the algebraic stratum of the minted dictionary
+Every entry of the algebraic stratum of the derived dictionary
 (Definition~\ref{def:dictionary}) is a discrete Galois-theoretic
 datum --- finite character tables with rational traces, algebraic
-integers in the fenced tower, exact ideal- and unit-lattice
-invariants --- and the entire continuous side of the construction is
-denominated in exactly two logarithms, $\log\lambda=L'(0,\psi)$ and
-$\log\varepsilon$ (Theorem~\ref{thm:regulator-ledger}).  In
-particular, no tunable continuous parameter appears anywhere in the
-minted currency: a map onto a continuum of observable values would
-require a functor supplied from outside.
+integers in the fenced tower, and exact ideal- and unit-lattice
+invariants.  Its continuous entries are fixed outputs: the regulator
+and $L$-value entries are expressed through the two fixed logarithms
+$\log\lambda=L'(0,\psi)$ and $\log\varepsilon$
+(Theorem~\ref{thm:regulator-ledger}), while the CM period has the
+separate stated normalisation of
+Definition~\ref{def:dictionary}\textup{(j)}.  Thus the construction
+supplies no tunable continuous parameter: a map onto a continuum of
+observable values would require an additional functor.
 \end{proposition}
 
 \begin{proof}
-By inspection of the frozen inventory of
+By inspection of the fixed inventory of
 Definition~\ref{def:dictionary}: entries (a)--(c), (e), (f), (i) are
 finite Galois data; entry (g) is a finite list of algebraic numbers;
 entry (h) is a Hecke eigenform with algebraic coefficients; entries
 (d) and (j) are the transcendental stratum, whose members are
 \emph{outputs} (certified reals with closed forms), not inputs, and
-by Theorem~\ref{thm:regulator-ledger} the regulator entries lie in
-the ring generated by the two logarithms.  The inventory is frozen:
-nothing else counts as canonically minted, by the completeness of the
-dictionary's construction.
+the regulator entries lie in the ring generated by the two logarithms
+of Theorem~\ref{thm:regulator-ledger}; item (j) is instead the
+separately normalised fixed CM period of
+Definition~\ref{def:dictionary}.  By completeness of the dictionary's
+construction, no further quantity belongs to this canonical inventory.
 \end{proof}
 
 This proposition is independent of the companion paper's own cap on
@@ -359,39 +350,41 @@ separate grounds \cite{companionI}.
 
 \subsection{The theorem}\label{sec:nomap-theorem}
 
-Throughout, ``honest'' and ``forced'' carry their protocol meanings: a
-map presented with all choices disclosed, none of them arbitrary,
-derived before any target is consulted.
+For this section, a flavour map is \emph{target-independent} when its
+construction specifies all choices, leaves no arbitrary selection, and is
+fixed before any phenomenological target is consulted.
 
 \begin{theorem}[the no-map theorem]\label{thm:nomap}
-No honest forced flavour map exists in the verified corpus along any
-of the three routes considered here:
+No target-independent flavour map is obtained by any of the three routes
+considered here:
 \begin{enumerate}
-\item[(i)] \emph{generation-labelled} observables are unreachable ---
-the only three-fold family structure, $\Jac X(7)\sim E^3$, is a
-torsor with no canonical trivialisation
+\item[(i)] \emph{generation-labelled} observables are unreachable:
+the three-fold family structure $\Jac X(7)\sim E^3$ admits no
+$G$-fixed $V_4$-splitting
 (Proposition~\ref{prop:nomap-torsor});
 \item[(ii)] \emph{label-free spectral} observables are unreachable ---
 every canonical operator on the family $3$-space is a scalar
 (Lemma~\ref{lem:nomap-commutant});
-\item[(iii)] \emph{continuous} parameters are unreachable --- every
-minted quantity is discrete Galois data
+\item[(iii)] \emph{continuous} parameters are unreachable --- the
+algebraic data are discrete Galois data, and the continuous outputs
+are a fixed finite list, with regulator entries given by two
+logarithms and the CM period separately normalised
 (Proposition~\ref{prop:nomap-discrete}).
 \end{enumerate}
-The theorem is the conjunction of the three closures; no claim is
+The theorem is the conjunction of these three results; no claim is
 made that the trichotomy exhausts every conceivable flavour-facing
 construction --- a discrete, label-free, non-spectral construction
-(such as the determinant words of Appendix~\ref{app:flavour}) lies
-outside all three routes and is governed by its own statistical
-assessment and by the bar of Remark~\ref{rem:nomap-bar}, not by this
-theorem.  The two missing functors are named: (F-i) a choice-free
-generation multiplicity or index --- route (i) closes the known
+(such as the determinant words recorded in Paper~III) lies outside all
+three routes and is governed by its own disclosed convention and
+statistical assessment, not by this theorem.  The two missing functors
+are named: (F-i) a target-independent
+generation multiplicity or index --- route (i) excludes the known
 candidate; and (F-ii) a Yukawa/period functor from the Weyl states of
-the companion paper's forced generation \cite{companionI} into
-dictionary currency.  Any future claim of a flavour map must exhibit
+the companion paper's generation \cite{companionI} into
+the derived dictionary.  Any future claim of a flavour map must exhibit
 it as a composition through the Steinberg lattice and the dictionary
-of Definition~\ref{def:dictionary}, with \emph{both} functors derived
-choice-free \emph{before} any target is consulted.
+of Definition~\ref{def:dictionary}, with \emph{both} functors constructed
+in a target-independent way \emph{before} any target is consulted.
 \end{theorem}
 
 \begin{proof}
@@ -402,68 +395,11 @@ independent adversarial re-implementation ($167$ checks)
 \end{proof}
 
 \begin{remark}[falsifiability]\label{rem:nomap-falsifiable}
-The theorem's refusal was the declared objective of its verification,
-not a disappointment discovered en route.  It is refutable as a whole
-only by exhibiting a choice-free arrow that the three-pronged
-argument forbids --- which would be the most interesting possible
-outcome --- and any such exhibit must meet the bar below.
-\end{remark}
-
-\begin{remark}[the frozen bar for future flavour claims]
-\label{rem:nomap-bar}\label{def:nomap-bar}
-A negative theorem invites erosion by unregistered post-hoc numerical
-observations.  The remedy, fixed here once and binding on any future
-claim built on this arithmetic, is a frozen null model and
-admissibility criterion; it may later be tightened, never weakened.
-
-\emph{Frozen enumeration 1 (word side).}  Alphabet
-$(\lambda,\ 1+\lambda,\ \varepsilon,\ 2,\ 3,\ 7,\ \sqrt{21})$;
-exponent caps $3/3/3$ on $(\lambda,1+\lambda,\varepsilon)$ and
-$2/2/2$ on $(2,3,7)$, with the $\sqrt{21}$-exponent in $\{-1,0,1\}$;
-signed reading; deduplication exact in $\Q(\lambda)$; the frozen
-Salem embedding $\lambda=2.3692054$ (recorded to $20$ digits in the
-certificate); closed windows $[1,10^3]$, $[10,100]$, $[25,45]$
-(log-width $0.588$); frozen counts $17005$, $5832$, $1493$; nearest
-word to $17+12\sqrt2$ at relative log-distance $1.190\times10^{-4}$.
-
-\emph{Frozen enumeration 2 (period side).}  Generators $\log\lambda$,
-$\log(1+\lambda)$, $\log|1+w_c|$ (with $w_c$ a unit-circle root of
-$f$; $|1+w_c|=\sqrt{3-z}$ exactly), $L'(0,\psi)=\log\lambda$ (a
-single value, by Theorem~\ref{thm:stark-identity}), the real period
-$\Omega=1.9333117056\ldots$ of $E$, the Chowla--Selberg
-$\Gamma(k/7)$-quotient $11.0171928758\ldots$
-(Definition~\ref{def:dictionary}(j)), $\pi$, $\log2$, $\log3$,
-$\log7$; exponent caps $\pm2$; frozen counts $906286$, $315706$,
-$80358$; nearest word to $17+12\sqrt2$ at relative log-distance
-$4.29\times10^{-6}$ --- chance level for this density.  The binding
-deduplication, sign and normalisation conventions are those recorded
-in the certificate \certref{II-STARK-8}; the generator list printed
-here abbreviates that record and does not by itself determine the
-frozen counts.
-
-\emph{Admissibility criterion}, binding on every future claim:
-(i)~map-first, with commit-before-evaluate --- the definition, the
-designated dictionary element, the observable, the scheme and the
-scale are hash-committed before the numeric image is computed beyond
-one significant digit; (ii)~the algebraic content lies inside the
-census of Theorem~\ref{thm:fence} (or the registered period-side
-enumeration); (iii)~every continuous parameter, the renormalisation
-scale $\mu$ included, is fixed at registration; (iv)~the target row
-is quoted verbatim in the registration; (v)~the
-look-elsewhere-corrected chance expectation is below $10^{-3}$ (hence
-tolerance $t\le2.9\times10^{-4}$; the $10^{-3}$ floor makes undressed
-single-number claims structurally inadmissible); (vi)~a
-program-lifetime trials record is kept, failures included; (vii)~the
-error budget combines the experimental $\sigma$, the
-renormalisation-group band and the dressing floor, with the
-observable class named.  The bar tightens monotonically under
-alphabet enlargement; no post-hoc weakening is admissible; any target
-class without a frozen enumeration is inadmissible until one is
-registered.  The frozen counts of both enumerations were reproduced
-independently by two separate implementations
-\certref{II-STARK-8}.  This specification itself makes no match claim
-and consults no measured central value: it \emph{is} the null model,
-and the trials record is initialised with it.
+The negative conclusion was an explicit objective of the analysis, rather
+than a result inferred after target matching.  It would be overturned by
+exhibiting a target-independent arrow of a type excluded by the three
+prongs; any such construction must meet the frozen criteria preserved in
+Paper~III~\cite{companionIII}.
 \end{remark}
 
 \subsection{The exclusion of \texorpdfstring{$17+12\sqrt2$}{17+12 sqrt 2}}\label{sec:nomap-pell}
@@ -488,34 +424,13 @@ Lindemann and Gelfond--Schneider records of
 Theorem~\ref{thm:fence}.)
 \end{proof}
 
-\begin{remark}[spent adjacencies; the single reopening condition]
-\label{rem:pell-spent}
-The strict no-match of Proposition~\ref{prop:nomap-targets} was
-reconfirmed from scratch against the completed dictionary ($2937$
-distinct canonical ratios; exact no-match) \certref{II-STARK-9}.  The
-known numerical adjacencies are spent permanently as recorded chance
-accidents: $17+12\sqrt2$ at $0.17\sigma$ of the neutrino squared-gap
-ratio, $\lambda+\lambda^4$ at $0.08\sigma$, $\lambda^4$ at
-$2.3\sigma$ \sourcevintage{$\sigma$-distances as recorded at
-registration against the NuFIT~6.0 normal-ordering band
-\cite{nufit60}; quoted only to mark the trials as spent}, and the
-${\approx}1493$ alphabet numbers in $[25,45]$ with nearest at
-$1.19\times10^{-4}$: none may be resurrected as a future test
-statistic.  The single reopening condition is recorded verbatim: a
-\emph{future registered gate at the prime $2$} (e.g.\ a $K(E[2^n])$
-tower, $n\ge2$, whose ramification includes $2$) in which $1+\sqrt2$
-appears as a canonical eigenvalue, unit, or torsion coordinate in a
-Galois-side minted object --- not as a constructed expression and not
-as a period-normalisation power of $2$ (a fence break arising from
-period-normalisation $2$-powers, plausible in the Chowla--Selberg
-factor, does not reopen this file).  Finally, the coexistence note of
-Remark~\ref{rem:fence-scope} applies: the exclusion concerns the
-canonical tower; the neutral-sector construction of
-Appendix~\ref{app:flavour} mints the same number from the incidence
-form, outside the fence's scope, and is assessed there on its own
-statistical terms.
+\begin{remark}[scope of the exclusion]\label{rem:pell-scope}
+The proposition excludes $17+12\sqrt2$ from the canonical tower and
+nothing more.  Exploratory Paper~III preserves the spent numerical
+adjacencies, the exact strict-target non-match, the neutral incidence
+construction that produces the same number outside the tower, and the
+single registered reopening condition~\cite{companionIII}.
 \end{remark}
 
-Taken together, the theorem, the bar and the exclusion fix the
-boundary of this paper's claims: the tower mints exact arithmetic,
-not flavour.
+Taken together, the theorem and the exclusion fix the boundary of this
+paper's claims: the tower yields exact arithmetic, not flavour.

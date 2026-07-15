@@ -5,9 +5,10 @@
       corroboration: every Irr(G) label with dim <= 12, |y| <= 24 appears in
       the tensor closure of {U, H, Ubar, Hbar} (Klimyk/GT, exact).
 (ii)  [G,G] = SU(3)xSU(2) and mu6 n (SU(3)xSU(2)) = 1 (exact).
-(iii) Every registered functional factors through the chiral class group
-      K = Z[Irr(G)]/(R + Rbar): five integer functionals odd, Witten/dim
-      even, real irreps charge-null (symbolic + band).
+(iii) The five integer anomaly functionals factor through the chiral class
+      group K = Z[Irr(G)]/(R + Rbar), while the Witten functional factors
+      through K tensor F_2: the former are odd, the latter is even modulo 2,
+      and real irreps are charge-null (symbolic + band).
 (iv)  Witten = [SU(2)]^2 U(1) mod 2 on congruent irreps (hand proof recorded
       + exhaustive band check).
 (v)   Convention lemma: the Klein group {1, c3, iota, Xi} of naive label
@@ -221,9 +222,9 @@ print("   [citation] SU(3), SU(2) are perfect; U(1) abelian; hence the derived "
       "group of (SU(3)xSU(2)xU(1))/mu6 is the image of SU(3)xSU(2), which is "
       "SU(3)xSU(2) itself by the trivial intersection above.  [Thm 5.4 / "
       "classical]")
-check("(ii) [G,G] = SU(3)xSU(2) recorded (intersection computed above + "
-      "perfectness citation); sigma = forget-y is well-defined on labels",
-      True)
+print("   [INFO] The exact intersection calculation above is combined with the "
+      "named perfectness input to identify [G,G]; this route does not prove "
+      "the classical perfectness theorem locally.")
 
 # =====================================================================
 # (iii) conjugation parities: functionals factor through K = Z[Irr]/(R+Rbar)
@@ -265,8 +266,26 @@ for s in shapes_upto(12):
             ok = False
 check("(iii) real members (a=b, y=0) are charge-null on all five integer "
       "functionals", ok)
-check("(iii) hence every registered functional factors through "
-      "K = Z[Irr(G)]/(R+Rbar) (odd kill R+Rbar; Witten factors mod 2)", True)
+
+# This is the unbounded algebraic statement, not merely the finite-band
+# parity table above.  The first five forms are odd under
+# (a,b,d,y) -> (b,a,d,-y), so each kills R+Rbar over Z.  The Witten value is
+# unchanged, and the pair contributes 2n = 0 in F_2 for arbitrary n in Z.
+dd, yy = sp.symbols("dd yy", integer=True)
+twoT2s = dd * (dd**2 - 1) / 6
+integer_forms = [A3s * dd,
+                 T3s * dd * yy,
+                 d3s * twoT2s * yy,
+                 d3s * dd * yy**3,
+                 d3s * dd * yy]
+integer_factor_exact = all(
+    sp.simplify(form + form.subs({aa: bb, bb: aa, yy: -yy}, simultaneous=True)) == 0
+    for form in integer_forms)
+n = sp.symbols("n", integer=True)
+witten_factor_exact = sp.rem(2*n, 2) == 0
+check("(iii) five integer anomaly maps factor through K = Z[Irr]/(R+Rbar), "
+      "and Witten through K tensor F_2 (symbolic, all labels)",
+      integer_factor_exact and witten_factor_exact)
 
 # =====================================================================
 # (iv) Witten = [SU(2)]^2 U(1) mod 2 on congruent irreps
@@ -469,6 +488,7 @@ print("   [citation, imported-classical] A closed normal subgroup of a "
       "compact connected Lie group is either central or contains a full "
       "simple factor of the derived group (structure theory of compact "
       "groups; underlies (ii)).")
-check("(vi) normal-subgroup structure citation recorded", True)
+print("   [INFO] The normal-subgroup dichotomy is a named structural-theory "
+      "input, not an executable theorem proved by this finite certificate.")
 
 finish()

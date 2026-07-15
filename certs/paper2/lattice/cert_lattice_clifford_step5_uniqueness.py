@@ -23,9 +23,10 @@ Registered claims certified here:
     centre (no square root of -1 in Q(sqrt-3));
   * mu_5 excluded by the degree bound phi(5) = 4 > 2 = [K:Q]
     (pure rank-4 statement, NO PG(4,2) claim is made);
-  * positivity sharpening: N(s)^2 = a^2 symbolically, N(s) > 0 in the
-    imaginary quadratic centre, and the realised lift has N(s) = 1 = a,
-    selecting f(t) (a = +1) over f(-t).
+  * norm audit: N(s)^2 = a^2 symbolically; positivity in the imaginary
+    quadratic centre gives N(s) = |a|, so it does not select a sign.  The
+    realised f-anchor has N(s) = 1; Salem membership, not the norm, is the
+    tie-break within {f(t), f(-t)}.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -139,9 +140,9 @@ checks["phi_n_le_2_orders_are_1_2_3_4_6"] = (
 # N(s)^2 = N(s^2) = N(u) = u u'' = a^2 (the constant term of the minpoly).
 checks["N_s_squared_is_a2"] = sp.expand(
     sp.Poly(u**2 - (4 + b)*u + a**2, u).all_coeffs()[-1] - a**2) == 0
-# K imaginary quadratic (det C = -3 < 0 => disc < 0) => N(s) = |s|^2 > 0
-# => N(s) = a > 0 for any realised lift.  Realised value recomputed below
-# in-algebra (checks["realised_N_s_is_1_eq_a_positive"]).
+# K imaginary quadratic (det C = -3 < 0 => disc < 0) => N(s) = |s|^2 > 0.
+# Together with N(s)^2 = a^2, this yields N(s) = |a|, not a signed identity.
+# The realised f-anchor is recomputed below in-algebra.
 
 # ---- 6. concrete anchors in the Clifford algebra ------------------------------
 K, C = toeplitz_gram()
@@ -160,7 +161,7 @@ checks["anchor_gamma_quadratic_over_centre"] = not ch
 # N(trd) in-algebra: N(t) = t * conj(t) = t * (Tr_K(t) - t); Tr_K(t) = -1
 # here (t = (-1+delta)/2), so N(t) = t(-1 - t) = -(t^2 + t) = 1 by Phi_3.
 Nt = cl.mul(t_el, cl.sub(cl.scal(-1), t_el))
-checks["realised_N_s_is_1_eq_a_positive"] = Nt == cl.one()  # N(s) = 1 = a > 0
+checks["realised_f_anchor_has_norm_1"] = Nt == cl.one()
 
 # spin charpoly anchor: charpoly(L_gamma1) on the 16-dim algebra equals
 # ((x^2 - s x + 1)(x^2 - sbar x + 1))^4 with s + sbar = -1, s sbar = 1,

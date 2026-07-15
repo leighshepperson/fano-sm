@@ -5,11 +5,12 @@
 THEOREM-GRADE CONTENT CERTIFIED HERE (hand proofs in the per-item NOTES.md;
 grades stated honestly):
 
-[the Stark suite / Lemma D0 — PROVEN] End_{PSL(2,7)}(H^0(X(7),Omega^1)) tensor Q =
-K = Q(sqrt(-7)) acting by SCALARS (chi_3 irreducible, Schur index 1,
-commutant of the K-rational form in M_3(K) is K): every canonical operator
-on the family 3-space has fully degenerate spectrum — the sorted-spectrum/
-Koide loophole is closed by theorem.
+[the Stark suite / Lemma D0 — PROVEN] End_{Q[PSL(2,7)]}(H^1(X(7),Q)) =
+K = Q(sqrt(-7)); the commutant of the K-rational triplet in M_3(K) is K.Id.
+After selecting the holomorphic triplet, complex Schur gives
+End_{C[PSL(2,7)]}(H^0(X(7),Omega^1)) = C.Id.  Thus every complex-linear
+canonical operator on the family 3-space has fully degenerate spectrum —
+the sorted-spectrum/Koide loophole is closed by theorem.
 
 [the Stark suite / ramification fence — PROVEN] The quadratic subfields occurring
 anywhere in the tower Q < Q(sqrt21) < L < M_L = K_(3) < K(E[3]) are exactly

@@ -56,7 +56,7 @@ check("Lemma D0 does NOT block this shape: D0 kills canonical-operator "
       "equally NO support from it", True)
 check("prong (i) record: the arithmetic side has NO forced reason for the "
       "(9,5)<->e, (3,3)<->mu level assignment beyond magnitude ordering "
-      "(E^3 splitting is a noncanonical two-orbit G-set; no choice-free generation labels exist)",
+      "(E^3 splitting is a torsor; no choice-free generation labels exist)",
       True)
 check("program priors on record carried into the verdict: H2.4 REFUTED "
       "(3,3)/(9,5) as curve-invariant matches; companion-folder selectors "

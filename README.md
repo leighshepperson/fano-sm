@@ -1,77 +1,46 @@
 # fano-sm
 
-[![verify](https://github.com/leighshepperson/fano-sm/actions/workflows/verify.yml/badge.svg)](https://github.com/leighshepperson/fano-sm/actions/workflows/verify.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21351455.svg)](https://doi.org/10.5281/zenodo.21351455)
+One concise paper: **Steinberg cohomology of the Fano plane and an anchored anomaly-free completion**.
 
-Two research papers deriving structure of the Standard Model, and a related
-piece of number theory, from a single finite object — the Fano plane — together
-with the complete, independently re-runnable certificate suite that backs every
-finite computation.
+- [Read the paper](paper/main.pdf)
+- [LaTeX source](paper/main.tex)
+- [Exact verification](verify.py)
+- [Revision notes](REVISION.md)
 
-## The papers
+The paper proves an orbit-incidence formula for the first cohomology of a graph's integral cycle lattice. For the standard projective plane PG(2,q), this gives
 
-- **`papers/paper1`** — *The Standard-Model gauge group and one generation from
-  the Fano plane.* The gauge group and its global form, and the minimal chiral
-  anomaly-consistent completion of the Fano-derived multiplet as exactly one
-  Standard-Model generation.
-- **`papers/paper2`** — *The Stark arithmetic of the Fano free layer.* The free
-  layer as an ideal lattice, its identification with a ray class field of
-  Q(√−7), and the identity L′(0,ψ) = log λ.
+\[
+H^1(\mathrm{GL}_3(\mathbb F_q);\mathrm{St}_q)\cong\mathbb Z/(q+1).
+\]
 
-Each paper carries an appendix **claim index** mapping every computational
-statement to the certificate that verifies it.
+For the Fano plane, it identifies the order-three class integrally with the augmentation lattice of the Singer normaliser's Galois quotient. It also records the classical finite triplet and binary-tetrahedral doublet.
 
-## Building the papers
+A **separate conditional theorem** proves that a fixed triplet–doublet anchor for the chosen group S(U(3) × U(2)) has a unique totally chiral anomaly-free completion of least dimension: ten added states, giving the familiar fifteen-state fermion content. The proof uses a dimension bound and linear equations, with no bounded hypercharge search.
 
-```
-cd papers/paper1 && latexmk -pdf main.tex
-cd papers/paper2 && latexmk -pdf main.tex
-```
-A standard TeX Live installation (with `amsmath`, `amsthm`, `hyperref`) suffices.
+The finite geometry does **not** derive the continuous gauge group, the matter anchor, spacetime chirality, or the principle of minimality. No masses, couplings, family count, or dynamics are predicted.
 
-## Reproducing the certificates
+## Reproduce
 
-The certificate suite is fully self-contained: it reads and writes only inside
-this repository.
+Python 3.10 or newer and SymPy are sufficient; PARI/GP is no longer needed.
 
-```
+```bash
 python3 -m venv .venv
-./.venv/bin/pip install -r requirements.txt
-./.venv/bin/python certs/run_all.py                 # run every certificate
-./.venv/bin/python certs/verify_self_containment.py # confirm nothing reaches outside the repo
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python verify.py
 ```
 
-`run_all.py` reports each named check as pass / fail (a small number of
-certificates are *refutation records*: they verify that a registered claim was
-correctly refuted, and are reported as such). `verify_self_containment.py`
-scans the sources for outside references and re-runs the suite under a
-path-isolated environment.
+Or run `./reproduce.sh`. The verifier rebuilds the finite structures from scratch, uses exact arithmetic, and fails on any discrepancy. It does not read saved certificate outputs or use network access.
 
-## Layout
+To compile the paper, install a standard TeX Live distribution with `latexmk`, `lmodern`, `microtype` and the AMS packages, then run:
 
-```
-papers/       the two manuscripts (LaTeX) + shared macros
-certs/        the certificate suite, organised by paper and topic; lib/ holds
-              shared code; run_all.py, verify_self_containment.py, registry.py
-requirements.txt
+```bash
+latexmk -cd -pdf -interaction=nonstopmode -halt-on-error paper/main.tex
 ```
 
-## How to cite
+All mathematical proofs are in the paper. The program cross-checks the finite calculations; the cited anomaly classification is an external theorem.
 
-An archived snapshot of this repository is deposited on Zenodo with a permanent
-DOI: [10.5281/zenodo.21351455](https://doi.org/10.5281/zenodo.21351455) (this
-concept DOI always resolves to the latest version). For example:
+## Previous versions
 
-> Shepperson, L. (2026). *Standard-Model structure from the Fano plane*.
-> Zenodo. https://doi.org/10.5281/zenodo.21351455
+This rewrite supersedes the earlier multi-paper presentation. The former manuscripts, speculative branches and certificate suite remain recoverable in [Git history at 674f3e1](https://github.com/leighshepperson/fano-sm/tree/674f3e1ee6c99a3d7970dabf91bfa8cac6dbce7e). They are not part of the current paper. The earlier Zenodo deposit does not certify or identify this revision.
 
-A machine-readable `CITATION.cff` is included, so GitHub shows a
-"Cite this repository" button in the sidebar.
-
-## Notes
-
-An acknowledgements section in each paper records that the work was carried out
-with extensive assistance from large language models; the conceptual framework,
-mathematical questions, and research direction are the author's, and the author
-accepts full responsibility for the correctness of the results. See `LICENSE`
-for reuse terms.
+The paper is licensed CC BY 4.0; the verification code is additionally MIT licensed. See [LICENSE](LICENSE).

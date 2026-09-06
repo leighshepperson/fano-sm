@@ -5,7 +5,7 @@ Creative Commons Attribution 4.0 International License (CC BY 4.0).
 You are free to share and adapt the material for any purpose, provided you
 give appropriate credit. Full terms: https://creativecommons.org/licenses/by/4.0/
 
-The accompanying source code (the certificate suite under certs/) is
+The accompanying source code (including verify.py) is
 additionally made available under the MIT License:
 
   Permission is hereby granted, free of charge, to any person obtaining a copy

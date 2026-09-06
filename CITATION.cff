@@ -1,27 +1,21 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it using the metadata below."
-title: "Standard-Model structure from the Fano plane"
+message: "Please cite the paper and identify the repository revision used."
+title: "Steinberg cohomology of the Fano plane and an anchored anomaly-free completion"
 abstract: >-
-  Two research papers deriving structure of the Standard Model, and a related
-  piece of number theory, from a single finite object -- the Fano plane --
-  together with the complete, independently re-runnable certificate suite that
-  backs every finite computation.
+  A concise paper proving an orbit-incidence formula for integral first
+  cohomology, its Singer-normaliser interpretation for the Fano plane, and
+  a separate conditional minimum theorem for anchored anomaly-free matter.
+  The continuous gauge group and matter-selection assumptions are explicit.
 type: software
 authors:
   - family-names: Shepperson
     given-names: Leigh
-    # orcid: "https://orcid.org/0000-0000-0000-0000"  # add your ORCID here
-version: 1.0.0
-date-released: "2026-07-14"
-doi: 10.5281/zenodo.21351455
 url: "https://github.com/leighshepperson/fano-sm"
 repository-code: "https://github.com/leighshepperson/fano-sm"
 license: CC-BY-4.0
 keywords:
   - Fano plane
-  - Standard Model
-  - gauge group
+  - Steinberg lattice
+  - group cohomology
+  - Singer normaliser
   - anomaly cancellation
-  - Steinberg module
-  - ray class field
-  - Stark conjecture
